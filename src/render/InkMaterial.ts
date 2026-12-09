@@ -81,7 +81,7 @@ export class InkKit {
         side: THREE.DoubleSide,
         uniforms: {
           uSpacing: { value: 7 * dpr },
-          uBase: { value: new THREE.Color('#f7f4ec') },
+          uBase: { value: new THREE.Color(PALETTE.paper) },
           uLine: { value: new THREE.Color(PALETTE.hatch) },
           uWidth: { value: 0.9 * dpr },
         },
@@ -184,7 +184,7 @@ export class InkKit {
   /** Mesa de diorama: base blanca con lados rayados (como la referencia). */
   base(w: number, d: number, h = 0.035): THREE.Mesh {
     const geo = this.disposer.track(new THREE.BoxGeometry(w, h, d));
-    const top = this.toon('#fbfaf6');
+    const top = this.toon('#ffffff');
     const m = new THREE.Mesh(geo, [this.hatch, this.hatch, top, top, this.hatch, this.hatch]);
     m.position.y = h / 2;
     m.userData.base = true;
@@ -197,8 +197,8 @@ export class InkKit {
     c.width = c.height = 128;
     const g = c.getContext('2d')!;
     const grad = g.createRadialGradient(64, 64, 10, 64, 64, 64);
-    grad.addColorStop(0, 'rgba(40,30,20,0.45)');
-    grad.addColorStop(1, 'rgba(40,30,20,0)');
+    grad.addColorStop(0, 'rgba(12,16,22,0.45)');
+    grad.addColorStop(1, 'rgba(12,16,22,0)');
     g.fillStyle = grad;
     g.fillRect(0, 0, 128, 128);
     const tex = this.disposer.track(new THREE.CanvasTexture(c));

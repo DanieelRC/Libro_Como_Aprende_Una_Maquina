@@ -166,7 +166,7 @@ export class PageComposer {
     }
     if (endpaper) {
       // guarda: motivo de engranes en tinta tenue
-      ctx.strokeStyle = 'rgba(36,56,79,0.22)';
+      ctx.strokeStyle = 'rgba(30,38,48,0.22)';
       ctx.lineWidth = 3;
       for (let y = 80; y < CANVAS_H; y += 180) {
         for (let x = (y / 180) % 2 ? 90 : 180; x < CANVAS_W; x += 180) {
@@ -194,7 +194,7 @@ export class PageComposer {
     ctx.font = `64px ${FONT_HAND}`;
     ctx.fillText('Notas', M.left, 290);
     ctx.globalAlpha = 1;
-    ctx.strokeStyle = 'rgba(43,90,168,0.16)';
+    ctx.strokeStyle = 'rgba(79,95,242,0.16)';
     ctx.lineWidth = 2;
     for (let y = 400; y < 1840; y += 80) {
       ctx.beginPath();
@@ -379,7 +379,7 @@ export class PageComposer {
       const h = Math.max(...lines.map((l) => l.length)) * lh + 14;
       const hi = !header && state.tableHighlight === rowIndex;
       if (!dry && hi) {
-        ctx.fillStyle = 'rgba(43,90,168,0.12)';
+        ctx.fillStyle = 'rgba(79,95,242,0.12)';
         ctx.fillRect(M.left - 10, y - 4, width + 20, h);
       }
       if (!dry) {
