@@ -1,1 +1,87 @@
-{"scenes":[]}
+{
+  "scenes": [
+    {
+      "id": "A-02",
+      "section": "regresion-lineal",
+      "title": "Regresión lineal",
+      "priority": "MVP",
+      "figure": {
+        "number": 2,
+        "svg": "figures/a-02.svg",
+        "caption": "Cada esfera es un dato; los segmentos naranja son el error de cada punto. Simplificación: 24 datos y una sola variable de entrada"
+      },
+      "instruction": "Pulsa Entrenar y mira cómo se acomoda la recta; mueve el ruido o toca los residuos (3)",
+      "timeScale": "Cada paso mostrado es una actualización de la recta",
+      "description": "Diagrama de dispersión sobre una base blanca. Veinticuatro esferas azules son los datos; una recta oscura es el modelo y unos segmentos naranja unen cada dato con la recta. Al entrenar, la recta gira y sube hasta pasar entre los puntos, y los segmentos se acortan. Puntos azules recorren la recta de izquierda a derecha.",
+      "param": { "id": "ruido", "label": "Ruido de los datos", "min": 0, "max": 0.5, "step": 0.01, "default": 0.2 },
+      "modes": [
+        { "id": "poco", "label": "Poco ruido", "value": 0.05 },
+        { "id": "medio", "label": "Ruido medio", "value": 0.2, "default": true },
+        { "id": "mucho", "label": "Mucho ruido", "value": 0.45 }
+      ],
+      "parts": [
+        {
+          "n": 1,
+          "id": "datos",
+          "name": "Datos",
+          "explode": [0, 0, 0.05],
+          "card": "Cada esfera es un ejemplo. Su posición horizontal es la entrada x y su altura es el valor real y, el que el modelo debe aprender a predecir.",
+          "tech": "24 puntos sintéticos con semilla fija: y = 0.6 · x + 0.2 + ruido",
+          "today": "Un conjunto de datos real suele tener muchas más filas y muchas variables de entrada a la vez."
+        },
+        {
+          "n": 2,
+          "id": "recta",
+          "name": "Recta del modelo",
+          "explode": [0, 0, 0.15],
+          "card": "Es la predicción del modelo: para cada x propone un valor ŷ. Entrenar es girarla y subirla o bajarla hasta que pase cerca de todos los puntos.",
+          "tech": "ŷ = w · x + b; empieza plana, con w = 0 y b = 0",
+          "today": "Con muchas variables la idea es la misma, y sigue siendo un primer modelo de referencia muy usado."
+        },
+        {
+          "n": 3,
+          "id": "residuos",
+          "name": "Residuos",
+          "explode": [0, 0, 0.1],
+          "card": "Cada segmento naranja une un dato con la recta. Su largo es el residuo: cuánto se equivocó el modelo con ese punto. Si los retiras, la recta sigue aprendiendo; solo dejas de ver el error.",
+          "tech": "Residuo = yᵢ − ŷᵢ; el ECM promedia sus cuadrados",
+          "removable": true
+        },
+        {
+          "n": 4,
+          "id": "pendiente",
+          "name": "Pendiente (w)",
+          "explode": [0.05, 0.05, 0.2],
+          "card": "Dice cuánto sube la recta por cada unidad que avanza x. El triángulo azul la muestra: un tramo a la derecha y lo que la recta sube en ese tramo.",
+          "tech": "Se corrige en cada paso con la derivada del ECM respecto a w"
+        },
+        {
+          "n": 5,
+          "id": "intercepto",
+          "name": "Intercepto (b)",
+          "explode": [-0.06, 0, 0.18],
+          "card": "Es la altura de la recta cuando x vale cero. Cambiarlo sube o baja toda la recta sin girarla.",
+          "tech": "Tasa de aprendizaje 0.5 para w y para b"
+        },
+        {
+          "n": 6,
+          "id": "ejes",
+          "name": "Ejes",
+          "explode": [0, 0, 0],
+          "card": "El eje horizontal es la entrada x; el vertical, la salida y. Las marcas van cada 0.25 en x y cada 0.5 en y.",
+          "tech": "x entre 0 y 1; y entre −0.5 y 1.5"
+        }
+      ],
+      "flows": [
+        {
+          "id": "prediccion",
+          "curve": [[-0.3, 0.19, 0.02], [0.3, 0.19, 0.02]],
+          "modes": ["poco", "medio", "mucho"],
+          "color": "ink-blue",
+          "count": 12,
+          "speed": 0.3
+        }
+      ]
+    }
+  ]
+}
