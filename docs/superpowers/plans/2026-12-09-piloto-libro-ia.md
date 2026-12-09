@@ -169,7 +169,7 @@ export const DIVERGE_LIMIT = 50; // pérdida a partir de la cual se considera qu
 - [ ] **Step 1: Pruebas que fallan:**
   - `rng.test.ts`: `rng(7)` produce la misma secuencia de 5 valores en dos llamadas; `rng(7)` ≠ `rng(8)`; la media de 10 000 `gauss` está en ±0.05.
   - `linreg.test.ts`: con `noisyLine(7, 24, 0.6, 0.2, 0)` y 300 pasos `linregStep` con `lr = 0.5` desde `{w:0,b:0}`, `w` queda a ±0.01 de 0.6 y `b` a ±0.01 de 0.2; `mse` nunca aumenta entre pasos con `lr = 0.5`; `noisyLine` es idéntico con la misma semilla.
-  - `gd.test.ts`: con `lr = 0.3` desde `(−0.8, 0.9)` converge en menos de 80 pasos (pérdida < 1e-3). **`detiene la divergencia sin NaN`**: con `lr = 0.95`, en algún paso devuelve `diverged: true` con `loss ≥ DIVERGE_LIMIT` y ningún valor es `NaN` ni `Infinity`. Con `lr = 0.05`, la pérdida tras 80 pasos es > 0.01 (paso pequeño = lento).
+  - `gd.test.ts`: con `lr = 0.3` desde `(−0.8, 0.9)` converge en menos de 80 pasos (pérdida < 1e-3). **`detiene la divergencia sin NaN`**: con `lr = 0.95`, en algún paso devuelve `diverged: true` con `loss ≥ DIVERGE_LIMIT` y ningún valor es `NaN` ni `Infinity`. Con `lr = 0.02`, la pérdida tras 80 pasos es > 0.01 (paso pequeño = lento).
 - [ ] **Step 2:** `npx vitest run tests/ml` → FAIL.
 - [ ] **Step 3:** Implementa las firmas. En `bowlStep`, cuando la pérdida supera `DIVERGE_LIMIT`, recorta `(w1,w2)` al punto del segmento donde la pérdida es exactamente `DIVERGE_LIMIT` y marca `diverged`.
 - [ ] **Step 4:** `npx vitest run tests/ml` → PASS.
@@ -301,7 +301,7 @@ Comportamiento (spec §11.1):
   - `timeScale`: «1 paso = 1 actualización de los pesos».
   - `instruction`: «Mueve la tasa de aprendizaje (3) y mira si la bola se pasa del valle».
   - `param`: `{ id: "tasa", label: "Tasa de aprendizaje", min: 0.01, max: 1.1, step: 0.01, default: 0.3 }`.
-  - Modos-preajuste: `small` (0.05, «Paso pequeño»), `good` (0.3, «Paso adecuado», default), `big` (0.95, «Paso grande»).
+  - Modos-preajuste: `small` (0.02, «Paso pequeño»), `good` (0.3, «Paso adecuado», default), `big` (0.95, «Paso grande»).
 - Piezas: 1 `superficie` Superficie del error · 2 `bola` Pesos actuales · 3 `gradiente` Gradiente (flecha naranja; la llamada 3 lleva al control) · 4 `valle` Mínimo · 5 `rastro` Pasos anteriores (removable).
 - Superficie: malla de `bowlLoss(BOWL_A03, …)` en `w1 ∈ [−1,1.6]` y `w2 ∈ [−1.4,1.2]`, con rayado y curvas de nivel en tinta. Inicio `(−0.8, 0.9)`.
 - Entrenador: `bowlStep`, `framesPerStep 10` (la bola se interpola entre pasos), `maxSteps 80`, `done` si la pérdida < 1e-3 o `diverged`. Si diverge, la bola se detiene en el borde y se anuncia: «Paso grande: la bola se salió del valle».
