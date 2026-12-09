@@ -1,1 +1,70 @@
-{"scenes":[]}
+{
+ "scenes": [
+  {
+   "id": "A-03",
+   "section": "descenso-del-gradiente",
+   "priority": "MVP",
+   "title": "Descenso del gradiente",
+   "figure": {
+    "number": 3,
+    "svg": "figures/a-03.svg",
+    "caption": "Una bola rueda cuesta abajo por la superficie del error. Simplificación: solo dos pesos; un modelo real tiene miles o millones"
+   },
+   "instruction": "Mueve la tasa de aprendizaje (3) y mira si la bola se pasa del valle",
+   "timeScale": "1 paso = 1 actualización de los pesos",
+   "description": "Diorama de una superficie con forma de tazón sobre una base blanca. Los dos lados de la base son dos pesos y la altura es el error. Una bola azul baja paso a paso hacia el fondo del valle; una flecha naranja muestra el siguiente paso y una fila de puntos marca los pasos anteriores.",
+   "modes": [
+    { "id": "small", "label": "Paso pequeño", "value": 0.02 },
+    { "id": "good", "label": "Paso adecuado", "default": true, "value": 0.3 },
+    { "id": "big", "label": "Paso grande", "value": 0.95 }
+   ],
+   "param": { "id": "tasa", "label": "Tasa de aprendizaje", "min": 0.01, "max": 1.1, "step": 0.01, "default": 0.3 },
+   "parts": [
+    {
+     "n": 1,
+     "id": "superficie",
+     "name": "Superficie del error",
+     "explode": [0, -0.06, 0],
+     "card": "Cada punto del terreno es una pareja de pesos y su altura es el error del modelo con esos pesos. Las curvas de nivel unen puntos con el mismo error.",
+     "tech": "E(w₁, w₂) = 0.5·(w₁ − 0.6)² + 1.2·(w₂ + 0.4)²",
+     "today": "En un modelo real el terreno tiene miles o millones de direcciones. Nadie lo dibuja: solo se calcula su pendiente donde está la bola."
+    },
+    {
+     "n": 2,
+     "id": "bola",
+     "name": "Pesos actuales",
+     "explode": [0, 0.14, 0],
+     "card": "La bola marca los pesos que tiene el modelo ahora. En cada paso se mueve a un punto con menos error, si la tasa de aprendizaje lo permite.",
+     "tech": "Inicio: w₁ = −0.8, w₂ = 0.9 (error ≈ 3.01)"
+    },
+    {
+     "n": 3,
+     "id": "gradiente",
+     "name": "Gradiente",
+     "explode": [0.08, 0.2, 0],
+     "card": "La flecha naranja apunta hacia donde el error baja más rápido: el gradiente con el signo cambiado. Su largo es el paso que dará la bola y crece con la tasa de aprendizaje.",
+     "tech": "Paso = −η · (∂E/∂w₁, ∂E/∂w₂)",
+     "today": "Las bibliotecas de aprendizaje calculan el gradiente solas, con diferenciación automática."
+    },
+    {
+     "n": 4,
+     "id": "valle",
+     "name": "Mínimo",
+     "explode": [0, 0.1, 0.06],
+     "card": "El fondo del valle: los pesos con el menor error posible. La bola llega aquí solo si los pasos no son demasiado grandes.",
+     "tech": "w₁ = 0.6, w₂ = −0.4, error = 0"
+    },
+    {
+     "n": 5,
+     "id": "rastro",
+     "name": "Pasos anteriores",
+     "explode": [0, 0.08, 0],
+     "card": "Cada punto es un lugar donde estuvo la bola. Juntos cuentan el entrenamiento: pasos largos donde la cuesta es fuerte y cortos cerca del fondo.",
+     "tech": "Hasta 80 pasos por entrenamiento",
+     "removable": true
+    }
+   ],
+   "flows": []
+  }
+ ]
+}

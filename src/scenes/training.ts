@@ -12,6 +12,8 @@ export interface Trainer {
   /** Cuadros de animación entre un paso y el siguiente. */
   readonly framesPerStep: number;
   readonly maxSteps: number;
+  /** Frase que sustituye al anuncio final cuando el entrenamiento acaba de forma especial («la bola se salió del valle»). */
+  readonly outcome?: string | null;
 }
 
 export type TrainState = 'idle' | 'running' | 'paused' | 'done';

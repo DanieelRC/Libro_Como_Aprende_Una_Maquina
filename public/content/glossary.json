@@ -1,1 +1,10 @@
-[]
+[
+ {"term":"Gradiente","def":"Flecha que indica hacia dónde sube más rápido el error. Para aprender, el modelo camina en sentido contrario."},
+ {"term":"Descenso del gradiente","def":"Método para ajustar los pesos: se mide la pendiente del error y se da un pequeño paso cuesta abajo, una y otra vez."},
+ {"term":"Tasa de aprendizaje","def":"Tamaño de cada paso del descenso del gradiente. Si es muy pequeña, el modelo tarda; si es muy grande, se pasa del valle."},
+ {"term":"Función de pérdida","def":"Regla que convierte los errores del modelo en un solo número. Entrenar es buscar los pesos que la hacen pequeña."},
+ {"term":"Mínimo","def":"Punto más bajo de la superficie del error: los pesos con los que el modelo se equivoca menos."},
+ {"term":"Peso","def":"Número ajustable dentro de un modelo. Aprender consiste en cambiar los pesos hasta que las predicciones salgan bien."},
+ {"term":"Época","def":"Una pasada completa del entrenamiento por todos los datos de ejemplo."},
+ {"term":"Hiperparámetro","def":"Ajuste que se elige antes de entrenar y que el modelo no aprende solo, como la tasa de aprendizaje."}
+]

@@ -2,10 +2,13 @@
 // Añadir una escena = una entrada en scenes.json + un builder registrado aquí; el lector no cambia.
 import type { SceneDef } from '../types';
 import type { SceneBase, SceneContext } from './SceneBase';
+import { A03 } from './builders/a03';
 
 type Builder = new (ctx: SceneContext) => SceneBase;
 
-const BUILDERS: Record<string, Builder> = {};
+const BUILDERS: Record<string, Builder> = {
+  'A-03': A03,
+};
 
 export class SceneRegistry {
   readonly defs = new Map<string, SceneDef>();
