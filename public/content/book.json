@@ -1,0 +1,147 @@
+{
+ "title": "Cómo aprende una máquina",
+ "generated": "2026-12-09T23:14:13.574Z",
+ "chapters": [
+  {
+   "id": "introduccion",
+   "label": "",
+   "title": "Introducción",
+   "firstPage": 3
+  },
+  {
+   "id": "creditos",
+   "label": "",
+   "title": "Créditos y fuentes",
+   "firstPage": 4
+  }
+ ],
+ "sections": [
+  {
+   "id": "presentacion",
+   "title": "Presentación",
+   "chapter": "introduccion",
+   "firstPage": 3
+  }
+ ],
+ "pages": [
+  {
+   "n": 0,
+   "kind": "endpaper",
+   "chapter": null,
+   "section": null,
+   "blocks": []
+  },
+  {
+   "n": 1,
+   "kind": "title",
+   "chapter": null,
+   "section": null,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Cómo aprende una máquina",
+     "subtitle": "Del dato al modelo, con figuras 3D"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "toc",
+   "chapter": null,
+   "section": null,
+   "blocks": [
+    {
+     "t": "chapter",
+     "label": "",
+     "text": "Índice"
+    },
+    {
+     "t": "toc",
+     "entries": [
+      {
+       "label": "Introducción",
+       "page": 3
+      },
+      {
+       "label": "Créditos y fuentes",
+       "page": 4
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "Páginas con 3D"
+    },
+    {
+     "t": "toc",
+     "entries": []
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "text",
+   "chapter": "introduccion",
+   "section": "presentacion",
+   "blocks": [
+    {
+     "t": "chapter",
+     "label": "",
+     "text": "Introducción"
+    },
+    {
+     "t": "h",
+     "text": "Presentación"
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Este libro explica cómo aprende una máquina. Parte de datos sencillos y llega, paso a paso, a modelos que se equivocan, se corrigen y mejoran. Cada idea llega con una analogía antes de cualquier fórmula."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Las páginas que explican un concepto traen una figura 3D. Tócala y se levanta del papel: puedes girarla, mover sus piezas y ver cómo cambia el resultado."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "kind": "credits",
+   "chapter": "creditos",
+   "section": "fuentes",
+   "blocks": [
+    {
+     "t": "chapter",
+     "label": "",
+     "text": "Créditos y fuentes"
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Ilustraciones, modelos 3D y texto: originales de este libro. Lector basado en Cómo funciona un motor (https://danieelrc.github.io/Libro_Funcionamiento_De_Un_Motor/)"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "Fuentes"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Por completar: las fuentes se agregan junto con cada capítulo."
+     ]
+    }
+   ],
+   "links": []
+  }
+ ]
+}
