@@ -38,6 +38,26 @@ export function sceneAnnouncement(what: string, effect: string, loss?: number): 
   return s;
 }
 
+export interface TrainerButtonView {
+  pressed: boolean;
+  /** `false` → `aria-disabled="true"`: sigue enfocable, pero el clic no hace nada. */
+  applicable: boolean;
+  label: string;
+}
+
+/**
+ * Estado de los botones Entrenar / Pausar / Reiniciar. Nunca se usa `disabled`
+ * (quitaría el foco al usuario de teclado). Pausar es un interruptor: en pausa
+ * queda marcado y otro clic reanuda.
+ */
+export function trainerButtons(state: TrainState): Record<'train' | 'pause' | 'reset', TrainerButtonView> {
+  return {
+    train: { pressed: state === 'running', applicable: state !== 'running', label: state === 'paused' ? '▶ Seguir' : '▶ Entrenar' },
+    pause: { pressed: state === 'paused', applicable: state === 'running' || state === 'paused', label: '❚❚ Pausar' },
+    reset: { pressed: false, applicable: true, label: '↺ Reiniciar' },
+  };
+}
+
 /** Limita los anuncios de aria-live: como mucho uno cada `ms`, salvo los forzados. */
 export class AnnounceThrottle {
   private last = -Infinity;

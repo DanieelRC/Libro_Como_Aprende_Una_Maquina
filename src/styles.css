@@ -285,7 +285,7 @@ legend { font-weight: 700; margin-bottom: 6px; font-size: 18px; }
 .trainer-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .trainer-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
 .trainer-buttons .chip[aria-pressed='true'] { font-weight: 700; border-color: var(--blue); }
-.trainer-buttons .chip:disabled { color: var(--ink-soft); cursor: default; }
+.trainer-buttons .chip[aria-disabled='true'] { color: var(--ink-soft); border-style: dashed; cursor: default; box-shadow: none; }
 .loss-chart { display: block; width: 220px; height: 90px; border: 1px solid var(--ink); border-radius: 6px; background: var(--paper); }
 @media (max-width: 760px) {
   .scene-panel .param-slider input[type='range'] { width: 160px; }

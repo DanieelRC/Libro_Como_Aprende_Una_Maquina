@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { AnnounceThrottle, TrainingState, modeForValue, runToEnd, sceneAnnouncement, type Trainer } from '../src/scenes/training';
+import { AnnounceThrottle, TrainingState, modeForValue, runToEnd, sceneAnnouncement, trainerButtons, type Trainer } from '../src/scenes/training';
 
 /** Trainer falso: la pérdida baja 10 % por paso; nunca llega a `done` antes de maxSteps. */
 function fakeTrainer(): Trainer & { resets: number } {
@@ -129,6 +129,21 @@ describe('training', () => {
     const s = new TrainingState(0);
     s.train();
     expect(s.state).toBe('idle');
+  });
+
+  it('trainerButtons: Pausar es interruptor y solo se marca como no aplicable, nunca disabled', () => {
+    const run = trainerButtons('running');
+    expect(run.train).toMatchObject({ pressed: true, applicable: false });
+    expect(run.pause).toMatchObject({ pressed: false, applicable: true });
+    const paused = trainerButtons('paused');
+    expect(paused.pause).toMatchObject({ pressed: true, applicable: true });
+    expect(paused.train).toMatchObject({ pressed: false, applicable: true, label: '▶ Seguir' });
+    for (const st of ['idle', 'done'] as const) {
+      const b = trainerButtons(st);
+      expect(b.pause.applicable).toBe(false);
+      expect(b.train.applicable).toBe(true);
+      expect(b.reset.applicable).toBe(true);
+    }
   });
 
   it('AnnounceThrottle: como mucho uno cada 2 s, salvo forzado', () => {

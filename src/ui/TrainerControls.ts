@@ -2,7 +2,7 @@
 // Ejes en tinta, curva en rojo (solo trazo) y el punto actual en azul.
 import { FONT_SERIF, PALETTE } from '../config';
 import type { SceneBase } from '../scenes/SceneBase';
-import { AnnounceThrottle, sceneAnnouncement, type TrainState } from '../scenes/training';
+import { AnnounceThrottle, sceneAnnouncement, trainerButtons, type TrainerButtonView, type TrainState } from '../scenes/training';
 
 const W = 220;
 const H = 90;
@@ -31,9 +31,10 @@ export class TrainerControls {
     buttons.className = 'trainer-buttons';
     buttons.setAttribute('role', 'group');
     buttons.setAttribute('aria-label', 'Entrenamiento');
-    this.trainBtn = this.button('▶ Entrenar', () => scene.train());
-    this.pauseBtn = this.button('❚❚ Pausar', () => scene.pause());
-    this.resetBtn = this.button('↺ Reiniciar', () => {
+    this.trainBtn = this.button('train', () => scene.train());
+    // Interruptor: en pausa, otro clic reanuda.
+    this.pauseBtn = this.button('pause', () => (scene.trainState === 'paused' ? scene.train() : scene.pause()));
+    this.resetBtn = this.button('reset', () => {
       scene.resetTraining();
       this.announce('Entrenamiento reiniciado.');
     });
@@ -48,17 +49,23 @@ export class TrainerControls {
     this.refresh();
   }
 
-  private button(label: string, onClick: () => void): HTMLButtonElement {
+  /** Nunca `disabled`: si la acción no aplica, `aria-disabled` y el clic no hace nada (el foco se queda). */
+  private button(key: 'train' | 'pause' | 'reset', onClick: () => void): HTMLButtonElement {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'chip';
-    b.textContent = label;
-    b.setAttribute('aria-pressed', 'false');
     b.addEventListener('click', () => {
+      if (!trainerButtons(this.scene.trainState)[key].applicable) return;
       onClick();
       this.refresh();
     });
     return b;
+  }
+
+  private paint(b: HTMLButtonElement, v: TrainerButtonView): void {
+    if (b.textContent !== v.label) b.textContent = v.label;
+    b.setAttribute('aria-pressed', String(v.pressed));
+    b.setAttribute('aria-disabled', String(!v.applicable));
   }
 
   private onStep(loss: number, step: number, state: TrainState): void {
@@ -74,11 +81,10 @@ export class TrainerControls {
 
   /** Vuelve a pintar botones y gráfica con el estado de la escena. */
   refresh(): void {
-    const s = this.scene.trainState;
-    this.trainBtn.setAttribute('aria-pressed', String(s === 'running'));
-    this.pauseBtn.setAttribute('aria-pressed', String(s === 'paused'));
-    this.trainBtn.textContent = s === 'paused' ? '▶ Seguir' : '▶ Entrenar';
-    this.pauseBtn.disabled = s !== 'running';
+    const v = trainerButtons(this.scene.trainState);
+    this.paint(this.trainBtn, v.train);
+    this.paint(this.pauseBtn, v.pause);
+    this.paint(this.resetBtn, v.reset);
     this.draw();
   }
 
