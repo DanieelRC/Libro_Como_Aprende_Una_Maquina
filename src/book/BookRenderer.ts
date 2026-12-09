@@ -55,11 +55,11 @@ export class BookRenderer {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.NoToneMapping;
     this.renderer.localClippingEnabled = true; // RF-32
-    this.scene.background = new THREE.Color('#2a1d14');
+    this.scene.background = new THREE.Color(PALETTE.table);
 
     // Luz cálida lateral fija (sección 3).
-    this.scene.add(new THREE.HemisphereLight('#fff6e6', '#6b4a32', 1.4));
-    const sun = new THREE.DirectionalLight('#ffe2b8', 1.9);
+    this.scene.add(new THREE.HemisphereLight('#ffffff', '#5a6472', 1.4));
+    const sun = new THREE.DirectionalLight('#ffffff', 1.9);
     sun.position.set(-3, 4.2, 1.6);
     this.scene.add(sun);
 
@@ -420,15 +420,6 @@ export class BookRenderer {
     const g = c.getContext('2d')!;
     g.fillStyle = PALETTE.table;
     g.fillRect(0, 0, 1024, 1024);
-    for (let i = 0; i < 260; i++) {
-      const y = Math.random() * 1024;
-      g.strokeStyle = `rgba(${Math.random() < 0.5 ? '30,18,10' : '120,84,52'},${0.08 + Math.random() * 0.12})`;
-      g.lineWidth = 1 + Math.random() * 3;
-      g.beginPath();
-      g.moveTo(0, y);
-      for (let x = 0; x <= 1024; x += 64) g.lineTo(x, y + Math.sin(x / 140 + i) * 6 + Math.random() * 2);
-      g.stroke();
-    }
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
@@ -458,10 +449,10 @@ export class BookRenderer {
     c.width = 8;
     c.height = 256;
     const g = c.getContext('2d')!;
-    g.fillStyle = '#efe6d2';
+    g.fillStyle = PALETTE.paperShade;
     g.fillRect(0, 0, 8, 256);
     for (let y = 0; y < 256; y += 3) {
-      g.fillStyle = `rgba(120,100,70,${0.12 + Math.random() * 0.12})`;
+      g.fillStyle = `rgba(90,105,125,${0.12 + Math.random() * 0.12})`;
       g.fillRect(0, y, 8, 1);
     }
     const tex = new THREE.CanvasTexture(c);
@@ -481,12 +472,12 @@ export class BookRenderer {
       g.fillStyle = `rgba(255,255,255,${Math.random() * 0.035})`;
       g.fillRect(Math.random() * 1024, Math.random() * 1448, 2, 2);
     }
-    g.strokeStyle = '#d9c9a3';
+    g.strokeStyle = PALETTE.blueLight;
     g.lineWidth = 6;
     g.strokeRect(60, 60, 904, 1328);
     g.lineWidth = 2;
     g.strokeRect(80, 80, 864, 1288);
-    g.fillStyle = '#e9dcbc';
+    g.fillStyle = PALETTE.paper;
     g.textAlign = 'center';
     g.font = `italic 700 92px ${FONT_SERIF}`;
     g.fillText('Cómo aprende', 512, 420);
@@ -510,7 +501,7 @@ export class BookRenderer {
     const tex = new THREE.CanvasTexture(art);
     tex.colorSpace = THREE.SRGBColorSpace;
     const top = new THREE.MeshLambertMaterial({ map: tex });
-    const inside = new THREE.MeshLambertMaterial({ color: '#e4dac2' });
+    const inside = new THREE.MeshLambertMaterial({ color: PALETTE.paperShade });
     // BoxGeometry: +x, -x, +y, -y, +z, -z
     return { front: [cloth, cloth, top, inside, cloth, cloth], back: cloth };
   }

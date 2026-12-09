@@ -98,7 +98,7 @@ export class PageComposer {
     // Encabezado (capítulo) y folio.
     const chapter = this.book.chapters.find((c) => c.id === page.chapter);
     if (chapter && page.kind !== 'title' && page.kind !== 'credits') {
-      ctx.fillStyle = PALETTE.hatch;
+      ctx.fillStyle = PALETTE.inkSoft;
       ctx.font = `italic 30px ${FONT_SERIF}`;
       ctx.textAlign = 'center';
       ctx.fillText(chapter.label ? `${chapter.label} · ${chapter.title}` : chapter.title, CANVAS_W / 2, 118);
@@ -134,7 +134,7 @@ export class PageComposer {
 
   // ---------- papel ----------
   private paper(ctx: CanvasRenderingContext2D, endpaper: boolean): void {
-    ctx.fillStyle = endpaper ? '#e4dac2' : PALETTE.paper;
+    ctx.fillStyle = endpaper ? PALETTE.paperShade : PALETTE.paper;
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
     if (!this.noise) {
       const n = document.createElement('canvas');
@@ -143,14 +143,14 @@ export class PageComposer {
       const img = nc.createImageData(256, 256);
       for (let i = 0; i < img.data.length; i += 4) {
         const v = 120 + Math.random() * 60;
-        img.data[i] = v;
+        img.data[i] = v * 0.9;
         img.data[i + 1] = v * 0.96;
-        img.data[i + 2] = v * 0.88;
+        img.data[i + 2] = v;
         img.data[i + 3] = Math.random() < 0.5 ? 10 : 0;
       }
       nc.putImageData(img, 0, 0);
       // fibras sueltas
-      nc.strokeStyle = 'rgba(120,100,70,0.06)';
+      nc.strokeStyle = 'rgba(90,105,125,0.06)';
       for (let i = 0; i < 40; i++) {
         const x = Math.random() * 256;
         const y = Math.random() * 256;
@@ -167,7 +167,7 @@ export class PageComposer {
     }
     if (endpaper) {
       // guarda: motivo de engranes en tinta tenue
-      ctx.strokeStyle = 'rgba(36,56,79,0.22)';
+      ctx.strokeStyle = 'rgba(30,38,48,0.22)';
       ctx.lineWidth = 3;
       for (let y = 80; y < CANVAS_H; y += 180) {
         for (let x = (y / 180) % 2 ? 90 : 180; x < CANVAS_W; x += 180) {
@@ -195,7 +195,7 @@ export class PageComposer {
     ctx.font = `64px ${FONT_HAND}`;
     ctx.fillText('Notas', M.left, 290);
     ctx.globalAlpha = 1;
-    ctx.strokeStyle = 'rgba(43,90,168,0.16)';
+    ctx.strokeStyle = 'rgba(79,95,242,0.16)';
     ctx.lineWidth = 2;
     for (let y = 400; y < 1840; y += 80) {
       ctx.beginPath();
@@ -244,7 +244,7 @@ export class PageComposer {
           if (b.label) {
             ctx.font = `600 34px ${FONT_SERIF}`;
             if (!dry) {
-              ctx.fillStyle = PALETTE.hatch;
+              ctx.fillStyle = PALETTE.inkSoft;
               ctx.fillText(b.label.toUpperCase().split('').join(' '), M.left, y + 40);
             }
             y += 70;
@@ -422,7 +422,7 @@ export class PageComposer {
       const h = Math.max(...lines.map((l) => l.length)) * lh + 14;
       const hi = !header && state.tableHighlight === rowIndex;
       if (!dry && hi) {
-        ctx.fillStyle = 'rgba(43,90,168,0.12)';
+        ctx.fillStyle = 'rgba(79,95,242,0.12)';
         ctx.fillRect(M.left - 10, y - 4, width + 20, h);
       }
       if (!dry) {
@@ -442,7 +442,7 @@ export class PageComposer {
     rule(y, 3);
     if (!dry && cols > 0 && b.rows.length) {
       ctx.font = `italic ${28 * fit}px ${FONT_SERIF}`;
-      ctx.fillStyle = PALETTE.hatch;
+      ctx.fillStyle = PALETTE.inkSoft;
       ctx.fillText('Toca una fila para resaltarla en el modelo', M.left, y + 40 * fit);
     }
     return y + 70 * fit;
@@ -475,7 +475,7 @@ export class PageComposer {
     capLines.forEach((l, i) => ctx.fillText(l, M.left + (i === 0 ? lw : 0), y + 38 + i * 48));
     y += 38 + capLines.length * 48;
     ctx.font = `italic 30px ${FONT_SERIF}`;
-    ctx.fillStyle = PALETTE.hatch;
+    ctx.fillStyle = PALETTE.inkSoft;
     for (const l of this.wrapPlain(ctx, def.timeScale, width)) {
       ctx.fillText(l, M.left, y + 10);
       y += 38;
@@ -515,7 +515,7 @@ export class PageComposer {
       ctx.font = `${hi ? '700 ' : ''}36px ${FONT_SERIF}`;
       ctx.fillText(p.name, x + 66, yy + 30);
       ctx.font = `italic 27px ${FONT_SERIF}`;
-      ctx.fillStyle = hi ? PALETTE.blue : PALETTE.hatch;
+      ctx.fillStyle = hi ? PALETTE.blue : PALETTE.inkSoft;
       const tech = this.wrapPlain(ctx, p.tech, colW - 80)[0] ?? '';
       ctx.fillText(tech + (this.wrapPlain(ctx, p.tech, colW - 80).length > 1 ? '…' : ''), x + 66, yy + 64);
       hotspots.push({ kind: 'legend', id: p.id, rect: this.norm(x, yy - 6, x + colW - 10, yy + rowH - 10) });
