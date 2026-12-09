@@ -20,6 +20,8 @@ const CPL = 54; // caracteres por línea de cuerpo
 const CPL_NOTE = 44; // la letra manuscrita es más ancha
 const LPP = 25; // líneas por página
 
+const NOTE_KINDS = { Intuición: 'intuicion', Ojo: 'ojo', Hoy: 'hoy', Nota: 'nota' };
+
 const slug = (s) =>
   s
     .toLowerCase()
@@ -71,9 +73,11 @@ for (const tok of tokens) {
     continue;
   } else if (tok.type === 'paragraph') {
     const text = clean(tok.text);
-    const note = text.match(/^\*\*(Hoy|Nota):\*\*\s*(.*)$/);
-    if (note) section.blocks.push({ t: 'note', kind: note[1] === 'Hoy' ? 'hoy' : 'nota', runs: runsOf(note[2]) });
+    const note = text.match(/^\*\*(Intuición|Ojo|Hoy|Nota):\*\*\s*(.*)$/);
+    if (note) section.blocks.push({ t: 'note', kind: NOTE_KINDS[note[1]], runs: runsOf(note[2]) });
     else section.blocks.push({ t: 'p', runs: runsOf(text) });
+  } else if (tok.type === 'code' && tok.lang === 'ecuacion') {
+    section.blocks.push({ t: 'eq', lines: tok.text.split('\n').map((l) => l.trimEnd()).filter((l) => l.length) });
   } else if (tok.type === 'table') {
     section.blocks.push({
       t: 'table',
@@ -98,6 +102,8 @@ function linesOf(b) {
       return Math.ceil(plain(b.runs).length / CPL) + 0.5;
     case 'note':
       return Math.ceil(plain(b.runs).length / CPL_NOTE) * 1.05 + 1.2;
+    case 'eq':
+      return b.lines.length * 1.1 + 2.2;
     case 'table': {
       const cols = b.header.length;
       const colChars = Math.floor((CPL * 0.92) / cols);

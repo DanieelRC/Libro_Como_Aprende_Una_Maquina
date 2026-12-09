@@ -8,10 +8,14 @@ export type Block =
   | { t: 'chapter'; label: string; text: string }
   | { t: 'h'; text: string }
   | { t: 'p'; runs: Run[] }
-  | { t: 'note'; kind: 'hoy' | 'nota'; runs: Run[] }
+  | { t: 'note'; kind: 'intuicion' | 'ojo' | 'hoy' | 'nota'; runs: Run[] }
+  | { t: 'eq'; lines: string[] }
   | { t: 'table'; header: string[]; rows: string[][] }
   | { t: 'list'; items: string[] }
   | { t: 'toc'; entries: { label: string; page: number; scene?: boolean }[] };
+
+export type NoteKind = Extract<Block, { t: 'note' }>['kind'];
+export const NOTE_LABEL: Record<NoteKind, string> = { intuicion: 'Intuición:', ojo: 'Ojo:', hoy: 'Hoy:', nota: 'Nota:' };
 
 export type PageKind = 'endpaper' | 'title' | 'toc' | 'text' | 'scene' | 'blank' | 'credits';
 
