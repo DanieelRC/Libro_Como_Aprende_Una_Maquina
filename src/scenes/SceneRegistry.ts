@@ -24,6 +24,10 @@ export class SceneRegistry {
     if (!def || !B) throw new Error(`Escena no registrada: ${id}`);
     const scene = new B({ ...ctx, def });
     scene.build();
+    if (import.meta.env.DEV) {
+      const missing = scene.verifyParts();
+      if (missing.length) console.warn(`${id}: piezas del JSON sin addPart: ${missing.join(', ')}`);
+    }
     return scene;
   }
 }

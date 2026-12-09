@@ -65,6 +65,10 @@ export abstract class SceneBase {
 
   /** Construye geometría, piezas y flujos. */
   abstract build(): void;
+  /** IDs de piezas del JSON que `build()` no registró con `addPart`. */
+  verifyParts(): string[] {
+    return this.def.parts.filter((p) => !this.parts.has(p.id)).map((p) => p.id);
+  }
   /** Animación por cuadro. */
   protected abstract animate(dt: number): void;
   /** Cambios propios de cada modo. */
