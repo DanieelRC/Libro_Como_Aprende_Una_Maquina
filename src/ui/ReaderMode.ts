@@ -1,5 +1,6 @@
 // RF-13 — Modo lectura: texto de la página actual en HTML plano a pantalla completa,
 // con tamaño de letra ajustable. También es el libro completo sin WebGL (RF-41).
+import { NOTE_LABEL } from '../types';
 import type { Block, Book, Page, Run, SceneDef } from '../types';
 import { partsInMode } from '../book/PageComposer';
 
@@ -162,7 +163,9 @@ export class ReaderMode {
       case 'p':
         return `<p>${runs(b.runs)}</p>`;
       case 'note':
-        return `<p class="note"><strong>${b.kind === 'hoy' ? 'Hoy:' : 'Nota:'}</strong> ${runs(b.runs)}</p>`;
+        return `<p class="note"><strong>${NOTE_LABEL[b.kind]}</strong> ${runs(b.runs)}</p>`;
+      case 'eq':
+        return `<details><summary>Si quieres ver la ecuación</summary><pre>${b.lines.map(esc).join('\n')}</pre></details>`;
       case 'table':
         return `<table><thead><tr>${b.header.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows
           .map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`)

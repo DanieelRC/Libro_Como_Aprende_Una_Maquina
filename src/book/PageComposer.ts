@@ -2,6 +2,7 @@
 // Cubre RF-02 (figura impresa), RF-04 (notas manuscritas), RF-20 (marcador 3D),
 // RF-25/26 (leyenda numerada y resaltada), RF-38 (filas de tabla tocables), RF-44 (créditos).
 import { CANVAS_H, CANVAS_W, FONT_HAND, FONT_SERIF, PALETTE } from '../config';
+import { NOTE_LABEL } from '../types';
 import type { Block, Book, GlossaryEntry, Page, Run, SceneDef, ScenePart } from '../types';
 
 export type HotspotKind = 'legend' | 'table-row' | 'toc' | 'figure' | 'gloss';
@@ -286,7 +287,7 @@ export class PageComposer {
         case 'note': {
           // RF-04 — nota al margen manuscrita, en azul tinta, con corchete.
           const top = y;
-          const label: Run = { text: b.kind === 'hoy' ? 'Hoy: ' : 'Nota: ', bold: true };
+          const label: Run = { text: `${NOTE_LABEL[b.kind]} `, bold: true };
           const hand = 50 * fit;
           y = this.runs(ctx, [label, ...b.runs], M.left + 54, y + 6, width - 90, hand, hand * 1.12, PALETTE.blue, FONT_HAND, dry, -0.006, hotspots);
           if (!dry) {
@@ -298,6 +299,48 @@ export class PageComposer {
             ctx.stroke();
           }
           y += line * 0.6;
+          break;
+        }
+        case 'eq': {
+          // RF-IA-04 — la ecuación va después de la intuición, en un recuadro discreto.
+          // Altura total ≈ line × (n × 1.1 + 2.2), igual que linesOf() en build-book.mjs.
+          const n = b.lines.length;
+          if (!dry) {
+            ctx.fillStyle = PALETTE.blue;
+            ctx.font = `${50 * fit}px ${FONT_HAND}`;
+            ctx.fillText('Si quieres ver la ecuación', M.left, y + 44 * fit);
+          }
+          y += line;
+          const boxH = line * (n * 1.1 + 0.8);
+          if (!dry) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(M.left, y, width, boxH);
+            ctx.clip();
+            ctx.globalAlpha = 0.1;
+            ctx.strokeStyle = PALETTE.hatch;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let x = M.left - boxH; x < M.left + width; x += 22) {
+              ctx.moveTo(x, y + boxH);
+              ctx.lineTo(x + boxH, y);
+            }
+            ctx.stroke();
+            ctx.restore();
+            ctx.save();
+            ctx.setLineDash([14, 10]);
+            ctx.strokeStyle = PALETTE.hatch;
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(M.left, y, width, boxH);
+            ctx.restore();
+            ctx.fillStyle = PALETTE.ink;
+            ctx.font = `italic ${body * 0.95}px ${FONT_SERIF}`;
+            const prevAlign = ctx.textAlign;
+            ctx.textAlign = 'center';
+            b.lines.forEach((l, i) => ctx.fillText(l, M.left + width / 2, y + line * (0.4 + i * 1.1) + body * 0.85));
+            ctx.textAlign = prevAlign;
+          }
+          y += boxH + line * 0.3;
           break;
         }
         case 'table':
