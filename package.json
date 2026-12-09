@@ -7,7 +7,8 @@
     "build:book": "node scripts/build-book.mjs",
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "build": "npm run build:book && tsc --noEmit && vite build",
+    "check": "node scripts/check-content.mjs",
+    "build": "npm run build:book && npm run check && tsc --noEmit && vitest run && vite build",
     "test": "vitest run",
     "preview": "vite preview --port 4173"
   },
