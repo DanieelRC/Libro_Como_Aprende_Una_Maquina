@@ -50,6 +50,19 @@ export interface SceneMode {
   id: string;
   label: string;
   default?: boolean;
+  /** Preajuste del parámetro de la escena (§11.1): elegir el modo mueve el control a este valor. */
+  value?: number;
+}
+
+/** Parámetro continuo de la escena (tasa de aprendizaje, k, grado…). */
+export interface SceneParamDef {
+  id: string;
+  label: string;
+  min: number;
+  max: number;
+  step: number;
+  default: number;
+  unit?: string;
 }
 
 export interface ScenePart {
@@ -89,6 +102,7 @@ export interface SceneDef {
   timeScale: string;
   description: string; // texto para aria-live (RNF-06)
   modes: SceneMode[];
+  param?: SceneParamDef;
   parts: ScenePart[];
   flows: SceneFlow[];
   /** RF-38: fila de la tabla de la página izquierda → ids de pieza a resaltar. */

@@ -1,9 +1,12 @@
 // UI superpuesta: barras, indicador de posición (RF-09), panel de escena (RF-20/24/28/29),
 // ficha de pieza (RF-27), aviso de legibilidad (RNF-05) y pantalla de inicio (RF-05/12).
-import type { ScenePart } from '../types';
+import type { SceneMode, ScenePart } from '../types';
 import type { CardAction, CardView } from '../interaction/PartInteraction';
 import { ModeSwitch } from './ModeSwitch';
-import type { ExtraSwitch } from '../scenes/SceneBase';
+import type { ExtraSwitch, SceneBase } from '../scenes/SceneBase';
+import { AnnounceThrottle, modeForValue, sceneAnnouncement } from '../scenes/training';
+import { defaultFormat, ParamSlider } from './ParamSlider';
+import { TrainerControls } from './TrainerControls';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', html = ''): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -59,6 +62,7 @@ export class Toolbar implements CardView {
   readonly live: HTMLDivElement;
   private viewToggle: HTMLButtonElement;
   private closeUpMode = true;
+  private trainer?: TrainerControls;
 
   constructor(
     private root: HTMLElement,
@@ -170,17 +174,41 @@ export class Toolbar implements CardView {
 
   showScenePanel(
     instruction: string,
-    modes: { id: string; label: string }[],
+    modes: SceneMode[],
     mode: string,
     switchLabel: string,
     extra?: ExtraSwitch,
     sceneId?: string,
+    scene?: SceneBase,
   ): void {
+    this.trainer?.dispose();
+    this.trainer = undefined;
     this.panel.innerHTML = '';
     const p = el('p', 'instr');
     p.textContent = instruction;
     const row1 = el('div', 'row');
-    if (modes.length > 1) row1.appendChild(new ModeSwitch(switchLabel, modes, mode, this.h.mode).el);
+    // §11.1 — parámetro con preajustes y controles de entrenamiento (solo si la escena los declara)
+    const param = scene?.def.param;
+    const format = param ? (scene.paramHooks?.format ?? defaultFormat(param)) : null;
+    const throttle = new AnnounceThrottle(2000);
+    let slider: ParamSlider | undefined;
+    let sw: ModeSwitch | undefined;
+    const announceParam = (v: number): void => {
+      if (!scene || !param || !format) return;
+      throttle.ready(true);
+      this.announce(sceneAnnouncement(`${param.label} ${format(v)}`, scene.paramHooks?.announce(v) ?? '', scene.lossHistory.at(-1)));
+    };
+    const onMode = (id: string): void => {
+      this.h.mode(id);
+      const v = modes.find((m) => m.id === id)?.value;
+      if (scene && param && v !== undefined) {
+        scene.setParam(v);
+        slider?.set(v);
+        this.trainer?.refresh();
+        announceParam(v);
+      }
+    };
+    if (modes.length > 1) row1.appendChild((sw = new ModeSwitch(switchLabel, modes, mode, onMode)).el);
     if (extra) row1.appendChild(new ModeSwitch(extra.label, extra.options, extra.value, (id) => extra.onChange(id)).el);
     const row2 = el('div', 'row');
     const lab = el('label');
@@ -214,11 +242,37 @@ export class Toolbar implements CardView {
       ...(sceneId && this.fromScene[sceneId] ? [button('🚗 Ver en el coche', 'chip blue', this.h.toCar, 'Ver esta pieza en el coche')] : []),
       button('▼ Plegar', 'chip primary', this.h.fold, 'Plegar el modelo al papel'),
     );
-    this.panel.append(p, row1, row2);
+    const rows: HTMLElement[] = [p, row1];
+    if (scene && param && format) {
+      slider = new ParamSlider(
+        param,
+        scene.paramValue,
+        format,
+        (v) => {
+          scene.setParam(v);
+          this.trainer?.refresh();
+          const id = modeForValue(modes, v);
+          if (sw && id !== sw.value) sw.set(id);
+        },
+        announceParam,
+      );
+      const row = el('div', 'row param-row');
+      row.appendChild(slider.el);
+      rows.push(row);
+    }
+    if (scene?.trainer) {
+      this.trainer = new TrainerControls(scene, (m) => this.announce(m), throttle);
+      const row = el('div', 'row trainer-row');
+      row.appendChild(this.trainer.el);
+      rows.push(row);
+    }
+    this.panel.append(...rows, row2);
     this.panel.hidden = false;
     this.btn3d.hidden = true;
   }
   hideScenePanel(): void {
+    this.trainer?.dispose();
+    this.trainer = undefined;
     this.panel.hidden = true;
     this.panel.innerHTML = '';
   }

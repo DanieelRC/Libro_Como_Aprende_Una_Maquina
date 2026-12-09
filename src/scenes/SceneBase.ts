@@ -6,6 +6,20 @@ import gsap from 'gsap';
 import type { Book, SceneDef, ScenePart } from '../types';
 import { BLUE, INK, InkKit } from '../render/InkMaterial';
 import { FlowParticles, FLOW_COLORS } from '../flow/FlowParticles';
+import { prefersReducedMotion } from '../config';
+import { TrainingState, type TrainListener, type TrainState, type Trainer } from './training';
+
+export type { Trainer, TrainState } from './training';
+
+/** Cómo muestra y anuncia la escena su parámetro (§11.1). */
+export interface ParamHooks {
+  /** Valor para el control: «0.30». */
+  format(v: number): string;
+  /** Efecto en palabras para aria-live: «la bola baja sin pasarse». */
+  announce(v: number): string;
+  /** La escena aplica el valor (antes de que se reinicie el entrenamiento). */
+  onChange(v: number): void;
+}
 
 export interface SceneContext {
   def: SceneDef;
@@ -50,6 +64,10 @@ export abstract class SceneBase {
   extraSwitch?: ExtraSwitch;
   /** Pieza que se puede girar arrastrando (M-02: la leva). */
   dragPart?: string;
+  /** Formato, anuncio y aplicación del parámetro (solo si `def.param`). */
+  paramHooks?: ParamHooks;
+  /** Estado del parámetro y del entrenamiento; lógica pura en training.ts. */
+  private readonly training: TrainingState;
   protected decorOutline: THREE.ShaderMaterial;
   private ghosts = new Map<string, THREE.Group>();
 
@@ -59,6 +77,11 @@ export abstract class SceneBase {
     this.flows = new FlowParticles(900, ctx.dpr);
     this.decorOutline = this.kit.outlineMaterial();
     this.mode = this.def.modes.find((m) => m.default)?.id ?? this.def.modes[0]?.id ?? '';
+    // El valor inicial es el preajuste del modo por defecto, si lo tiene.
+    const param = this.def.param;
+    const preset = this.def.modes.find((m) => m.id === this.mode)?.value;
+    this.training = new TrainingState(param ? (preset ?? param.default) : 0, prefersReducedMotion);
+    this.training.onParam = (v) => this.paramHooks?.onChange(v);
     this.root.name = this.def.id;
     this.root.add(this.model, this.flows.points);
   }
@@ -131,6 +154,44 @@ export abstract class SceneBase {
         speed: f.speed ?? 0.4,
       });
     }
+  }
+
+  // ---------- parámetro y entrenamiento (§6.3 a/b, §11.1) ----------
+  /** Algoritmo entrenable; la escena lo asigna en `build()`. */
+  get trainer(): Trainer | undefined {
+    return this.training.trainer;
+  }
+  set trainer(t: Trainer | undefined) {
+    this.training.trainer = t;
+  }
+  get paramValue(): number {
+    return this.training.paramValue;
+  }
+  get trainState(): TrainState {
+    return this.training.state;
+  }
+  get lossHistory(): readonly number[] {
+    return this.training.lossHistory;
+  }
+  /** Avisa de cada paso (y del salto final con movimiento reducido). */
+  get onTrain(): TrainListener | undefined {
+    return this.training.onTrain;
+  }
+  set onTrain(f: TrainListener | undefined) {
+    this.training.onTrain = f;
+  }
+  /** Aplica el valor (paramHooks.onChange) y reinicia el entrenamiento si estaba en marcha. */
+  setParam(v: number): void {
+    this.training.setParam(v);
+  }
+  train(): void {
+    this.training.train();
+  }
+  pause(): void {
+    this.training.pause();
+  }
+  resetTraining(): void {
+    this.training.resetTraining();
   }
 
   // ---------- estado ----------
@@ -289,6 +350,7 @@ export abstract class SceneBase {
 
   update(dt: number, reducedMotion: boolean): void {
     if (!reducedMotion) this.time += dt;
+    this.training.tick();
     this.animate(reducedMotion ? 0 : dt);
     for (const f of this.def.flows) {
       const on = f.modes.includes(this.mode) ? this.flowGate(f.id) : 0;
@@ -302,6 +364,7 @@ export abstract class SceneBase {
   protected extraFlows(): void {}
 
   dispose(): void {
+    this.training.onTrain = undefined;
     for (const g of this.ghosts.values()) this.root.remove(g);
     this.ghosts.clear();
     gsap.killTweensOf(this.root);
