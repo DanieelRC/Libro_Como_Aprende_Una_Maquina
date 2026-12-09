@@ -271,3 +271,22 @@ legend { font-weight: 700; margin-bottom: 6px; font-size: 18px; }
   .ex-step, .ex-quiz { bottom: 68px; }
   .ex-step-text { font-size: 17px; }
 }
+
+/* §11.1 — parámetro de la escena (regla impresa) y controles de entrenamiento */
+.param-slider { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.param-slider .param-track { position: relative; display: inline-block; padding-bottom: 8px; }
+.scene-panel .param-slider input[type='range'] { width: 220px; margin: 0; display: block; }
+.param-ruler {
+  position: absolute; left: 8px; right: 8px; bottom: 0; height: 7px; pointer-events: none;
+  border-right: 1px solid var(--ink);
+  background: repeating-linear-gradient(to right, var(--ink) 0 1px, transparent 1px calc(100% / var(--n, 10)));
+}
+.param-value { font-family: var(--hand); font-size: 26px; line-height: 1; color: var(--blue); min-width: 3.5ch; }
+.trainer-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.trainer-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+.trainer-buttons .chip[aria-pressed='true'] { font-weight: 700; border-color: var(--blue); }
+.trainer-buttons .chip:disabled { color: var(--ink-soft); cursor: default; }
+.loss-chart { display: block; width: 220px; height: 90px; border: 1px solid var(--ink); border-radius: 6px; background: var(--paper); }
+@media (max-width: 760px) {
+  .scene-panel .param-slider input[type='range'] { width: 160px; }
+}

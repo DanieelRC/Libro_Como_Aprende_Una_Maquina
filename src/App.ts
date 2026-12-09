@@ -103,7 +103,7 @@ export class App {
     this.interaction.onSeeSource = (section) => void this.goSection(section);
     this.popup.onOpened = (s) => {
       this.interaction.attach(s);
-      this.ui.showScenePanel(s.def.instruction, s.def.modes, s.mode, 'Modo', s.extraSwitch, s.def.id);
+      this.ui.showScenePanel(s.def.instruction, s.def.modes, s.mode, 'Modo', s.extraSwitch, s.def.id, s);
       this.ui.announce(`Escena ${s.def.id}: ${s.def.title}. ${s.def.description}`);
       this.ui.setLegibilityHint(false);
     };

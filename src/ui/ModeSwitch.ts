@@ -48,19 +48,25 @@ export class ModeSwitch {
       this.buttons.set(o.id, b);
       this.el.appendChild(b);
     }
-    requestAnimationFrame(() => this.set(value, false));
+    this.current = value;
+    requestAnimationFrame(() => this.set(this.current || null, false));
     addEventListener('resize', () => this.place(false));
   }
 
   private current = '';
-  set(id: string, draw = true): void {
-    this.current = id;
+  get value(): string | null {
+    return this.current || null;
+  }
+  /** Marca una opción; `null` deja todas sin marcar (el control no coincide con ningún preajuste). */
+  set(id: string | null, draw = true): void {
+    this.current = id ?? '';
     for (const [k, b] of this.buttons) b.setAttribute('aria-pressed', String(k === id));
     this.place(draw);
   }
 
   private place(draw: boolean): void {
     const b = this.buttons.get(this.current);
+    this.svg.style.visibility = b ? '' : 'hidden';
     if (!b || !b.offsetWidth) return;
     const w = b.offsetWidth + 10;
     const h = b.offsetHeight + 4;
