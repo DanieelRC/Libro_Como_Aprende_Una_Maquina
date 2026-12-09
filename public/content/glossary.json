@@ -1,1 +1,9 @@
-[]
+[
+ {"term":"Dato","def":"Un ejemplo concreto: una entrada x junto con el valor real y que le corresponde."},
+ {"term":"Error cuadrático medio","def":"Promedio de los residuos elevados al cuadrado; resume en un número qué tan lejos queda el modelo de los datos."},
+ {"term":"Intercepto","def":"Altura de la recta cuando x vale cero; la sube o la baja sin girarla."},
+ {"term":"Modelo","def":"Regla con parámetros ajustables que convierte una entrada en una predicción."},
+ {"term":"Pendiente","def":"Cuánto sube la recta por cada unidad que avanza x; controla su inclinación."},
+ {"term":"Regresión lineal","def":"Método que busca la recta que mejor sigue a un grupo de puntos."},
+ {"term":"Residuo","def":"Diferencia vertical entre un dato y la predicción del modelo para ese dato."}
+]
