@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { BowlTrainer, DIVERGED_MSG, rateEffect } from '../src/scenes/builders/a03';
-import { DIVERGE_LIMIT } from '../src/ml/gd';
+import { A03_W1, A03_W2, BowlTrainer, DIVERGED_MSG, rateEffect } from '../src/scenes/builders/a03';
+import { BOWL_A03, DIVERGE_LIMIT, bowlLoss } from '../src/ml/gd';
 import { TrainingState, runToEnd } from '../src/scenes/training';
 
 const finite = (xs: number[]) => xs.every((x) => Number.isFinite(x));
@@ -25,20 +25,41 @@ describe('A-03 BowlTrainer', () => {
     expect(t.outcome).toBeNull();
   });
 
-  it('paso grande (0.95): se sale del valle, se detiene en el borde y lo anuncia', () => {
-    const t = new BowlTrainer(0.95);
+  it('paso grande (0.9): salta de ladera en ladera cada vez más arriba y se sale por el borde', () => {
+    const t = new BowlTrainer(0.9);
     const losses = runToEnd(t);
     expect(t.diverged).toBe(true);
     expect(t.done).toBe(true);
-    expect(losses.at(-1)).toBe(DIVERGE_LIMIT);
     expect(t.outcome).toBe(DIVERGED_MSG);
+    expect(losses.length).toBeGreaterThanOrEqual(4); // ≥ 3 saltos visibles y la salida
+    for (let i = 1; i < losses.length; i++) expect(losses[i]).toBeGreaterThan(losses[i - 1]);
+    // El último punto queda en el borde de la ventana, con la pérdida real de ese punto.
+    const onEdge = [A03_W1[0], A03_W1[1]].some((b) => Math.abs(t.w1 - b) < 1e-9) || [A03_W2[0], A03_W2[1]].some((b) => Math.abs(t.w2 - b) < 1e-9);
+    expect(onEdge).toBe(true);
+    expect(losses.at(-1)).toBeCloseTo(bowlLoss(BOWL_A03, t.w1, t.w2), 12);
+    expect(losses.at(-1)!).toBeLessThan(DIVERGE_LIMIT);
     const n = t.steps;
     t.step();
     expect(t.steps).toBe(n); // ya no se mueve
   });
 
+  it('los pasos que no salen de la ventana se quedan dentro (0.75–0.83 no diverge)', () => {
+    for (const lr of [0.75, 0.8, 0.83]) {
+      const t = new BowlTrainer(lr);
+      runToEnd(t);
+      expect(t.diverged).toBe(false);
+      for (let i = 0; i <= t.steps; i++) {
+        expect(t.path[i * 2]).toBeGreaterThanOrEqual(A03_W1[0]);
+        expect(t.path[i * 2]).toBeLessThanOrEqual(A03_W1[1]);
+        expect(t.path[i * 2 + 1]).toBeGreaterThanOrEqual(A03_W2[0]);
+        expect(t.path[i * 2 + 1]).toBeLessThanOrEqual(A03_W2[1]);
+      }
+    }
+  });
+
   it('nunca produce NaN, ni con la tasa máxima', () => {
-    for (const lr of [0.01, 0.5, 0.84, 1, 1.1]) {
+    for (let i = 1; i <= 110; i++) {
+      const lr = i / 100; // todo el rango del control, 0.01 … 1.1
       const t = new BowlTrainer(lr);
       const losses = runToEnd(t);
       expect(finite(losses)).toBe(true);
@@ -47,7 +68,7 @@ describe('A-03 BowlTrainer', () => {
   });
 
   it('reset parte del inicio con la tasa actual (onChange)', () => {
-    const t = new BowlTrainer(0.95);
+    const t = new BowlTrainer(0.9);
     runToEnd(t);
     t.lr = 0.3;
     t.reset();
@@ -70,6 +91,6 @@ describe('A-03 BowlTrainer', () => {
     expect(rateEffect(0.02)).toMatch(/despacio/);
     expect(rateEffect(0.3)).toMatch(/sin pasarse/);
     expect(rateEffect(0.6)).toMatch(/rebota/);
-    expect(rateEffect(0.95)).toMatch(/se aleja/);
+    expect(rateEffect(0.9)).toMatch(/se aleja/);
   });
 });

@@ -7,9 +7,12 @@ import { SceneBase, type Trainer } from '../SceneBase';
 
 /** Pesos de partida de la bola. */
 export const A03_START = { w1: -0.8, w2: 0.9 } as const;
-/** Ventana de pesos que se dibuja. */
-export const A03_W1: readonly [number, number] = [-1, 1.6];
-export const A03_W2: readonly [number, number] = [-1.4, 1.2];
+/**
+ * Ventana de pesos que se dibuja: cuadrada y centrada en el mínimo (0.6, −0.4), con
+ * espacio para ver unos tres saltos de un paso grande antes de que la bola se salga.
+ */
+export const A03_W1: readonly [number, number] = [-1.6, 2.8];
+export const A03_W2: readonly [number, number] = [-2.6, 1.8];
 export const DIVERGED_MSG = 'Paso grande: la bola se salió del valle';
 const DONE_LOSS = 1e-3;
 
@@ -31,6 +34,8 @@ export class BowlTrainer implements Trainer {
     public lr: number,
     readonly bowl: Bowl = BOWL_A03,
     private start: { w1: number; w2: number } = A03_START,
+    private win1: readonly [number, number] = A03_W1,
+    private win2: readonly [number, number] = A03_W2,
   ) {
     this.reset();
   }
@@ -46,18 +51,33 @@ export class BowlTrainer implements Trainer {
     this.path[1] = this.w2;
   }
 
+  /**
+   * Un paso. Salir de la ventana dibujada cuenta como divergencia en esta escena: la bola
+   * se queda en el borde, donde el tramo cruza la ventana, y la pérdida es la de ese punto.
+   */
   step(): number {
     if (this.done || this.steps >= this.maxSteps) return this.loss;
     const r = bowlStep(this.bowl, this.w1, this.w2, this.lr);
-    this.w1 = r.w1;
-    this.w2 = r.w2;
-    this.loss = r.loss;
-    this.diverged = r.diverged;
+    let n1 = r.w1;
+    let n2 = r.w2;
+    let loss = r.loss;
+    let diverged = r.diverged;
+    const t = exitFraction(this.w1, this.w2, n1, n2, this.win1, this.win2);
+    if (t < 1) {
+      n1 = this.w1 + (n1 - this.w1) * t;
+      n2 = this.w2 + (n2 - this.w2) * t;
+      loss = bowlLoss(this.bowl, n1, n2);
+      diverged = true;
+    }
+    this.w1 = n1;
+    this.w2 = n2;
+    this.loss = loss;
+    this.diverged = diverged;
     this.steps++;
     this.rev++;
-    this.path[this.steps * 2] = r.w1;
-    this.path[this.steps * 2 + 1] = r.w2;
-    return r.loss;
+    this.path[this.steps * 2] = n1;
+    this.path[this.steps * 2 + 1] = n2;
+    return loss;
   }
 
   get done(): boolean {
@@ -67,6 +87,28 @@ export class BowlTrainer implements Trainer {
   get outcome(): string | null {
     return this.diverged ? DIVERGED_MSG : null;
   }
+}
+
+/**
+ * Fracción t ∈ [0, 1] del tramo (a → b) en la que sale de la ventana; 1 si b queda dentro.
+ * `a` está dentro (o en el borde) de la ventana.
+ */
+export function exitFraction(
+  a1: number,
+  a2: number,
+  b1: number,
+  b2: number,
+  win1: readonly [number, number],
+  win2: readonly [number, number],
+): number {
+  let t = 1;
+  const cut = (a: number, b: number, lo: number, hi: number) => {
+    if (b > hi) t = Math.min(t, (hi - a) / (b - a));
+    else if (b < lo) t = Math.min(t, (lo - a) / (b - a));
+  };
+  cut(a1, b1, win1[0], win1[1]);
+  cut(a2, b2, win2[0], win2[1]);
+  return Number.isFinite(t) ? Math.min(1, Math.max(0, t)) : 0;
 }
 
 /** Efecto de una tasa en palabras (aria-live). */
@@ -81,11 +123,13 @@ export function rateEffect(v: number, bowl: Bowl = BOWL_A03): string {
 
 // ---------- escala del diorama ----------
 const BASE_H = 0.035;
-const S = 0.3; // unidades de escena por unidad de peso
+const S = 0.18; // unidades de escena por unidad de peso
 const CW1 = (A03_W1[0] + A03_W1[1]) / 2;
 const CW2 = (A03_W2[0] + A03_W2[1]) / 2;
 const Y0 = BASE_H + 0.04; // altura del fondo del valle (deja ver la cara rayada)
-const K = 0.06; // altura por unidad de error
+// Altura por unidad de error. Error máximo en la ventana ≈ 8.2 (esquinas); el borde delantero
+// (w₁ = −1.6) solo llega a ≈ 2.4, así que no tapa el fondo del valle desde la cámara de 30°.
+const K = 0.032;
 const BALL_R = 0.032;
 const LIFT = 0.006; // el rastro flota sobre la superficie
 const GRID = 72;
@@ -93,10 +137,12 @@ const SUB = 8; // subdivisiones de cada tramo del rastro para seguir la curvatur
 const ARROW_MAX = 0.24;
 const MAX_POINTS = 81;
 
-const xOf = (w1: number) => (w1 - CW1) * S;
-const zOf = (w2: number) => -(w2 - CW2) * S;
-const w1Of = (x: number) => x / S + CW1;
-const w2Of = (z: number) => -z / S + CW2;
+// w₂ va a lo ancho (la dirección empinada: un paso grande salta de lado a lado, a la vista)
+// y w₁ hacia el fondo.
+const xOf = (w2: number) => (w2 - CW2) * S;
+const zOf = (w1: number) => -(w1 - CW1) * S;
+const w2Of = (x: number) => x / S + CW2;
+const w1Of = (z: number) => -z / S + CW1;
 
 const SURFACE_VS = /* glsl */ `
   uniform float uY0, uK;
@@ -111,7 +157,7 @@ const SURFACE_VS = /* glsl */ `
     #include <clipping_planes_vertex>
   }`;
 // Papel blanco, rayado diagonal en las laderas en sombra (cruzado en las más oscuras)
-// y curvas de nivel en tinta a error = (i/4)².
+// y curvas de nivel en tinta a error = (i/3)².
 const SURFACE_FS = /* glsl */ `
   uniform vec3 uPaper, uHatch, uInk, uLight;
   uniform float uSpacing, uWidth, uFreq;
@@ -189,7 +235,7 @@ export class A03 extends SceneBase {
     surface.add(top, new THREE.Mesh(k.disposer.track(this.wallGeometry(span)), k.hatch));
     const aw1 = 1.35;
     const aw2 = 0.85;
-    this.addPart('superficie', surface, new THREE.Vector3(xOf(aw1), this.h(aw1, aw2) + 0.01, zOf(aw2)));
+    this.addPart('superficie', surface, new THREE.Vector3(xOf(aw2), this.h(aw1, aw2) + 0.01, zOf(aw1)));
 
     // 2 Bola: los pesos actuales.
     this.ball = new THREE.Group();
@@ -232,7 +278,7 @@ export class A03 extends SceneBase {
     const ring = this.mesh(new THREE.TorusGeometry(0.034, 0.0035, 8, 40).rotateX(-Math.PI / 2));
     ring.position.y = 0.003;
     valley.add(stake, this.mesh(flagGeo, PALETTE.blueLight), ring);
-    valley.position.set(xOf(c.c1), Y0, zOf(c.c2));
+    valley.position.set(xOf(c.c2), Y0, zOf(c.c1));
     this.addPart('valle', valley, new THREE.Vector3(0.03, 0.085, 0));
 
     // 5 Rastro: línea azul y un punto de tinta por cada paso.
@@ -275,30 +321,21 @@ export class A03 extends SceneBase {
   /** Punto (con normal opcional) sobre la superficie, desplazado `lift` a lo largo de la normal. */
   private surfacePoint(w1: number, w2: number, lift: number, out: THREE.Vector3, normal = this.n): THREE.Vector3 {
     const b = this.gd.bowl;
-    const dydx = (K * 2 * b.a * (w1 - b.c1)) / S;
-    const dydz = (-K * 2 * b.b * (w2 - b.c2)) / S;
+    const dydx = (K * 2 * b.b * (w2 - b.c2)) / S;
+    const dydz = (-K * 2 * b.a * (w1 - b.c1)) / S;
     normal.set(-dydx, 1, -dydz).normalize();
-    return out.set(xOf(w1), this.h(w1, w2), zOf(w2)).addScaledVector(normal, lift);
+    return out.set(xOf(w2), this.h(w1, w2), zOf(w1)).addScaledVector(normal, lift);
   }
 
-  /** Lleva un punto fuera de la ventana al borde, a lo largo de la recta desde el mínimo. */
+  /**
+   * Salvaguarda: el entrenador ya se detiene en el borde de la ventana, pero cualquier punto
+   * de fuera se dibuja en el borde, a lo largo de la recta desde el mínimo.
+   */
   private clampDisplay(w1: number, w2: number): { w1: number; w2: number } {
     const b = this.gd.bowl;
-    const m = BALL_R / S; // margen para que la bola no cuelgue del borde
-    const lo1 = A03_W1[0] + m;
-    const hi1 = A03_W1[1] - m;
-    const lo2 = A03_W2[0] + m;
-    const hi2 = A03_W2[1] - m;
-    const d1 = w1 - b.c1;
-    const d2 = w2 - b.c2;
-    let t = 1;
-    if (w1 > hi1) t = Math.min(t, (hi1 - b.c1) / d1);
-    if (w1 < lo1) t = Math.min(t, (lo1 - b.c1) / d1);
-    if (w2 > hi2) t = Math.min(t, (hi2 - b.c2) / d2);
-    if (w2 < lo2) t = Math.min(t, (lo2 - b.c2) / d2);
-    if (!Number.isFinite(t) || t < 0) t = 0;
-    this.disp.w1 = b.c1 + d1 * t;
-    this.disp.w2 = b.c2 + d2 * t;
+    const t = exitFraction(b.c1, b.c2, w1, w2, A03_W1, A03_W2);
+    this.disp.w1 = b.c1 + (w1 - b.c1) * t;
+    this.disp.w2 = b.c2 + (w2 - b.c2) * t;
     return this.disp;
   }
 
@@ -313,7 +350,7 @@ export class A03 extends SceneBase {
       for (let j = 0; j < n; j++) {
         const x = -span / 2 + (i / GRID) * span;
         const z = -span / 2 + (j / GRID) * span;
-        this.surfacePoint(w1Of(x), w2Of(z), 0, p, nn);
+        this.surfacePoint(w1Of(z), w2Of(x), 0, p, nn);
         p.toArray(pos, (i * n + j) * 3);
         nn.toArray(nor, (i * n + j) * 3);
       }
@@ -351,7 +388,7 @@ export class A03 extends SceneBase {
         const u = i / GRID;
         const x = s.from[0] + (s.to[0] - s.from[0]) * u;
         const z = s.from[1] + (s.to[1] - s.from[1]) * u;
-        pos.push(x, BASE_H, z, x, this.h(w1Of(x), w2Of(z)), z);
+        pos.push(x, BASE_H, z, x, this.h(w1Of(z), w2Of(x)), z);
         nor.push(...s.n, ...s.n);
       }
       for (let i = 0; i < GRID; i++) {
@@ -383,7 +420,7 @@ export class A03 extends SceneBase {
           uLight: { value: new THREE.Vector3(-0.45, 0.85, 0.3).normalize() },
           uSpacing: { value: 6 * dpr },
           uWidth: { value: 0.8 * dpr },
-          uFreq: { value: 4 },
+          uFreq: { value: 3 },
         },
         vertexShader: SURFACE_VS,
         fragmentShader: SURFACE_FS,
@@ -415,8 +452,8 @@ export class A03 extends SceneBase {
     cone(hs + 0.012, y, e, 0, -Math.PI / 2);
     cone(-e, y, -hs - 0.012, -Math.PI / 2, 0);
     cone(-e, topY + 0.012, e, 0, 0);
-    this.label('w', '1', hs + 0.01, y + 0.03, e + 0.03);
-    this.label('w', '2', -e - 0.03, y + 0.03, -hs + 0.01);
+    this.label('w', '2', hs + 0.01, y + 0.03, e + 0.03);
+    this.label('w', '1', -e - 0.03, y + 0.03, -hs + 0.01);
     this.label('error', '', -e - 0.05, topY + 0.03, e);
   }
 
@@ -507,7 +544,7 @@ export class A03 extends SceneBase {
     const s1 = -t.lr * 2 * b.a * (w1 - b.c1);
     const s2 = -t.lr * 2 * b.b * (w2 - b.c2);
     const slope = 2 * b.a * (dw1 - b.c1) * s1 + 2 * b.b * (dw2 - b.c2) * s2;
-    this.v.set(s1 * S, K * slope, -s2 * S);
+    this.v.set(s2 * S, K * slope, -s1 * S);
     const len = this.v.length();
     if (Number.isFinite(len) && len > 1e-6) this.dir.copy(this.v).divideScalar(len);
     const L = Math.min(Math.max(Number.isFinite(len) ? len : ARROW_MAX, 0.05), ARROW_MAX);
