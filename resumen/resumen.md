@@ -24,11 +24,11 @@ Las páginas que explican un concepto traen una figura 3D. Tócala y se levanta 
 
 ### Regresión lineal {#regresion-lineal}
 
-Imagina una tabla con clavos dispersos. Quieres tensar un hilo recto que pase lo más cerca posible de todos. No puede tocarlos todos a la vez. Lo giras y lo subes o bajas hasta que ningún clavo queda demasiado lejos. La regresión lineal hace lo mismo con datos: busca la recta que mejor sigue a un grupo de puntos.
+Imagina una tabla con clavos dispersos. Quieres tensar un hilo recto que pase lo más cerca posible de todos. No puede tocarlos todos a la vez. Lo giras y lo subes o bajas hasta que, en conjunto, los clavos quedan lo más cerca posible. La regresión lineal hace lo mismo con datos: busca la recta que mejor sigue a un grupo de puntos.
 
 Cada punto es un dato con una entrada, x, y un valor real, y. La recta es el modelo: para cada x propone una predicción, ŷ. Dos números la definen. La pendiente, w, dice cuánto sube la recta por cada paso en x. El intercepto, b, dice a qué altura cruza el eje vertical.
 
-El residuo es la distancia vertical entre un dato y la recta. Si el punto queda arriba, el residuo es positivo; si queda abajo, es negativo. Un residuo pequeño significa que el modelo casi acertó con ese dato.
+El residuo es la diferencia vertical entre un dato y la recta. Si el punto queda arriba, el residuo es positivo; si queda abajo, es negativo. Un residuo pequeño significa que el modelo casi acertó con ese dato.
 
 Para juzgar la recta completa, se elevan al cuadrado todos los residuos y se promedian. Ese número es el error cuadrático medio. Al elevar al cuadrado, los signos ya no se cancelan y los errores grandes pesan mucho más que los pequeños. Entrenar es mover la pendiente y el intercepto, poco a poco, en la dirección que baja ese error.
 
@@ -53,7 +53,7 @@ Un modelo aprende de la misma forma. El cerro es el error: qué tan lejos quedan
 
 Sentir la pendiente con los pies es calcular el gradiente. El gradiente indica hacia dónde sube más rápido el error. El modelo da un paso justo en la dirección contraria. Por eso el método se llama descenso del gradiente.
 
-En la figura de la derecha solo hay dos pesos, así que el terreno cabe sobre una mesa. Al pulsar Entrenar, la bola baja paso a paso y la gráfica anota el error de cada paso.
+En la figura solo hay dos pesos, así que el terreno cabe sobre una mesa. Al presionar Entrenar, la bola baja paso a paso y la gráfica anota el error de cada paso.
 
 **Intuición:** El tamaño de cada paso es la tasa de aprendizaje. Con pasos muy cortos avanzas seguro, pero tardas muchísimo. Con pasos medianos llegas pronto al fondo.
 
@@ -69,4 +69,8 @@ w ← w − η · ∂E/∂w
 
 ### Fuentes {#fuentes}
 
-- Por completar: las fuentes se agregan junto con cada capítulo.
+- Google for Developers. Machine Learning Crash Course: Linear regression (capítulo 2). https://developers.google.com/machine-learning/crash-course/linear-regression
+- Google for Developers. Machine Learning Crash Course: Linear regression: Loss (residuo, ECM; capítulo 2). https://developers.google.com/machine-learning/crash-course/linear-regression/loss
+- Google for Developers. Machine Learning Crash Course: Linear regression: Gradient descent (capítulo 3). https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent
+- Google for Developers. Machine Learning Crash Course: Linear regression: Hyperparameters (tasa de aprendizaje; capítulo 3). https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters
+- scikit-learn. Documentación de LinearRegression (mínimos cuadrados ordinarios; capítulo 2). https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html

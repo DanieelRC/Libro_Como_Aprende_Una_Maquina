@@ -1,6 +1,6 @@
 {
  "title": "Cómo aprende una máquina",
- "generated": "2026-12-10T03:32:18.314Z",
+ "generated": "2026-12-10T03:47:35.931Z",
  "chapters": [
   {
    "id": "introduccion",
@@ -12,7 +12,7 @@
    "id": "capitulo-2",
    "label": "Capítulo 2",
    "title": "Ajustar una recta",
-   "firstPage": 5
+   "firstPage": 4
   },
   {
    "id": "capitulo-3",
@@ -38,7 +38,7 @@
    "id": "regresion-lineal",
    "title": "Regresión lineal",
    "chapter": "capitulo-2",
-   "firstPage": 5
+   "firstPage": 4
   },
   {
    "id": "descenso-del-gradiente",
@@ -88,7 +88,7 @@
       },
       {
        "label": "Capítulo 2. Ajustar una recta",
-       "page": 5
+       "page": 4
       },
       {
        "label": "Capítulo 3. Bajar la cuesta del error",
@@ -156,13 +156,6 @@
   },
   {
    "n": 4,
-   "kind": "blank",
-   "chapter": "capitulo-2",
-   "section": "regresion-lineal",
-   "blocks": []
-  },
-  {
-   "n": 5,
    "kind": "text",
    "chapter": "capitulo-2",
    "section": "regresion-lineal",
@@ -180,7 +173,7 @@
      "t": "p",
      "runs": [
       {
-       "text": "Imagina una tabla con clavos dispersos. Quieres tensar un hilo recto que pase lo más cerca posible de todos. No puede tocarlos todos a la vez. Lo giras y lo subes o bajas hasta que ningún clavo queda demasiado lejos. La regresión lineal hace lo mismo con datos: busca la recta que mejor sigue a un grupo de puntos."
+       "text": "Imagina una tabla con clavos dispersos. Quieres tensar un hilo recto que pase lo más cerca posible de todos. No puede tocarlos todos a la vez. Lo giras y lo subes o bajas hasta que, en conjunto, los clavos quedan lo más cerca posible. La regresión lineal hace lo mismo con datos: busca la recta que mejor sigue a un grupo de puntos."
       }
      ]
     },
@@ -196,18 +189,26 @@
      "t": "p",
      "runs": [
       {
-       "text": "El residuo es la distancia vertical entre un dato y la recta. Si el punto queda arriba, el residuo es positivo; si queda abajo, es negativo. Un residuo pequeño significa que el modelo casi acertó con ese dato."
+       "text": "El residuo es la diferencia vertical entre un dato y la recta. Si el punto queda arriba, el residuo es positivo; si queda abajo, es negativo. Un residuo pequeño"
       }
      ]
     }
    ]
   },
   {
-   "n": 6,
+   "n": 5,
    "kind": "text",
    "chapter": "capitulo-2",
    "section": "regresion-lineal",
    "blocks": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "significa que el modelo casi acertó con ese dato."
+      }
+     ]
+    },
     {
      "t": "p",
      "runs": [
@@ -233,7 +234,15 @@
        "text": "una recta solo sirve si la relación entre x y y es más o menos recta. Si los datos forman una curva, la mejor recta posible seguirá fallando de forma sistemática, por mucho que se entrene."
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "kind": "text",
+   "chapter": "capitulo-2",
+   "section": "regresion-lineal",
+   "blocks": [
     {
      "t": "eq",
      "lines": [
@@ -310,7 +319,7 @@
      "t": "p",
      "runs": [
       {
-       "text": "En la figura de la derecha solo hay dos pesos, así que el terreno cabe sobre una mesa. Al pulsar Entrenar, la bola baja paso a paso y la gráfica anota el error de cada paso."
+       "text": "En la figura solo hay dos pesos, así que el terreno cabe sobre una mesa. Al presionar Entrenar, la bola baja paso a paso y la gráfica anota el error de cada paso."
       }
      ]
     },
@@ -331,6 +340,14 @@
        "text": "Un paso demasiado grande se pasa del valle. Caes en la ladera de enfrente, más arriba que antes, y cada salto te aleja más. Al final la bola puede salirse del valle. Si el error sube en vez de bajar, prueba una tasa más pequeña."
       }
      ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "En símbolos, w es un peso, η (la letra griega eta) es la tasa de aprendizaje y ∂E/∂w es la pendiente del"
+      }
+     ]
     }
    ]
   },
@@ -344,7 +361,7 @@
      "t": "p",
      "runs": [
       {
-       "text": "En símbolos, w es un peso, η (la letra griega eta) es la tasa de aprendizaje y ∂E/∂w es la pendiente del error en la dirección de ese peso. La misma regla se aplica a todos los pesos en cada paso:"
+       "text": "error en la dirección de ese peso. La misma regla se aplica a todos los pesos en cada paso:"
       }
      ]
     },
@@ -390,11 +407,36 @@
     {
      "t": "list",
      "items": [
-      "Por completar: las fuentes se agregan junto con cada capítulo."
+      "Google for Developers. Machine Learning Crash Course: Linear regression (capítulo 2). https://developers.google.com/machine-learning/crash-course/linear-regression",
+      "Google for Developers. Machine Learning Crash Course: Linear regression: Loss (residuo, ECM; capítulo 2). https://developers.google.com/machine-learning/crash-course/linear-regression/loss",
+      "Google for Developers. Machine Learning Crash Course: Linear regression: Gradient descent (capítulo 3). https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+      "Google for Developers. Machine Learning Crash Course: Linear regression: Hyperparameters (tasa de aprendizaje; capítulo 3). https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters",
+      "scikit-learn. Documentación de LinearRegression (mínimos cuadrados ordinarios; capítulo 2). https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html"
      ]
     }
    ],
-   "links": []
+   "links": [
+    {
+     "label": "Google for Developers. Machine Learning Crash Course: Linear regression (capítulo 2)",
+     "href": "https://developers.google.com/machine-learning/crash-course/linear-regression"
+    },
+    {
+     "label": "Google for Developers. Machine Learning Crash Course: Linear regression: Loss (residuo, ECM; capítulo 2)",
+     "href": "https://developers.google.com/machine-learning/crash-course/linear-regression/loss"
+    },
+    {
+     "label": "Google for Developers. Machine Learning Crash Course: Linear regression: Gradient descent (capítulo 3)",
+     "href": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
+    },
+    {
+     "label": "Google for Developers. Machine Learning Crash Course: Linear regression: Hyperparameters (tasa de aprendizaje; capítulo 3)",
+     "href": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters"
+    },
+    {
+     "label": "scikit-learn. Documentación de LinearRegression (mínimos cuadrados ordinarios; capítulo 2)",
+     "href": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html"
+    }
+   ]
   }
  ]
 }

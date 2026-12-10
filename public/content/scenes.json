@@ -10,7 +10,7 @@
     "svg": "figures/a-02.svg",
     "caption": "Cada esfera es un dato; los segmentos naranja son el error de cada punto. Simplificación: 24 datos y una sola variable de entrada"
    },
-   "instruction": "Pulsa Entrenar y mira cómo se acomoda la recta; mueve el ruido o toca los residuos (3)",
+   "instruction": "Presiona Entrenar y mira cómo se acomoda la recta; mueve el ruido o toca los residuos (3)",
    "timeScale": "Cada paso mostrado es una actualización de la recta",
    "description": "Diagrama de dispersión sobre una base blanca. Veinticuatro esferas azules son los datos; una recta oscura es el modelo y unos segmentos naranja unen cada dato con la recta. Al entrenar, la recta gira y sube hasta pasar entre los puntos, y los segmentos se acortan. Puntos azules recorren la recta de izquierda a derecha.",
    "param": {
@@ -64,7 +64,7 @@
      ],
      "card": "Es la predicción del modelo: para cada x propone un valor ŷ. Entrenar es girarla y subirla o bajarla hasta que pase cerca de todos los puntos.",
      "tech": "ŷ = w · x + b; empieza plana, con w = 0 y b = 0",
-     "today": "Con muchas variables la idea es la misma, y sigue siendo un primer modelo de referencia muy usado."
+     "today": "Con muchas variables la idea es la misma. Es la base de muchos modelos más complejos."
     },
     {
      "n": 3,
@@ -101,7 +101,7 @@
       0.18
      ],
      "card": "Es la altura de la recta cuando x vale cero. Cambiarlo sube o baja toda la recta sin girarla.",
-     "tech": "Tasa de aprendizaje 0.5 para w y para b"
+     "tech": "Se corrige en cada paso con la derivada del ECM respecto a b"
     },
     {
      "n": 6,
