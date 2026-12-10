@@ -580,7 +580,8 @@ export class PageComposer {
   ): number {
     const full = runs.map((r) => r.text).join('');
     const ranges = hotspots ? this.termRanges(full) : [];
-    const words: { w: string; bold: boolean; term?: string }[] = [];
+    // `glue`: trozo que sigue a otro de la misma palabra (enlace partido); va sin espacio antes.
+    const words: { w: string; bold: boolean; term?: string; glue?: boolean }[] = [];
     let off = 0;
     for (const r of runs)
       for (const w of r.text.split(/(\s+)/)) {
@@ -597,7 +598,7 @@ export class PageComposer {
     let x = x0;
     let yy = y + size;
     for (let i = 0; i < words.length; i++) {
-      const { w, bold, term } = words[i];
+      const { w, bold, term, glue } = words[i];
       ctx.font = fontOf(bold);
       // Una palabra más ancha que la columna (p. ej. un enlace) se parte tras «/», «.», «_» o «-».
       if (ctx.measureText(w).width > width) {
@@ -612,12 +613,13 @@ export class PageComposer {
         }
         chunks.push(cur);
         if (chunks.length > 1) {
-          words.splice(i, 1, ...chunks.map((c) => ({ w: c, bold, term })));
+          words.splice(i, 1, ...chunks.map((c, k) => ({ w: c, bold, term, glue: glue || k > 0 })));
           i--;
           continue;
         }
       }
       const ww = ctx.measureText(w).width;
+      if (glue && x > x0) x -= space;
       if (x + ww > x0 + width && x > x0) {
         x = x0;
         yy += line;
