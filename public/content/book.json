@@ -1,6 +1,6 @@
 {
  "title": "Cómo aprende una máquina",
- "generated": "2026-12-09T23:37:10.296Z",
+ "generated": "2026-12-10T03:32:18.314Z",
  "chapters": [
   {
    "id": "introduccion",
@@ -15,10 +15,16 @@
    "firstPage": 5
   },
   {
+   "id": "capitulo-3",
+   "label": "Capítulo 3",
+   "title": "Bajar la cuesta del error",
+   "firstPage": 8
+  },
+  {
    "id": "creditos",
    "label": "",
    "title": "Créditos y fuentes",
-   "firstPage": 8
+   "firstPage": 12
   }
  ],
  "sections": [
@@ -33,6 +39,12 @@
    "title": "Regresión lineal",
    "chapter": "capitulo-2",
    "firstPage": 5
+  },
+  {
+   "id": "descenso-del-gradiente",
+   "title": "Descenso del gradiente",
+   "chapter": "capitulo-3",
+   "firstPage": 8
   }
  ],
  "pages": [
@@ -79,8 +91,12 @@
        "page": 5
       },
       {
-       "label": "Créditos y fuentes",
+       "label": "Capítulo 3. Bajar la cuesta del error",
        "page": 8
+      },
+      {
+       "label": "Créditos y fuentes",
+       "page": 12
       }
      ]
     },
@@ -94,6 +110,11 @@
       {
        "label": "A-02 · Regresión lineal",
        "page": 7,
+       "scene": true
+      },
+      {
+       "label": "A-03 · Descenso del gradiente",
+       "page": 11,
        "scene": true
       }
      ]
@@ -232,6 +253,119 @@
   },
   {
    "n": 8,
+   "kind": "text",
+   "chapter": "capitulo-3",
+   "section": "descenso-del-gradiente",
+   "blocks": [
+    {
+     "t": "chapter",
+     "label": "Capítulo 3",
+     "text": "Bajar la cuesta del error"
+    },
+    {
+     "t": "h",
+     "text": "Descenso del gradiente"
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Imagina que estás en lo alto de un cerro y hay mucha niebla. Quieres llegar al fondo del valle, pero no ves nada. No tienes mapa. Lo único que puedes hacer es sentir el suelo con los pies."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Tanteas a tu alrededor y notas hacia dónde baja más el terreno. Das un paso hacia allá. Vuelves a tantear y das otro paso. Poco a poco llegas abajo, sin haber visto nunca el valle completo."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Un modelo aprende de la misma forma. El cerro es el error: qué tan lejos quedan sus predicciones de las respuestas correctas. Cada punto del terreno es una combinación de pesos, los números que el modelo puede ajustar. Arriba hay mucho error. En el fondo del valle, el mínimo, hay poco."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "kind": "text",
+   "chapter": "capitulo-3",
+   "section": "descenso-del-gradiente",
+   "blocks": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Sentir la pendiente con los pies es calcular el gradiente. El gradiente indica hacia dónde sube más rápido el error. El modelo da un paso justo en la dirección contraria. Por eso el método se llama descenso del gradiente."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "En la figura de la derecha solo hay dos pesos, así que el terreno cabe sobre una mesa. Al pulsar Entrenar, la bola baja paso a paso y la gráfica anota el error de cada paso."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "kind": "intuicion",
+     "runs": [
+      {
+       "text": "El tamaño de cada paso es la tasa de aprendizaje. Con pasos muy cortos avanzas seguro, pero tardas muchísimo. Con pasos medianos llegas pronto al fondo."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "kind": "ojo",
+     "runs": [
+      {
+       "text": "Un paso demasiado grande se pasa del valle. Caes en la ladera de enfrente, más arriba que antes, y cada salto te aleja más. Al final la bola puede salirse del valle. Si el error sube en vez de bajar, prueba una tasa más pequeña."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "kind": "text",
+   "chapter": "capitulo-3",
+   "section": "descenso-del-gradiente",
+   "blocks": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "En símbolos, w es un peso, η (la letra griega eta) es la tasa de aprendizaje y ∂E/∂w es la pendiente del error en la dirección de ese peso. La misma regla se aplica a todos los pesos en cada paso:"
+      }
+     ]
+    },
+    {
+     "t": "eq",
+     "lines": [
+      "w ← w − η · ∂E/∂w"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "kind": "scene",
+   "chapter": "capitulo-3",
+   "section": "descenso-del-gradiente",
+   "scene": "A-03",
+   "blocks": []
+  },
+  {
+   "n": 12,
    "kind": "credits",
    "chapter": "creditos",
    "section": "fuentes",

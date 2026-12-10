@@ -72,10 +72,13 @@ export class TrainerControls {
     this.refresh();
     const done = state === 'done';
     if (!this.throttle.ready(done)) return;
+    const outcome = done ? this.scene.trainer?.outcome : null;
     this.announce(
-      done
-        ? sceneAnnouncement('Entrenamiento terminado', `${step} pasos`, loss)
-        : sceneAnnouncement(`Paso ${step}`, 'entrenando', loss),
+      outcome
+        ? sceneAnnouncement(outcome, '')
+        : done
+          ? sceneAnnouncement('Entrenamiento terminado', `${step} pasos`, loss)
+          : sceneAnnouncement(`Paso ${step}`, 'entrenando', loss),
     );
   }
 
