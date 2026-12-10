@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none" stroke="#1e2630" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#7a8796" stroke-width="1.2"/></pattern></defs>
+<!-- base del diorama: cara superior blanca, lados rayados -->
+<path d="M70 372 L530 372 L548 360 L88 360 Z" fill="#ffffff"/>
+<path d="M70 372 H530 V390 H70 Z" fill="url(#h)"/><path d="M530 372 L548 360 V378 L530 390 Z" fill="url(#h)"/>
+<!-- tablero de fondo -->
+<path d="M96 362 V40 H508 V362" fill="#ffffff"/><path d="M508 40 L520 32 V354 L508 362 Z" fill="url(#h)"/><path d="M96 40 L108 32 H520 L508 40 Z" fill="#ffffff"/>
+<!-- 6 ejes -->
+<path d="M150 360 V63.19999999999999"/><path d="M144 73.19999999999999 L150 63.19999999999999 L156 73.19999999999999"/>
+<path d="M150 290 H486.00000000000006"/><path d="M476.00000000000006 284 L486.00000000000006 290 L476.00000000000006 296"/>
+<path d="M225.0 285 V295 M300.0 285 V295 M375.0 285 V295 M450.0 285 V295 M145 360.0 H155 M145 220.0 H155 M145 150.0 H155 M145 80.0 H155" stroke-width="1.4"/>
+<!-- 3 residuos -->
+<path d="M153.5 251.1 V276.9 M359.7 231.5 V198.0 M289.9 242.4 V224.7 M368.9 188.6 V194.4 M379.2 186.8 V190.5 M260.4 253.9 V236.0 M238.9 235.9 V244.2 M413.3 177.0 V177.4 M196.4 271.2 V260.5 M378.6 188.6 V190.7 M316.1 232.1 V214.7 M439.8 146.4 V167.3 M398.3 188.8 V183.2 M257.1 202.8 V237.3 M176.4 287.1 V268.2 M278.0 196.4 V229.3 M361.0 223.7 V197.5 M256.9 221.8 V237.3 M423.9 176.3 V173.4 M339.7 184.5 V205.6 M355.3 264.8 V199.7 M398.0 156.8 V183.3 M185.1 272.5 V264.8 M417.3 149.8 V175.9" stroke="#f26a1b" stroke-width="2.6"/>
+<!-- 2 recta del modelo -->
+<path d="M150 278.3 L465 157.6" stroke-width="4.2"/>
+<!-- 4 pendiente: un tramo a la derecha y lo que sube -->
+<path d="M336.0 207.0 H426.0 V172.6" stroke="#4f5ff2" stroke-width="2.4"/>
+<!-- 5 intercepto -->
+<circle cx="150" cy="278.3" r="8" stroke="#4f5ff2" stroke-width="2.6"/>
+<!-- 1 datos -->
+<g fill="#a9b1fa"><circle cx="153.5" cy="251.1" r="6"/><circle cx="359.7" cy="231.5" r="6"/><circle cx="289.9" cy="242.4" r="6"/><circle cx="368.9" cy="188.6" r="6"/><circle cx="379.2" cy="186.8" r="6"/><circle cx="260.4" cy="253.9" r="6"/><circle cx="238.9" cy="235.9" r="6"/><circle cx="413.3" cy="177.0" r="6"/><circle cx="196.4" cy="271.2" r="6"/><circle cx="378.6" cy="188.6" r="6"/><circle cx="316.1" cy="232.1" r="6"/><circle cx="439.8" cy="146.4" r="6"/><circle cx="398.3" cy="188.8" r="6"/><circle cx="257.1" cy="202.8" r="6"/><circle cx="176.4" cy="287.1" r="6"/><circle cx="278.0" cy="196.4" r="6"/><circle cx="361.0" cy="223.7" r="6"/><circle cx="256.9" cy="221.8" r="6"/><circle cx="423.9" cy="176.3" r="6"/><circle cx="339.7" cy="184.5" r="6"/><circle cx="355.3" cy="264.8" r="6"/><circle cx="398.0" cy="156.8" r="6"/><circle cx="185.1" cy="272.5" r="6"/><circle cx="417.3" cy="149.8" r="6"/></g>
+<!-- partículas: la predicción recorre la recta -->
+<g fill="#4f5ff2" stroke="none"><circle cx="186.0" cy="257.5" r="3.4"/><circle cx="240.0" cy="236.8" r="3.4"/><circle cx="294.0" cy="216.1" r="3.4"/><circle cx="348.0" cy="195.4" r="3.4"/><circle cx="402.0" cy="174.8" r="3.4"/></g>
+<!-- llamadas numeradas, dibujadas como trazos -->
+<path d="M3 6 L9 1 V22" transform="translate(431.79691113345325 88.37811588633551)" stroke-width="2.4"/><path d="M438.79691113345325 114.37811588633551 L439.79691113345325 138.3781158863355" stroke-width="1"/>
+<path d="M1 6 C1 0 13 0 13 6 C13 11 2 16 1 22 H14" transform="translate(206 179.81116169370492)" stroke-width="2.4"/><path d="M218 205.81116169370492 L238 239.81116169370492" stroke-width="1"/>
+<path d="M1 3 C5 -1 13 1 12 6 C11 10 7 11 5 11 C10 11 14 13 13 18 C12 23 3 23 1 19" transform="translate(379.27613314334303 286.83389065369056)" stroke-width="2.4"/><path d="M377.27613314334303 288.83389065369056 L357.27613314334303 232.24736008353946" stroke-width="1"/>
+<path d="M10 22 V1 L0 15 H14" transform="translate(452 207.80868375073163)" stroke-width="2.4"/><path d="M450 211.80868375073163 L428 189.80868375073166" stroke-width="1"/>
+<path d="M13 1 H3 L2 10 C6 8 13 9 13 15 C13 22 4 23 1 19" transform="translate(104 232.28082846581555)" stroke-width="2.4"/><path d="M114 256.28082846581555 L144 273.28082846581555" stroke-width="1"/>
+<path d="M12 2 C6 0 1 6 1 14 C1 20 5 22 8 22 C12 22 14 19 14 15 C14 11 11 9 8 9 C4 9 1 12 1 15" transform="translate(480.00000000000006 312)" stroke-width="2.4"/><path d="M484.00000000000006 312 L474 293" stroke-width="1"/>
+</svg>

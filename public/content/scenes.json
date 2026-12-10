@@ -1,0 +1,252 @@
+{
+ "scenes": [
+  {
+   "id": "A-02",
+   "section": "regresion-lineal",
+   "title": "Regresión lineal",
+   "priority": "MVP",
+   "figure": {
+    "number": 2,
+    "svg": "figures/a-02.svg",
+    "caption": "Cada esfera es un dato; los segmentos naranja son el error de cada punto. Simplificación: 24 datos y una sola variable de entrada"
+   },
+   "instruction": "Presiona Entrenar y mira cómo se acomoda la recta; mueve el ruido o toca los residuos (3)",
+   "timeScale": "Cada paso mostrado es una actualización de la recta",
+   "description": "Diagrama de dispersión sobre una base blanca. Veinticuatro esferas azules son los datos; una recta oscura es el modelo y unos segmentos naranja unen cada dato con la recta. Al entrenar, la recta gira y sube hasta pasar entre los puntos, y los segmentos se acortan. Puntos azules recorren la recta de izquierda a derecha.",
+   "param": {
+    "id": "ruido",
+    "label": "Ruido de los datos",
+    "min": 0,
+    "max": 0.5,
+    "step": 0.01,
+    "default": 0.2
+   },
+   "modes": [
+    {
+     "id": "poco",
+     "label": "Poco ruido",
+     "value": 0.05
+    },
+    {
+     "id": "medio",
+     "label": "Ruido medio",
+     "value": 0.2,
+     "default": true
+    },
+    {
+     "id": "mucho",
+     "label": "Mucho ruido",
+     "value": 0.45
+    }
+   ],
+   "parts": [
+    {
+     "n": 1,
+     "id": "datos",
+     "name": "Datos",
+     "explode": [
+      0,
+      0,
+      0.05
+     ],
+     "card": "Cada esfera es un ejemplo. Su posición horizontal es la entrada x y su altura es el valor real y, el que el modelo debe aprender a predecir.",
+     "tech": "24 puntos sintéticos con semilla fija: y = 0.6 · x + 0.2 + ruido",
+     "today": "Un conjunto de datos real suele tener muchas más filas y muchas variables de entrada a la vez."
+    },
+    {
+     "n": 2,
+     "id": "recta",
+     "name": "Recta del modelo",
+     "explode": [
+      0,
+      0,
+      0.15
+     ],
+     "card": "Es la predicción del modelo: para cada x propone un valor ŷ. Entrenar es girarla y subirla o bajarla hasta que pase cerca de todos los puntos.",
+     "tech": "ŷ = w · x + b; empieza plana, con w = 0 y b = 0",
+     "today": "Con muchas variables la idea es la misma. Es la base de muchos modelos más complejos."
+    },
+    {
+     "n": 3,
+     "id": "residuos",
+     "name": "Residuos",
+     "explode": [
+      0,
+      0,
+      0.1
+     ],
+     "card": "Cada segmento naranja une un dato con la recta. Su largo es el residuo: cuánto se equivocó el modelo con ese punto. Si los retiras, la recta sigue aprendiendo; solo dejas de ver el error.",
+     "tech": "Residuo = yᵢ − ŷᵢ; el ECM promedia sus cuadrados",
+     "removable": true
+    },
+    {
+     "n": 4,
+     "id": "pendiente",
+     "name": "Pendiente (w)",
+     "explode": [
+      0.05,
+      0.05,
+      0.2
+     ],
+     "card": "Dice cuánto sube la recta por cada unidad que avanza x. El triángulo azul la muestra: un tramo a la derecha y lo que la recta sube en ese tramo.",
+     "tech": "Se corrige en cada paso con la derivada del ECM respecto a w"
+    },
+    {
+     "n": 5,
+     "id": "intercepto",
+     "name": "Intercepto (b)",
+     "explode": [
+      -0.06,
+      0,
+      0.18
+     ],
+     "card": "Es la altura de la recta cuando x vale cero. Cambiarlo sube o baja toda la recta sin girarla.",
+     "tech": "Se corrige en cada paso con la derivada del ECM respecto a b"
+    },
+    {
+     "n": 6,
+     "id": "ejes",
+     "name": "Ejes",
+     "explode": [
+      0,
+      0,
+      0
+     ],
+     "card": "El eje horizontal es la entrada x; el vertical, la salida y. Las marcas van cada 0.25 en x y cada 0.5 en y.",
+     "tech": "x entre 0 y 1; y entre −0.5 y 1.5"
+    }
+   ],
+   "flows": [
+    {
+     "id": "prediccion",
+     "curve": [
+      [
+       -0.3,
+       0.19,
+       0.02
+      ],
+      [
+       0.3,
+       0.19,
+       0.02
+      ]
+     ],
+     "modes": [
+      "poco",
+      "medio",
+      "mucho"
+     ],
+     "color": "ink-blue",
+     "count": 12,
+     "speed": 0.3
+    }
+   ]
+  },
+  {
+   "id": "A-03",
+   "section": "descenso-del-gradiente",
+   "priority": "MVP",
+   "title": "Descenso del gradiente",
+   "figure": {
+    "number": 3,
+    "svg": "figures/a-03.svg",
+    "caption": "Una bola baja a saltos por la superficie del error. Simplificación: solo dos pesos; un modelo real tiene miles o millones"
+   },
+   "instruction": "Mueve la tasa de aprendizaje y mira si la bola (2) se pasa del valle (4)",
+   "timeScale": "1 paso = 1 actualización de los pesos",
+   "description": "Diorama de una superficie con forma de tazón sobre una base blanca. Los dos lados de la base son dos pesos y la altura es el error. Una bola azul baja paso a paso hacia el fondo del valle; una flecha naranja muestra el siguiente paso y una fila de puntos marca los pasos anteriores.",
+   "modes": [
+    {
+     "id": "small",
+     "label": "Paso pequeño",
+     "value": 0.02
+    },
+    {
+     "id": "good",
+     "label": "Paso adecuado",
+     "default": true,
+     "value": 0.3
+    },
+    {
+     "id": "big",
+     "label": "Paso grande",
+     "value": 0.9
+    }
+   ],
+   "param": {
+    "id": "tasa",
+    "label": "Tasa de aprendizaje",
+    "min": 0.01,
+    "max": 1.1,
+    "step": 0.01,
+    "default": 0.3
+   },
+   "parts": [
+    {
+     "n": 1,
+     "id": "superficie",
+     "name": "Superficie del error",
+     "explode": [
+      0,
+      -0.06,
+      0
+     ],
+     "card": "Cada punto del terreno es una pareja de pesos y su altura es el error del modelo con esos pesos. Las curvas de nivel unen puntos con el mismo error.",
+     "tech": "E(w₁, w₂) = 0.5·(w₁ − 0.6)² + 1.2·(w₂ + 0.4)²",
+     "today": "En un modelo real el terreno tiene miles o millones de direcciones. Nadie lo dibuja: solo se calcula su pendiente donde está la bola."
+    },
+    {
+     "n": 2,
+     "id": "bola",
+     "name": "Pesos actuales",
+     "explode": [
+      0,
+      0.14,
+      0
+     ],
+     "card": "La bola marca los pesos que tiene el modelo ahora. En cada paso se mueve a un punto con menos error, si la tasa de aprendizaje lo permite.",
+     "tech": "Inicio: w₁ = −0.8, w₂ = 0.9 (error ≈ 3.01)"
+    },
+    {
+     "n": 3,
+     "id": "gradiente",
+     "name": "Gradiente",
+     "explode": [
+      0.08,
+      0.2,
+      0
+     ],
+     "card": "La flecha naranja apunta hacia donde el error baja más rápido: el gradiente con el signo cambiado. Su largo es el paso que dará la bola y crece con la tasa de aprendizaje.",
+     "tech": "Paso = −η · (∂E/∂w₁, ∂E/∂w₂)",
+     "today": "Las bibliotecas de aprendizaje calculan el gradiente solas, con diferenciación automática."
+    },
+    {
+     "n": 4,
+     "id": "valle",
+     "name": "Mínimo",
+     "explode": [
+      0,
+      0.1,
+      0.06
+     ],
+     "card": "El fondo del valle: los pesos con el menor error posible. La bola llega aquí solo si los pasos no son demasiado grandes.",
+     "tech": "w₁ = 0.6, w₂ = −0.4, error = 0"
+    },
+    {
+     "n": 5,
+     "id": "rastro",
+     "name": "Pasos anteriores",
+     "explode": [
+      0,
+      0.08,
+      0
+     ],
+     "card": "Cada punto es un lugar donde estuvo la bola. Juntos cuentan el entrenamiento: pasos largos donde la cuesta es fuerte y cortos cerca del fondo.",
+     "tech": "Hasta 80 pasos por entrenamiento",
+     "removable": true
+    }
+   ],
+   "flows": []
+  }
+ ]
+}

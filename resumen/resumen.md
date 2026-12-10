@@ -1,0 +1,78 @@
+# Cómo aprende una máquina
+
+<!--
+Convenciones para scripts/build-book.mjs (RF-01):
+  #   Título del libro
+  ##  Capítulo (el texto tras «Capítulo N.» es el título)
+  ### Sección; su id (slug) se toma del texto o de {#id} al final
+  Párrafos que empiezan con **Hoy:** o **Nota:** son notas al margen (RF-04)
+  Párrafos que empiezan con **Intuición:** o **Ojo:** son recuadros de apoyo
+  Un bloque de código con la etiqueta «ecuacion» es una ecuación; va siempre después de la intuición (RF-IA-04)
+  Las tablas GFM se conservan como tablas
+  Un comentario HTML con la palabra «salto» fuerza un salto de página
+-->
+
+## Introducción
+
+### Presentación {#presentacion}
+
+Este libro explica cómo aprende una máquina. Parte de datos sencillos y llega, paso a paso, a modelos que se equivocan, se corrigen y mejoran. Cada idea llega con una analogía antes de cualquier fórmula.
+
+Las páginas que explican un concepto traen una figura 3D. Tócala y se levanta del papel: puedes girarla, mover sus piezas y ver cómo cambia el resultado.
+
+## Capítulo 2. Ajustar una recta
+
+### Regresión lineal {#regresion-lineal}
+
+Imagina una tabla con clavos dispersos. Quieres tensar un hilo recto que pase lo más cerca posible de todos. No puede tocarlos todos a la vez. Lo giras y lo subes o bajas hasta que, en conjunto, los clavos quedan lo más cerca posible. La regresión lineal hace lo mismo con datos: busca la recta que mejor sigue a un grupo de puntos.
+
+Cada punto es un dato con una entrada, x, y un valor real, y. La recta es el modelo: para cada x propone una predicción, ŷ. Dos números la definen. La pendiente, w, dice cuánto sube la recta por cada paso en x. El intercepto, b, dice a qué altura cruza el eje vertical.
+
+El residuo es la diferencia vertical entre un dato y la recta. Si el punto queda arriba, el residuo es positivo; si queda abajo, es negativo. Un residuo pequeño significa que el modelo casi acertó con ese dato.
+
+Para juzgar la recta completa, se elevan al cuadrado todos los residuos y se promedian. Ese número es el error cuadrático medio. Al elevar al cuadrado, los signos ya no se cancelan y los errores grandes pesan mucho más que los pequeños. Entrenar es mover la pendiente y el intercepto, poco a poco, en la dirección que baja ese error.
+
+**Intuición:** cada residuo tira del hilo hacia su clavo. Los clavos lejanos tiran más fuerte. La recta se detiene donde todos esos tirones se equilibran.
+
+**Ojo:** una recta solo sirve si la relación entre x y y es más o menos recta. Si los datos forman una curva, la mejor recta posible seguirá fallando de forma sistemática, por mucho que se entrene.
+
+En símbolos, n es el número de datos e i numera cada uno: yᵢ es su valor real y ŷᵢ, la predicción de la recta. Σ suma los residuos al cuadrado de todos los datos y (1/n) saca el promedio:
+
+```ecuacion
+ŷ = w · x + b
+ECM = (1/n) Σ (yᵢ − ŷᵢ)²
+```
+
+## Capítulo 3. Bajar la cuesta del error
+
+### Descenso del gradiente {#descenso-del-gradiente}
+
+Imagina que estás en lo alto de un cerro y hay mucha niebla. Quieres llegar al fondo del valle, pero no ves nada. No tienes mapa. Lo único que puedes hacer es sentir el suelo con los pies.
+
+Tanteas a tu alrededor y notas hacia dónde baja más el terreno. Das un paso hacia allá. Vuelves a tantear y das otro paso. Poco a poco llegas abajo, sin haber visto nunca el valle completo.
+
+Un modelo aprende de la misma forma. El cerro es el error: qué tan lejos quedan sus predicciones de las respuestas correctas. Cada punto del terreno es una combinación de pesos, los números que el modelo puede ajustar. Arriba hay mucho error. En el fondo del valle, el mínimo, hay poco.
+
+Sentir la pendiente con los pies es calcular el gradiente. El gradiente indica hacia dónde sube más rápido el error. El modelo da un paso justo en la dirección contraria. Por eso el método se llama descenso del gradiente.
+
+En la figura solo hay dos pesos, así que el terreno cabe sobre una mesa. Al presionar Entrenar, la bola baja paso a paso y la gráfica anota el error de cada paso.
+
+**Intuición:** El tamaño de cada paso es la tasa de aprendizaje. Con pasos muy cortos avanzas seguro, pero tardas muchísimo. Con pasos medianos llegas pronto al fondo.
+
+**Ojo:** Un paso demasiado grande se pasa del valle. Caes en la ladera de enfrente. Si es mucho más grande, pronto cada salto te deja más arriba que el anterior. Al final la bola puede salirse del valle. Si el error sube en vez de bajar, prueba una tasa más pequeña.
+
+En símbolos, w es un peso, η (la letra griega eta) es la tasa de aprendizaje y ∂E/∂w es la pendiente del error en la dirección de ese peso. La misma regla se aplica a todos los pesos en cada paso:
+
+```ecuacion
+w ← w − η · ∂E/∂w
+```
+
+## Fuentes
+
+### Fuentes {#fuentes}
+
+- Google for Developers. Machine Learning Crash Course: Linear regression (capítulo 2). https://developers.google.com/machine-learning/crash-course/linear-regression
+- Google for Developers. Machine Learning Crash Course: Linear regression: Loss (residuo, ECM; capítulo 2). https://developers.google.com/machine-learning/crash-course/linear-regression/loss
+- Google for Developers. Machine Learning Crash Course: Linear regression: Gradient descent (capítulo 3). https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent
+- Google for Developers. Machine Learning Crash Course: Linear regression: Hyperparameters (tasa de aprendizaje; capítulo 3). https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters
+- scikit-learn. Documentación de LinearRegression (mínimos cuadrados ordinarios; capítulo 2). https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html

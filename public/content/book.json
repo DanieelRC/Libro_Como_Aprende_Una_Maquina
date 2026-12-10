@@ -1,0 +1,458 @@
+{
+ "title": "Cómo aprende una máquina",
+ "generated": "2026-12-10T04:11:45.346Z",
+ "chapters": [
+  {
+   "id": "introduccion",
+   "label": "",
+   "title": "Introducción",
+   "firstPage": 3
+  },
+  {
+   "id": "capitulo-2",
+   "label": "Capítulo 2",
+   "title": "Ajustar una recta",
+   "firstPage": 4
+  },
+  {
+   "id": "capitulo-3",
+   "label": "Capítulo 3",
+   "title": "Bajar la cuesta del error",
+   "firstPage": 8
+  },
+  {
+   "id": "creditos",
+   "label": "",
+   "title": "Créditos y fuentes",
+   "firstPage": 12
+  }
+ ],
+ "sections": [
+  {
+   "id": "presentacion",
+   "title": "Presentación",
+   "chapter": "introduccion",
+   "firstPage": 3
+  },
+  {
+   "id": "regresion-lineal",
+   "title": "Regresión lineal",
+   "chapter": "capitulo-2",
+   "firstPage": 4
+  },
+  {
+   "id": "descenso-del-gradiente",
+   "title": "Descenso del gradiente",
+   "chapter": "capitulo-3",
+   "firstPage": 8
+  }
+ ],
+ "pages": [
+  {
+   "n": 0,
+   "kind": "endpaper",
+   "chapter": null,
+   "section": null,
+   "blocks": []
+  },
+  {
+   "n": 1,
+   "kind": "title",
+   "chapter": null,
+   "section": null,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Cómo aprende una máquina",
+     "subtitle": "Del dato al modelo, con figuras 3D"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "toc",
+   "chapter": null,
+   "section": null,
+   "blocks": [
+    {
+     "t": "chapter",
+     "label": "",
+     "text": "Índice"
+    },
+    {
+     "t": "toc",
+     "entries": [
+      {
+       "label": "Introducción",
+       "page": 3
+      },
+      {
+       "label": "Capítulo 2. Ajustar una recta",
+       "page": 4
+      },
+      {
+       "label": "Capítulo 3. Bajar la cuesta del error",
+       "page": 8
+      },
+      {
+       "label": "Créditos y fuentes",
+       "page": 12
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "Páginas con 3D"
+    },
+    {
+     "t": "toc",
+     "entries": [
+      {
+       "label": "A-02 · Regresión lineal",
+       "page": 7,
+       "scene": true
+      },
+      {
+       "label": "A-03 · Descenso del gradiente",
+       "page": 11,
+       "scene": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "text",
+   "chapter": "introduccion",
+   "section": "presentacion",
+   "blocks": [
+    {
+     "t": "chapter",
+     "label": "",
+     "text": "Introducción"
+    },
+    {
+     "t": "h",
+     "text": "Presentación"
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Este libro explica cómo aprende una máquina. Parte de datos sencillos y llega, paso a paso, a modelos que se equivocan, se corrigen y mejoran. Cada idea llega con una analogía antes de cualquier fórmula."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Las páginas que explican un concepto traen una figura 3D. Tócala y se levanta del papel: puedes girarla, mover sus piezas y ver cómo cambia el resultado."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "kind": "text",
+   "chapter": "capitulo-2",
+   "section": "regresion-lineal",
+   "blocks": [
+    {
+     "t": "chapter",
+     "label": "Capítulo 2",
+     "text": "Ajustar una recta"
+    },
+    {
+     "t": "h",
+     "text": "Regresión lineal"
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Imagina una tabla con clavos dispersos. Quieres tensar un hilo recto que pase lo más cerca posible de todos. No puede tocarlos todos a la vez. Lo giras y lo subes o bajas hasta que, en conjunto, los clavos quedan lo más cerca posible. La regresión lineal hace lo mismo con datos: busca la recta que mejor sigue a un grupo de puntos."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Cada punto es un dato con una entrada, x, y un valor real, y. La recta es el modelo: para cada x propone una predicción, ŷ. Dos números la definen. La pendiente, w, dice cuánto sube la recta por cada paso en x. El intercepto, b, dice a qué altura cruza el eje vertical."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "El residuo es la diferencia vertical entre un dato y la recta. Si el punto queda arriba, el residuo es positivo; si queda abajo, es negativo. Un residuo pequeño"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "kind": "text",
+   "chapter": "capitulo-2",
+   "section": "regresion-lineal",
+   "blocks": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "significa que el modelo casi acertó con ese dato."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Para juzgar la recta completa, se elevan al cuadrado todos los residuos y se promedian. Ese número es el error cuadrático medio. Al elevar al cuadrado, los signos ya no se cancelan y los errores grandes pesan mucho más que los pequeños. Entrenar es mover la pendiente y el intercepto, poco a poco, en la dirección que baja ese error."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "kind": "intuicion",
+     "runs": [
+      {
+       "text": "cada residuo tira del hilo hacia su clavo. Los clavos lejanos tiran más fuerte. La recta se detiene donde todos esos tirones se equilibran."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "kind": "ojo",
+     "runs": [
+      {
+       "text": "una recta solo sirve si la relación entre x y y es más o menos recta. Si los datos forman una curva, la mejor recta posible seguirá fallando de forma sistemática, por mucho que se entrene."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "En símbolos, n es el número de datos e i numera cada uno: yᵢ es su valor real y ŷᵢ, la predicción de la recta. Σ suma los residuos al cuadrado de todos los datos"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "kind": "text",
+   "chapter": "capitulo-2",
+   "section": "regresion-lineal",
+   "blocks": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "y (1/n) saca el promedio:"
+      }
+     ]
+    },
+    {
+     "t": "eq",
+     "lines": [
+      "ŷ = w · x + b",
+      "ECM = (1/n) Σ (yᵢ − ŷᵢ)²"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "kind": "scene",
+   "chapter": "capitulo-2",
+   "section": "regresion-lineal",
+   "scene": "A-02",
+   "blocks": []
+  },
+  {
+   "n": 8,
+   "kind": "text",
+   "chapter": "capitulo-3",
+   "section": "descenso-del-gradiente",
+   "blocks": [
+    {
+     "t": "chapter",
+     "label": "Capítulo 3",
+     "text": "Bajar la cuesta del error"
+    },
+    {
+     "t": "h",
+     "text": "Descenso del gradiente"
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Imagina que estás en lo alto de un cerro y hay mucha niebla. Quieres llegar al fondo del valle, pero no ves nada. No tienes mapa. Lo único que puedes hacer es sentir el suelo con los pies."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Tanteas a tu alrededor y notas hacia dónde baja más el terreno. Das un paso hacia allá. Vuelves a tantear y das otro paso. Poco a poco llegas abajo, sin haber visto nunca el valle completo."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Un modelo aprende de la misma forma. El cerro es el error: qué tan lejos quedan sus predicciones de las respuestas correctas. Cada punto del terreno es una combinación de pesos, los números que el modelo puede ajustar. Arriba hay mucho error. En el fondo del valle, el mínimo, hay poco."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "kind": "text",
+   "chapter": "capitulo-3",
+   "section": "descenso-del-gradiente",
+   "blocks": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Sentir la pendiente con los pies es calcular el gradiente. El gradiente indica hacia dónde sube más rápido el error. El modelo da un paso justo en la dirección contraria. Por eso el método se llama descenso del gradiente."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "En la figura solo hay dos pesos, así que el terreno cabe sobre una mesa. Al presionar Entrenar, la bola baja paso a paso y la gráfica anota el error de cada paso."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "kind": "intuicion",
+     "runs": [
+      {
+       "text": "El tamaño de cada paso es la tasa de aprendizaje. Con pasos muy cortos avanzas seguro, pero tardas muchísimo. Con pasos medianos llegas pronto al fondo."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "kind": "ojo",
+     "runs": [
+      {
+       "text": "Un paso demasiado grande se pasa del valle. Caes en la ladera de enfrente. Si es mucho más grande, pronto cada salto te deja más arriba que el anterior. Al final la bola puede salirse del valle. Si el error sube en vez de bajar, prueba una tasa más pequeña."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "En símbolos, w es un peso, η (la letra griega eta) es la tasa de aprendizaje y ∂E/∂w es la pendiente del"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "kind": "text",
+   "chapter": "capitulo-3",
+   "section": "descenso-del-gradiente",
+   "blocks": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "error en la dirección de ese peso. La misma regla se aplica a todos los pesos en cada paso:"
+      }
+     ]
+    },
+    {
+     "t": "eq",
+     "lines": [
+      "w ← w − η · ∂E/∂w"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "kind": "scene",
+   "chapter": "capitulo-3",
+   "section": "descenso-del-gradiente",
+   "scene": "A-03",
+   "blocks": []
+  },
+  {
+   "n": 12,
+   "kind": "credits",
+   "chapter": "creditos",
+   "section": "fuentes",
+   "blocks": [
+    {
+     "t": "chapter",
+     "label": "",
+     "text": "Créditos y fuentes"
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Ilustraciones, modelos 3D y texto: originales de este libro. Lector basado en Cómo funciona un motor (https://danieelrc.github.io/Libro_Funcionamiento_De_Un_Motor/)"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "Fuentes"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Google for Developers. Machine Learning Crash Course: Linear regression (capítulo 2). https://developers.google.com/machine-learning/crash-course/linear-regression",
+      "Google for Developers. Machine Learning Crash Course: Linear regression: Loss (residuo, ECM; capítulo 2). https://developers.google.com/machine-learning/crash-course/linear-regression/loss",
+      "Google for Developers. Machine Learning Crash Course: Linear regression: Gradient descent (capítulo 3). https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+      "Google for Developers. Machine Learning Crash Course: Linear regression: Hyperparameters (tasa de aprendizaje; capítulo 3). https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters",
+      "scikit-learn. Documentación de LinearRegression (mínimos cuadrados ordinarios; capítulo 2). https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "label": "Google for Developers. Machine Learning Crash Course: Linear regression (capítulo 2)",
+     "href": "https://developers.google.com/machine-learning/crash-course/linear-regression"
+    },
+    {
+     "label": "Google for Developers. Machine Learning Crash Course: Linear regression: Loss (residuo, ECM; capítulo 2)",
+     "href": "https://developers.google.com/machine-learning/crash-course/linear-regression/loss"
+    },
+    {
+     "label": "Google for Developers. Machine Learning Crash Course: Linear regression: Gradient descent (capítulo 3)",
+     "href": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
+    },
+    {
+     "label": "Google for Developers. Machine Learning Crash Course: Linear regression: Hyperparameters (tasa de aprendizaje; capítulo 3)",
+     "href": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters"
+    },
+    {
+     "label": "scikit-learn. Documentación de LinearRegression (mínimos cuadrados ordinarios; capítulo 2)",
+     "href": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html"
+    }
+   ]
+  }
+ ]
+}
