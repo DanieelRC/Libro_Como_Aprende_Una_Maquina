@@ -1,6 +1,6 @@
 {
  "title": "Cómo aprende una máquina",
- "generated": "2026-12-10T17:12:50.868Z",
+ "generated": "2026-12-10T17:18:13.087Z",
  "chapters": [
   {
    "id": "introduccion",
@@ -445,7 +445,7 @@
      "t": "p",
      "runs": [
       {
-       "text": "El modelo empieza como la recta del capítulo 2. Multiplica cada dato de entrada por un peso, suma todo y añade un sesgo. El resultado puede ser cualquier número, grande o negativo. Para volverlo probabilidad pasa por la función sigmoide, una curva en forma de S. Los números muy negativos quedan cerca de 0; los muy positivos, cerca de 1; el cero queda justo en 0.5."
+       "text": "El modelo empieza como la recta del capítulo 2. Multiplica cada dato de entrada por un peso, suma todo y añade un sesgo, el mismo papel que el intercepto del capítulo 2. El resultado puede ser cualquier número, grande o negativo. Para volverlo probabilidad pasa por la función sigmoide, una curva en forma de S. Los números muy negativos quedan cerca de 0; los muy positivos, cerca de 1; el cero queda justo en 0.5."
       }
      ]
     }
@@ -461,7 +461,7 @@
      "t": "p",
      "runs": [
       {
-       "text": "En la figura cada ejemplo tiene dos datos, así que vive en un plano. Sobre ese plano la probabilidad es una superficie: baja sobre las esferas grises y sube sobre las azules. Al entrenar, la superficie se inclina hasta que su escalón queda entre las dos nubes."
+       "text": "En la figura cada ejemplo tiene dos datos, así que vive en un plano. Sobre ese plano la probabilidad es una superficie: baja sobre las esferas grises y sube sobre las azules. Al entrenar, la superficie se empina: su escalón entre las dos nubes se vuelve cada vez más brusco."
       }
      ]
     },
@@ -486,7 +486,7 @@
      "kind": "intuicion",
      "runs": [
       {
-       "text": "el entrenamiento solo mueve la superficie. El umbral no cambia lo que el modelo aprendió; decide qué tan seguro debe estar para decir «azul». Por eso puedes moverlo después de entrenar."
+       "text": "El entrenamiento solo mueve la superficie. El umbral no cambia lo que el modelo aprendió; decide qué tan seguro debe estar para decir «azul». Por eso puedes moverlo después de entrenar."
       }
      ]
     }
@@ -503,7 +503,7 @@
      "kind": "ojo",
      "runs": [
       {
-       "text": "bajar el umbral atrapa más casos, pero también trae más falsas alarmas. Subirlo hace lo contrario. Ningún umbral elimina los dos errores cuando las nubes se tocan; hay que elegir cuál cuesta más."
+       "text": "Bajar el umbral atrapa más casos, pero también trae más falsas alarmas. Subirlo hace lo contrario. Ningún umbral elimina los dos errores cuando las nubes se tocan; hay que elegir cuál cuesta más."
       }
      ]
     },

@@ -99,7 +99,8 @@ export class TrainingState {
   /**
    * Cambia el parámetro. Si estaba entrenando o en pausa, reinicia y, si estaba
    * entrenando, sigue entrenando. Si ya había terminado, vuelve a idle: la curva
-   * anterior ya no corresponde al parámetro nuevo.
+   * anterior ya no corresponde al parámetro nuevo. Salvo si `trainer.viewParam`:
+   * entonces solo aplica el valor y lo aprendido se conserva.
    */
   setParam(v: number): void {
     this.paramValue = v;

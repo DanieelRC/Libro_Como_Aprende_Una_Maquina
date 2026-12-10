@@ -1,5 +1,5 @@
-// A-04 â€” RegresiÃ³n logÃ­stica: una superficie en S da la probabilidad de la clase azul y
-// un umbral decide a partir de quÃ© altura se aparta un dato. El umbral no cambia el
+// A-04 — Regresión logística: una superficie en S da la probabilidad de la clase azul y
+// un umbral decide a partir de qué altura se aparta un dato. El umbral no cambia el
 // entrenamiento; solo mueve la frontera y los errores.
 import * as THREE from 'three';
 import { FONT_HAND, PALETTE, prefersReducedMotion } from '../../config';
@@ -15,14 +15,14 @@ const LR = 1.0;
 const MAX_STEPS = 200;
 const DONE_DELTA = 1e-5;
 
-/** Descenso del gradiente sobre la entropÃ­a cruzada, desde pesos en cero. */
+/** Descenso del gradiente sobre la entropía cruzada, desde pesos en cero. */
 export class LogRegTrainer implements Trainer {
   readonly framesPerStep = 4;
   readonly maxSteps = MAX_STEPS;
   /** El umbral no interviene en el entrenamiento: moverlo no borra lo aprendido. */
   readonly viewParam = true;
   model: LogReg = { w1: 0, w2: 0, b: 0 };
-  /** Pesos antes del Ãºltimo paso (la escena interpola entre ambos). */
+  /** Pesos antes del último paso (la escena interpola entre ambos). */
   prev: LogReg = { w1: 0, w2: 0, b: 0 };
   loss = 0;
   steps = 0;
@@ -64,7 +64,7 @@ export class LogRegTrainer implements Trainer {
   }
 }
 
-/** Â«2 falsas alarmas, 0 casos perdidosÂ» (aria-live). */
+/** «2 falsas alarmas, 0 casos perdidos» (aria-live). */
 export function thresholdEffect(_t: number, c: { tp: number; tn: number; fp: number; fn: number }): string {
   const fp = c.fp === 1 ? '1 falsa alarma' : `${c.fp} falsas alarmas`;
   const fn = c.fn === 1 ? '1 caso perdido' : `${c.fn} casos perdidos`;
@@ -74,7 +74,7 @@ export function thresholdEffect(_t: number, c: { tp: number; tn: number; fp: num
 // ---------- escala del diorama ----------
 const BASE_H = 0.035;
 const S = 0.26; // unidades de escena por unidad de dato
-const HALF = 1.1; // la malla cubre [âˆ’1.1, 1.1]Â² en unidades de dato
+const HALF = 1.1; // la malla cubre [−1.1, 1.1]² en unidades de dato
 const R = 0.014; // radio de las esferas de datos
 const Y0 = BASE_H + 2 * R + 0.008; // altura de p = 0 (la malla pasa justo sobre las esferas)
 const H = 0.26; // altura de p = 1 sobre Y0
@@ -108,7 +108,7 @@ const SURFACE_VS = /* glsl */ `
     gl_Position = projectionMatrix * mvPosition;
     #include <clipping_planes_vertex>
   }`;
-// Papel translÃºcido (se ven las esferas debajo), rayado en las laderas en sombra
+// Papel translúcido (se ven las esferas debajo), rayado en las laderas en sombra
 // y una curva de nivel azul a la altura del umbral.
 const SURFACE_FS = /* glsl */ `
   uniform vec3 uPaper, uHatch, uBlue, uLight;
@@ -175,7 +175,7 @@ export class A04 extends SceneBase {
     const k = this.kit;
     this.fitScale = FIT_SCALE;
     this.model.position.z = -SHIFT_BACK;
-    this.flows.points.position.z = -SHIFT_BACK; // las partÃ­culas viven en `root`, no en `model`
+    this.flows.points.position.z = -SHIFT_BACK; // las partículas viven en `root`, no en `model`
     this.lr = new LogRegTrainer(this.paramValue);
     this.trainer = this.lr;
     this.paramHooks = {
@@ -205,7 +205,7 @@ export class A04 extends SceneBase {
     }
     this.addPart('datos', datos, new THREE.Vector3(xOf(front.x1), BASE_H + R * 2, zOf(front.x2)));
 
-    // 2 Superficie: malla de 24 Ã— 24 que se actualiza en sitio en cada paso.
+    // 2 Superficie: malla de 24 × 24 que se actualiza en sitio en cada paso.
     const superficie = new THREE.Group();
     this.surfGeo = this.surfaceGeometry();
     this.surfMat = this.surfaceMaterial();
@@ -213,7 +213,7 @@ export class A04 extends SceneBase {
     top.renderOrder = 2;
     top.userData.noInk = true;
     top.userData.partId = 'superficie';
-    // LÃ­neas de la malla: comparten el bÃºfer de posiciones con la superficie.
+    // Líneas de la malla: comparten el búfer de posiciones con la superficie.
     const gridGeo = k.disposer.track(new THREE.BufferGeometry());
     gridGeo.setAttribute('position', this.surfGeo.getAttribute('position'));
     gridGeo.setIndex(this.gridIndex());
@@ -225,7 +225,7 @@ export class A04 extends SceneBase {
     superficie.add(top, grid);
     this.supAnchor = this.addPart('superficie', superficie, new THREE.Vector3(xOf(0.9), Y0 + H * 0.5, zOf(0.9))).anchor;
 
-    // 3 Frontera: pared vertical donde p = umbral (cuatro vÃ©rtices que se mueven en sitio).
+    // 3 Frontera: pared vertical donde p = umbral (cuatro vértices que se mueven en sitio).
     this.wall = new THREE.Group();
     this.wallPos = new Float32Array(12);
     this.wallGeo = k.disposer.track(new THREE.BufferGeometry());
@@ -247,13 +247,15 @@ export class A04 extends SceneBase {
     edge.raycast = () => {};
     this.levelGeo = k.disposer.track(new THREE.BufferGeometry());
     this.levelGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3).setUsage(THREE.DynamicDrawUsage));
+    // Distancias para el trazo discontinuo, preasignadas: [0, largo del tramo].
+    this.levelGeo.setAttribute('lineDistance', new THREE.BufferAttribute(new Float32Array(2), 1).setUsage(THREE.DynamicDrawUsage));
     const level = new THREE.Line(this.levelGeo, k.disposer.track(new THREE.LineDashedMaterial({ color: PALETTE.blue, dashSize: 0.012, gapSize: 0.008 })));
     level.frustumCulled = false;
     level.raycast = () => {};
     this.wall.add(wallMesh, edge, level);
     this.wallAnchor = this.addPart('frontera', this.wall, new THREE.Vector3()).anchor;
 
-    // 4 Errores: un anillo naranja por dato, visible si estÃ¡ mal clasificado.
+    // 4 Errores: un anillo naranja por dato, visible si está mal clasificado.
     const errores = new THREE.Group();
     const rGeo = k.disposer.track(new THREE.TorusGeometry(R * 1.9, 0.0035, 8, 28).rotateX(-Math.PI / 2));
     const rMat = k.disposer.track(new THREE.MeshBasicMaterial({ color: PALETTE.red }));
@@ -276,12 +278,12 @@ export class A04 extends SceneBase {
     const headGeo = new THREE.ConeGeometry(0.014, 0.034, 14);
     headGeo.translate(0, 0.017, 0);
     this.head = this.mesh(headGeo, PALETTE.ink);
-    // Sin pesos aÃºn no hay flecha; el cilindro mide 1 sin escalar y agrandarÃ­a el encuadre.
+    // Sin pesos aún no hay flecha; el cilindro mide 1 sin escalar y agrandaría el encuadre.
     this.shaft.scale.y = 0.001;
     this.arrow.add(this.shaft, this.head);
     this.arrowAnchor = this.addPart('pesos', this.arrow, new THREE.Vector3(0, 0.05, 0)).anchor;
 
-    // PartÃ­culas azules que suben de cada dato a su altura en la superficie.
+    // Partículas azules que suben de cada dato a su altura en la superficie.
     this.lr.data.forEach((p, i) => {
       const a = new THREE.Vector3(xOf(p.x1), BASE_H + 2 * R, zOf(p.x2));
       const c = new THREE.LineCurve3(a, a.clone().setY(Y0 + H * 0.5));
@@ -292,7 +294,7 @@ export class A04 extends SceneBase {
     this.sync(true);
   }
 
-  // ---------- geometrÃ­a ----------
+  // ---------- geometría ----------
   private surfaceGeometry(): THREE.BufferGeometry {
     const n = GRID + 1;
     this.surfPos = new Float32Array(n * n * 3);
@@ -313,7 +315,7 @@ export class A04 extends SceneBase {
     return g;
   }
 
-  /** LÃ­neas de la malla: filas y columnas de la cuadrÃ­cula. */
+  /** Líneas de la malla: filas y columnas de la cuadrícula. */
   private gridIndex(): number[] {
     const n = GRID + 1;
     const idx: number[] = [];
@@ -322,12 +324,12 @@ export class A04 extends SceneBase {
     return idx;
   }
 
-  /** Recalcula alturas y normales de la malla con el modelo `m` (sin crear geometrÃ­a). */
+  /** Recalcula alturas y normales de la malla con el modelo `m` (sin crear geometría). */
   private writeSurface(m: LogReg): void {
     const n = GRID + 1;
     for (let i = 0; i < n; i++)
       for (let j = 0; j < n; j++) {
-        // i recorre xâ‚‚ (de adelante hacia el fondo) y j recorre xâ‚.
+        // i recorre x₂ (de adelante hacia el fondo) y j recorre x₁.
         const x1 = -HALF + (2 * HALF * j) / GRID;
         const x2 = -HALF + (2 * HALF * i) / GRID;
         const p = sigmoid(m.w1 * x1 + m.w2 * x2 + m.b);
@@ -336,7 +338,7 @@ export class A04 extends SceneBase {
         this.surfPos[o + 1] = Y0 + H * p;
         this.surfPos[o + 2] = zOf(x2);
         const g = H * p * (1 - p);
-        // y(x, z) con x = SÂ·xâ‚ y z = âˆ’SÂ·xâ‚‚: dy/dx = gÂ·wâ‚/S, dy/dz = âˆ’gÂ·wâ‚‚/S.
+        // y(x, z) con x = S·x₁ y z = −S·x₂: dy/dx = g·w₁/S, dy/dz = −g·w₂/S.
         const nx = -(g * m.w1) / S;
         const nz = (g * m.w2) / S;
         const len = Math.hypot(nx, 1, nz);
@@ -374,7 +376,7 @@ export class A04 extends SceneBase {
     );
   }
 
-  /** Ejes en tinta sobre la base: xâ‚, xâ‚‚ y la probabilidad p (de 0 a 1). */
+  /** Ejes en tinta sobre la base: x₁, x₂ y la probabilidad p (de 0 a 1). */
   private axes(span: number): void {
     const k = this.kit;
     const hs = span / 2;
@@ -382,7 +384,7 @@ export class A04 extends SceneBase {
     const y = BASE_H + 0.002;
     const topY = Y0 + H;
     const pts = [-hs, y, e, hs, y, e, -e, y, hs, -e, y, -hs, -e - 0.012, Y0, e, -e + 0.012, Y0, e, -e - 0.012, topY, e, -e + 0.012, topY, e];
-    // Poste de p en tinta: es malla (no lÃ­nea) para que el encuadre cuente la altura de la superficie.
+    // Poste de p en tinta: es malla (no línea) para que el encuadre cuente la altura de la superficie.
     const post = this.mesh(new THREE.CylinderGeometry(0.0028, 0.0028, topY + 0.03 - y, 8), PALETTE.ink);
     post.position.set(-e, (y + topY + 0.03) / 2, e);
     post.raycast = () => {};
@@ -405,8 +407,9 @@ export class A04 extends SceneBase {
     cone(-e, topY + 0.042, e, 0, 0);
     this.label('x', '1', hs + 0.01, y + 0.03, e + 0.03);
     this.label('x', '2', -e - 0.03, y + 0.03, -hs + 0.01);
-    this.label('p = 1', '', -e - 0.07, topY, e);
-    this.label('p = 0', '', -e - 0.07, Y0, e);
+    // A la derecha del poste (hacia dentro): a la izquierda se cortaban en móvil.
+    this.label('p = 1', '', -e + 0.065, topY, e + 0.02);
+    this.label('p = 0', '', -e + 0.065, Y0 + 0.01, e + 0.03);
   }
 
   private label(text: string, sub: string, x: number, y: number, z: number): void {
@@ -458,7 +461,7 @@ export class A04 extends SceneBase {
     this.sync(false);
   }
 
-  /** Lleva superficie, frontera, anillos, flecha y partÃ­culas al estado del entrenador. */
+  /** Lleva superficie, frontera, anillos, flecha y partículas al estado del entrenador. */
   private sync(force: boolean): void {
     const t = this.lr;
     const travel = Math.max(1, Math.round(t.framesPerStep * 0.75));
@@ -490,14 +493,14 @@ export class A04 extends SceneBase {
     this.surfMat.uniforms.uT.value = thr;
     this.supAnchor.position.y = Y0 + H * sigmoid(m.w1 * 0.9 + m.w2 * 0.9 + m.b) + 0.01;
 
-    // Columnas de partÃ­culas: de cada dato a su altura en la superficie.
+    // Columnas de partículas: de cada dato a su altura en la superficie.
     const data = t.data;
     for (let i = 0; i < data.length; i++) {
       const p = data[i];
       this.curves[i].v2.y = Y0 + H * sigmoid(m.w1 * p.x1 + m.w2 * p.x2 + m.b);
     }
 
-    // Anillos: datos mal clasificados con el umbral actual (segÃºn lo que se ve).
+    // Anillos: datos mal clasificados con el umbral actual (según lo que se ve).
     let firstErr = -1;
     for (let i = 0; i < data.length; i++) {
       const p = data[i];
@@ -512,10 +515,10 @@ export class A04 extends SceneBase {
     this.writeWall(m, thr);
   }
 
-  /** Pared de la frontera, lÃ­nea del umbral y flecha de los pesos. */
+  /** Pared de la frontera, línea del umbral y flecha de los pesos. */
   private writeWall(m: LogReg, thr: number): void {
     const wn = Math.hypot(m.w1, m.w2);
-    // Recta wÂ·x = L dentro del cuadrado [âˆ’HALF, HALF]Â² (Liangâ€“Barsky).
+    // Recta w·x = L dentro del cuadrado [−HALF, HALF]² (Liang–Barsky).
     let shown = wn > 1e-3;
     let t0 = -Infinity;
     let t1 = Infinity;
@@ -560,7 +563,9 @@ export class A04 extends SceneBase {
       lv.setXYZ(0, w[0], yl, w[2]);
       lv.setXYZ(1, w[3], yl, w[5]);
       lv.needsUpdate = true;
-      (this.wall.children[2] as THREE.Line).computeLineDistances();
+      const ld = this.levelGeo.attributes.lineDistance as THREE.BufferAttribute;
+      ld.setX(1, Math.hypot(w[3] - w[0], w[5] - w[2]));
+      ld.needsUpdate = true;
       // Ancla de la llamada en el borde superior, hacia el extremo del fondo.
       const far = ay > by ? 0.3 : 0.7;
       this.wallAnchor.position.set(w[0] + (w[3] - w[0]) * far, WALL_TOP, w[2] + (w[5] - w[2]) * far);
