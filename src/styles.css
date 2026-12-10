@@ -191,7 +191,8 @@ legend { font-weight: 700; margin-bottom: 6px; font-size: 18px; }
 @media (max-width: 760px) {
   :root { --bar-h: 52px; }
   .where { display: none; }
-  .scene-panel { bottom: 76px; padding: 10px 12px; }
+  /* El panel se desplaza por dentro: alto, taparía el modelo y el pie de figura. */
+  .scene-panel { bottom: 76px; padding: 10px 12px; max-height: 38vh; overflow-y: auto; }
   .scene-panel input[type='range'] { width: 120px; }
   .card { top: auto; bottom: 76px; right: 12px; left: 12px; width: auto; max-height: 45vh; transform: none; z-index: 5; }
   .btn-3d { bottom: 76px; right: 12px; }

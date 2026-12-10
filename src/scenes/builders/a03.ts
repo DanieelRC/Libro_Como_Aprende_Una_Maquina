@@ -15,11 +15,12 @@ export const A03_W1: readonly [number, number] = [-1.6, 2.8];
 export const A03_W2: readonly [number, number] = [-2.6, 1.8];
 export const DIVERGED_MSG = 'Paso grande: la bola se salió del valle';
 const DONE_LOSS = 1e-3;
+const MAX_STEPS = 80;
 
 /** Descenso del gradiente sobre el tazón; guarda el recorrido para dibujar el rastro. */
 export class BowlTrainer implements Trainer {
   readonly framesPerStep = 10;
-  readonly maxSteps = 80;
+  readonly maxSteps = MAX_STEPS;
   w1 = 0;
   w2 = 0;
   loss = 0;
@@ -28,7 +29,7 @@ export class BowlTrainer implements Trainer {
   /** Cambia con cada paso o reinicio: la escena sabe así si hay algo nuevo que dibujar. */
   rev = 0;
   /** (w1, w2) tras cada paso; path[0..1] es el inicio. */
-  readonly path = new Float64Array((80 + 1) * 2);
+  readonly path = new Float64Array((MAX_STEPS + 1) * 2);
 
   constructor(
     public lr: number,
@@ -116,7 +117,16 @@ export function rateEffect(v: number, bowl: Bowl = BOWL_A03): string {
   const f1 = 1 - 2 * bowl.a * v;
   const f2 = 1 - 2 * bowl.b * v;
   if (Math.max(Math.abs(f1), Math.abs(f2)) >= 1) return 'cada paso se pasa del valle y la bola se aleja del fondo';
-  if (f1 < 0 || f2 < 0) return 'la bola rebota de una ladera a otra, pero llega al fondo';
+  if (f1 < 0 || f2 < 0) {
+    // Cada paso multiplica la distancia al mínimo por f en cada eje: error tras los 80 pasos.
+    const d1 = A03_START.w1 - bowl.c1;
+    const d2 = A03_START.w2 - bowl.c2;
+    const n = 2 * MAX_STEPS;
+    const end = bowl.a * d1 * d1 * f1 ** n + bowl.b * d2 * d2 * f2 ** n;
+    // Cerca de 1 el rebote apenas se amortigua (a 0.83 el error sigue ≈ 0.57 tras 80 pasos).
+    if (end >= DONE_LOSS) return 'la bola rebota de lado a lado y tarda mucho en llegar al fondo';
+    return 'la bola rebota de una ladera a otra, pero llega al fondo';
+  }
   if (v < 0.1) return 'la bola baja muy despacio';
   return 'la bola baja sin pasarse';
 }
@@ -135,7 +145,21 @@ const LIFT = 0.006; // el rastro flota sobre la superficie
 const GRID = 72;
 const SUB = 8; // subdivisiones de cada tramo del rastro para seguir la curvatura
 const ARROW_MAX = 0.24;
+/** Largo mínimo dibujado: más corta, la punta queda dentro de la bola. */
+const ARROW_DRAW_MIN = 0.05;
+/** Por debajo de este paso (o al llegar al fondo) la flecha desaparece: ya casi no hay paso. */
+const ARROW_MIN = 0.006;
 const MAX_POINTS = 81;
+const FIT_SCALE = 0.5;
+/** Corrimiento hacia el fondo de la página para que el borde delantero quede sobre la figura. */
+const SHIFT_BACK = 0.1;
+/** Direcciones de pantalla (y hacia abajo) de las llamadas que se amontonarían en la bola. */
+const CALLOUT_DIR: Record<string, { x: number; y: number }> = {
+  bola: { x: 1, y: 0.1 },
+  gradiente: { x: -1, y: -0.15 },
+  valle: { x: 0, y: -1 },
+  rastro: { x: 0.1, y: -1 },
+};
 
 // w₂ va a lo ancho (la dirección empinada: un paso grande salta de lado a lado, a la vista)
 // y w₁ hacia el fondo.
@@ -211,9 +235,16 @@ export class A03 extends SceneBase {
   private up = new THREE.Vector3(0, 1, 0);
   private m4 = new THREE.Matrix4();
   private disp = { w1: 0, w2: 0 };
+  private arrowShown = true;
+  private disposed = false;
 
   build(): void {
     const k = this.kit;
+    // Más chica que el resto: así la base cabe en el recuadro de la figura y no tapa
+    // el pie, la escala temporal ni la instrucción impresos debajo.
+    this.fitScale = FIT_SCALE;
+    this.model.position.z = -SHIFT_BACK;
+    this.flows.points.position.z = -SHIFT_BACK; // las partículas viven en `root`, no en `model`
     this.gd = new BowlTrainer(this.paramValue);
     this.trainer = this.gd;
     this.paramHooks = {
@@ -233,8 +264,10 @@ export class A03 extends SceneBase {
     const surface = new THREE.Group();
     const top = new THREE.Mesh(k.disposer.track(this.surfaceGeometry(span)), this.surfaceMaterial());
     surface.add(top, new THREE.Mesh(k.disposer.track(this.wallGeometry(span)), k.hatch));
-    const aw1 = 1.35;
-    const aw2 = 0.85;
+    // Llamada en la ladera del fondo a la izquierda: lejos del camino de la bola y del
+    // borde derecho por donde sale con un paso grande.
+    const aw1 = 2.0;
+    const aw2 = -1.9;
     this.addPart('superficie', surface, new THREE.Vector3(xOf(aw2), this.h(aw1, aw2) + 0.01, zOf(aw1)));
 
     // 2 Bola: los pesos actuales.
@@ -298,10 +331,8 @@ export class A03 extends SceneBase {
     this.dots.frustumCulled = false;
     this.dots.userData.noInk = true;
     trail.add(this.trailLine, this.dots);
-    // Llamada sobre el tramo inicial del camino (no encima de la bola).
-    const r1 = A03_START.w1 + (c.c1 - A03_START.w1) * 0.4;
-    const r2 = A03_START.w2 + (c.c2 - A03_START.w2) * 0.4;
-    this.addPart('rastro', trail, this.surfacePoint(r1, r2, LIFT, new THREE.Vector3()));
+    // Llamada en el primer punto del rastro (el inicio); sale hacia arriba, lejos de la bola.
+    this.addPart('rastro', trail, this.surfacePoint(A03_START.w1, A03_START.w2, LIFT, new THREE.Vector3()));
     this.dots.userData.partId = 'rastro'; // pieza tocable aunque no lleve contorno
 
     // Partículas azules a lo largo del rastro (curva que se rehace en cada paso).
@@ -471,7 +502,9 @@ export class A03 extends SceneBase {
     this.model.add(s);
     const l = { canvas, tex, text, sub };
     this.drawLabel(l);
-    void document.fonts?.load(`72px ${FONT_HAND}`).then(() => this.drawLabel(l));
+    void document.fonts?.load(`72px ${FONT_HAND}`).then(() => {
+      if (!this.disposed) this.drawLabel(l);
+    });
   }
 
   private drawLabel(l: { canvas: HTMLCanvasElement; tex: THREE.CanvasTexture; text: string; sub: string }): void {
@@ -547,12 +580,16 @@ export class A03 extends SceneBase {
     this.v.set(s2 * S, K * slope, -s1 * S);
     const len = this.v.length();
     if (Number.isFinite(len) && len > 1e-6) this.dir.copy(this.v).divideScalar(len);
-    const L = Math.min(Math.max(Number.isFinite(len) ? len : ARROW_MAX, 0.05), ARROW_MAX);
+    const step = Number.isFinite(len) ? len : ARROW_MAX;
+    // Su largo es el paso: si el paso es casi nulo o la bola ya llegó al fondo, no hay flecha.
+    this.arrowShown = step >= ARROW_MIN && !(t.done && !t.diverged);
+    this.arrow.visible = this.arrowShown;
+    const Lg = Math.min(Math.max(step, ARROW_DRAW_MIN), ARROW_MAX);
     this.arrow.position.copy(this.ball.position).addScaledVector(this.dir, BALL_R * 0.85);
     this.arrow.quaternion.setFromUnitVectors(this.up, this.dir);
-    this.shaft.scale.y = Math.max(L - 0.045, 0.001);
-    this.head.position.y = L - 0.045;
-    this.arrowAnchor.position.y = L * 0.55;
+    this.shaft.scale.y = Math.max(Lg - 0.045, 0.001);
+    this.head.position.y = Lg - 0.045;
+    this.arrowAnchor.position.y = Lg * 0.55;
 
     // Aro de salida: la bola se quedó en el borde.
     const out = t.diverged && s >= 1;
@@ -602,7 +639,16 @@ export class A03 extends SceneBase {
     if (i === this.trailCount - 1) geo.setDrawRange(0, (i + 1) * SUB + 1);
   }
 
+  /** Bola, flecha, rastro y mínimo quedan juntos: cada llamada sale hacia un lado distinto. */
+  override calloutDir(id: string): { x: number; y: number } | null {
+    return CALLOUT_DIR[id] ?? null;
+  }
+  override calloutShown(id: string): boolean {
+    return id !== 'gradiente' || this.arrowShown;
+  }
+
   override dispose(): void {
+    this.disposed = true;
     this.dots.dispose(); // libera el búfer de matrices de instancia (RNF-04)
     super.dispose();
   }

@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import type { SceneBase } from '../scenes/SceneBase';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
+/** Distancia mínima entre los centros de dos llamadas (cada una es un blanco táctil de 36 px). */
+const MIN_GAP = 42;
 
 export class Callouts {
   readonly el: HTMLDivElement;
@@ -17,6 +19,8 @@ export class Callouts {
   filter: ((id: string) => boolean) | null = null;
   private v = new THREE.Vector3();
   private c = new THREE.Vector3();
+  /** Posiciones de las llamadas visibles en este cuadro (reutilizadas, sin asignar por cuadro). */
+  private placed: { l: { btn: HTMLButtonElement; line: SVGLineElement }; ax: number; ay: number; x: number; y: number }[] = [];
 
   constructor(parent: HTMLElement) {
     this.el = document.createElement('div');
@@ -91,21 +95,60 @@ export class Callouts {
     const cx = (this.c.x * 0.5 + 0.5) * w;
     const cy = (-this.c.y * 0.5 + 0.5) * h;
     const visible = s.root.scale.y > s.fitScale * 0.95 && Math.abs(s.root.rotation.x) < 0.15;
+    const placed = this.placed;
+    let n = 0;
     for (const [id, l] of this.labels) {
-      const show = visible && s.isPresent(id) && (!this.filter || this.filter(id));
+      const show = visible && s.isPresent(id) && s.calloutShown(id) && (!this.filter || this.filter(id));
       l.btn.style.display = show ? '' : 'none';
       l.line.style.display = show ? '' : 'none';
       if (!show) continue;
       s.anchorWorld(id, this.v).project(camera);
       const ax = (this.v.x * 0.5 + 0.5) * w;
       const ay = (-this.v.y * 0.5 + 0.5) * h;
-      let dx = ax - cx;
-      let dy = ay - cy;
+      const fixed = s.calloutDir(id);
+      let dx = fixed ? fixed.x : ax - cx;
+      let dy = fixed ? fixed.y : ay - cy;
       const len = Math.hypot(dx, dy) || 1;
       dx /= len;
       dy /= len;
-      const lx = THREE.MathUtils.clamp(ax + dx * 46, 18, w - 18);
-      const ly = THREE.MathUtils.clamp(ay + dy * 46 - 6, 18, h - 18);
+      const p = placed[n] ?? (placed[n] = { l, ax: 0, ay: 0, x: 0, y: 0 });
+      p.l = l;
+      p.ax = ax;
+      p.ay = ay;
+      p.x = ax + dx * 46;
+      p.y = ay + dy * 46 - 6;
+      n++;
+    }
+    // Llamadas demasiado juntas se empujan entre sí hasta quedar a MIN_GAP (centro a centro).
+    for (let it = 0; it < 6; it++)
+      for (let i = 0; i < n; i++)
+        for (let j = i + 1; j < n; j++) {
+          const a = placed[i];
+          const b = placed[j];
+          let ex = b.x - a.x;
+          let ey = b.y - a.y;
+          const d = Math.hypot(ex, ey);
+          if (d >= MIN_GAP) continue;
+          if (d < 1e-3) {
+            ex = 0;
+            ey = 1;
+          } else {
+            ex /= d;
+            ey /= d;
+          }
+          const push = (MIN_GAP - d) / 2;
+          a.x -= ex * push;
+          a.y -= ey * push;
+          b.x += ex * push;
+          b.y += ey * push;
+        }
+    for (let i = 0; i < n; i++) {
+      const { l, ax, ay } = placed[i];
+      const lx = THREE.MathUtils.clamp(placed[i].x, 18, w - 18);
+      const ly = THREE.MathUtils.clamp(placed[i].y, 18, h - 18);
+      const len = Math.hypot(lx - ax, ly - ay) || 1;
+      const dx = (lx - ax) / len;
+      const dy = (ly - ay) / len;
       l.btn.style.transform = `translate(${lx}px, ${ly}px) translate(-50%, -50%)`;
       l.btn.classList.toggle('left', dx < -0.2);
       l.line.setAttribute('x1', String(lx - dx * 12));
@@ -134,6 +177,7 @@ export class Callouts {
       l.line.remove();
     }
     this.labels.clear();
+    this.placed.length = 0;
     this.scene = null;
     this.setLink(null);
   }

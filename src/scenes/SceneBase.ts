@@ -106,6 +106,18 @@ export abstract class SceneBase {
   calloutExtra(_id: string): string | null {
     return null;
   }
+  /**
+   * Dirección en pantalla (x a la derecha, y hacia abajo) en la que se coloca la llamada
+   * respecto a su ancla; `null` la aleja del centro del modelo. Sirve para separar llamadas
+   * de piezas que quedan juntas.
+   */
+  calloutDir(_id: string): { x: number; y: number } | null {
+    return null;
+  }
+  /** Si la llamada de una pieza presente se muestra ahora (p. ej., la flecha oculta en el mínimo). */
+  calloutShown(_id: string): boolean {
+    return true;
+  }
   onDrag(_dx: number, _dy: number): void {}
 
   // ---------- construcción ----------

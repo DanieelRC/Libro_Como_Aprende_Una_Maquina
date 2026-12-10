@@ -93,4 +93,16 @@ describe('A-03 BowlTrainer', () => {
     expect(rateEffect(0.6)).toMatch(/rebota/);
     expect(rateEffect(0.9)).toMatch(/se aleja/);
   });
+
+  it('solo dice «llega al fondo» si el entrenamiento llega de verdad en 80 pasos', () => {
+    for (const lr of [0.45, 0.6, 0.76, 0.8, 0.82, 0.83]) {
+      const t = new BowlTrainer(lr);
+      while (!t.done && t.steps < t.maxSteps) t.step();
+      const text = rateEffect(lr);
+      if (/llega al fondo/.test(text)) expect(t.loss, `tasa ${lr}`).toBeLessThan(1e-3);
+      else expect(text, `tasa ${lr}`).toMatch(/tarda mucho/);
+    }
+    expect(rateEffect(0.6)).toMatch(/pero llega al fondo/);
+    expect(rateEffect(0.83)).toMatch(/tarda mucho/);
+  });
 });
