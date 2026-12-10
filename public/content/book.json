@@ -1,6 +1,6 @@
 {
  "title": "Cómo aprende una máquina",
- "generated": "2026-12-10T04:11:45.346Z",
+ "generated": "2026-12-10T17:07:25.833Z",
  "chapters": [
   {
    "id": "introduccion",
@@ -9,22 +9,28 @@
    "firstPage": 3
   },
   {
+   "id": "capitulo-1",
+   "label": "Capítulo 1",
+   "title": "Aprender de ejemplos",
+   "firstPage": 4
+  },
+  {
    "id": "capitulo-2",
    "label": "Capítulo 2",
    "title": "Ajustar una recta",
-   "firstPage": 4
+   "firstPage": 8
   },
   {
    "id": "capitulo-3",
    "label": "Capítulo 3",
    "title": "Bajar la cuesta del error",
-   "firstPage": 8
+   "firstPage": 12
   },
   {
    "id": "creditos",
    "label": "",
    "title": "Créditos y fuentes",
-   "firstPage": 12
+   "firstPage": 16
   }
  ],
  "sections": [
@@ -35,16 +41,22 @@
    "firstPage": 3
   },
   {
+   "id": "aprender-de-datos",
+   "title": "Qué es aprender de datos",
+   "chapter": "capitulo-1",
+   "firstPage": 4
+  },
+  {
    "id": "regresion-lineal",
    "title": "Regresión lineal",
    "chapter": "capitulo-2",
-   "firstPage": 4
+   "firstPage": 8
   },
   {
    "id": "descenso-del-gradiente",
    "title": "Descenso del gradiente",
    "chapter": "capitulo-3",
-   "firstPage": 8
+   "firstPage": 12
   }
  ],
  "pages": [
@@ -87,16 +99,20 @@
        "page": 3
       },
       {
-       "label": "Capítulo 2. Ajustar una recta",
+       "label": "Capítulo 1. Aprender de ejemplos",
        "page": 4
       },
       {
-       "label": "Capítulo 3. Bajar la cuesta del error",
+       "label": "Capítulo 2. Ajustar una recta",
        "page": 8
       },
       {
-       "label": "Créditos y fuentes",
+       "label": "Capítulo 3. Bajar la cuesta del error",
        "page": 12
+      },
+      {
+       "label": "Créditos y fuentes",
+       "page": 16
       }
      ]
     },
@@ -108,13 +124,18 @@
      "t": "toc",
      "entries": [
       {
-       "label": "A-02 · Regresión lineal",
+       "label": "A-01 · Qué es aprender de datos",
        "page": 7,
        "scene": true
       },
       {
-       "label": "A-03 · Descenso del gradiente",
+       "label": "A-02 · Regresión lineal",
        "page": 11,
+       "scene": true
+      },
+      {
+       "label": "A-03 · Descenso del gradiente",
+       "page": 15,
        "scene": true
       }
      ]
@@ -157,6 +178,122 @@
   {
    "n": 4,
    "kind": "text",
+   "chapter": "capitulo-1",
+   "section": "aprender-de-datos",
+   "blocks": [
+    {
+     "t": "chapter",
+     "label": "Capítulo 1",
+     "text": "Aprender de ejemplos"
+    },
+    {
+     "t": "h",
+     "text": "Qué es aprender de datos"
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Imagina que nunca has comprado mangos. Alguien te da una regla escrita: «si está más rojo que verde, ya está maduro». A veces funciona y a veces no. Ahora imagina que pasas una semana en un mercado. Ves cientos de mangos, los tocas y alguien te dice cuáles estaban maduros. Al final ya no necesitas la regla: aprendiste a reconocerlos viendo muchos."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Un programa común funciona como la regla escrita. Una persona piensa el problema y escribe las instrucciones paso a paso: si el color pasa de cierto punto, la fruta está madura. El programa solo sigue esas instrucciones. Si la regla está mal, el programa se equivoca siempre de la misma forma."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Aprender de ejemplos cambia el orden. Primero se reúnen datos: muchas frutas, cada una con su color y con"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "kind": "text",
+   "chapter": "capitulo-1",
+   "section": "aprender-de-datos",
+   "blocks": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "la respuesta correcta, madura o no. Con esos datos se ajusta un modelo, una regla con números que la máquina acomoda sola. Después, el modelo hace una predicción con una fruta que nunca vio."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Tres nombres aparecen siempre juntos y caben uno dentro del otro, como círculos anidados. La inteligencia artificial es el círculo más grande: cualquier sistema que resuelve tareas que parecen pedir inteligencia. El aprendizaje automático está dentro: sistemas que aprenden esa tarea a partir de ejemplos. El aprendizaje profundo está dentro de este: aprendizaje automático con redes de muchas capas."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "En la figura, cada esfera es una fruta. Más a la derecha significa más color. Las azules estaban maduras y las grises no. La placa vertical es la línea de corte: a su derecha, el modelo dice «madura»."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "kind": "intuicion",
+     "runs": [
+      {
+       "text": "la regla escrita es la opinión de una persona. El modelo aprendido es lo que dicen los ejemplos. Si los ejemplos son buenos y muchos, el modelo pone la línea de corte donde de verdad cambian las frutas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "kind": "text",
+   "chapter": "capitulo-1",
+   "section": "aprender-de-datos",
+   "blocks": [
+    {
+     "t": "note",
+     "kind": "ojo",
+     "runs": [
+      {
+       "text": "con pocos ejemplos el modelo aprende mal. Si solo viste tres mangos, cualquier línea de corte parece buena y la que elijas puede fallar con las frutas nuevas. Mueve el control a pocos ejemplos y mira cómo salta la placa."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "kind": "hoy",
+     "runs": [
+      {
+       "text": "muchos sistemas que usas aprenden de ejemplos: el filtro de correo no deseado, las sugerencias del teclado del celular o el reconocimiento de caras en las fotos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "kind": "scene",
+   "chapter": "capitulo-1",
+   "section": "aprender-de-datos",
+   "scene": "A-01",
+   "blocks": []
+  },
+  {
+   "n": 8,
+   "kind": "text",
    "chapter": "capitulo-2",
    "section": "regresion-lineal",
    "blocks": [
@@ -196,7 +333,7 @@
    ]
   },
   {
-   "n": 5,
+   "n": 9,
    "kind": "text",
    "chapter": "capitulo-2",
    "section": "regresion-lineal",
@@ -246,7 +383,7 @@
    ]
   },
   {
-   "n": 6,
+   "n": 10,
    "kind": "text",
    "chapter": "capitulo-2",
    "section": "regresion-lineal",
@@ -269,7 +406,7 @@
    ]
   },
   {
-   "n": 7,
+   "n": 11,
    "kind": "scene",
    "chapter": "capitulo-2",
    "section": "regresion-lineal",
@@ -277,7 +414,7 @@
    "blocks": []
   },
   {
-   "n": 8,
+   "n": 12,
    "kind": "text",
    "chapter": "capitulo-3",
    "section": "descenso-del-gradiente",
@@ -318,7 +455,7 @@
    ]
   },
   {
-   "n": 9,
+   "n": 13,
    "kind": "text",
    "chapter": "capitulo-3",
    "section": "descenso-del-gradiente",
@@ -368,7 +505,7 @@
    ]
   },
   {
-   "n": 10,
+   "n": 14,
    "kind": "text",
    "chapter": "capitulo-3",
    "section": "descenso-del-gradiente",
@@ -390,7 +527,7 @@
    ]
   },
   {
-   "n": 11,
+   "n": 15,
    "kind": "scene",
    "chapter": "capitulo-3",
    "section": "descenso-del-gradiente",
@@ -398,7 +535,7 @@
    "blocks": []
   },
   {
-   "n": 12,
+   "n": 16,
    "kind": "credits",
    "chapter": "creditos",
    "section": "fuentes",
