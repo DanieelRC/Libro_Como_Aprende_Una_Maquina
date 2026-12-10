@@ -26,7 +26,7 @@ npm run build        # book.json + validador + tipos + pruebas + dist/index.html
 npm run preview      # sirve dist/ en http://localhost:4173
 ```
 
-Requiere Node.js 20 o posterior. Para publicar, activa GitHub Pages en *Settings > Pages* con el origen «GitHub Actions»; el flujo está en `.github/workflows/pages.yml`.
+Requiere Node.js 20.19+ o 22.12+ (lo pide Vite 8). Para publicar, activa GitHub Pages en *Settings > Pages* con el origen «GitHub Actions»; el flujo está en `.github/workflows/pages.yml`.
 
 ## Cómo está hecho
 

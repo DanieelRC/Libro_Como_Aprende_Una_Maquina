@@ -13,7 +13,7 @@ Estado: ✅ cubierto · ◐ parcial (ver nota) · ✋ falta comprobarlo la perso
 | RF-IA-04 | ✅ | `scripts/build-book.mjs`: bloque de código `ecuacion` → bloque «Si quieres ver la ecuación», siempre después de la intuición en `resumen/resumen.md`; `PageComposer.flow` lo dibuja |
 | RF-IA-07 | ◐ | `public/content/glossary.json` tiene 15 términos (meta: ≥ 40); subrayado en el texto con `PageComposer.termRanges` |
 | RF-IA-08 | ✅ | `scripts/build-book.mjs` `NOTE_KINDS` (**Intuición**, **Ojo**, **Hoy**, **Nota**) → recuadros y notas al margen en `PageComposer.flow` |
-| RNF-IA-01 | ✅ | `ml/linreg.ts` (`mse`, `linregStep`) y `ml/gd.ts` (`bowlLoss`, `bowlStep`): 24 datos, ≤ 80 pasos, un paso cada `framesPerStep` cuadros. Sin librerías de ML. Coste medido: ~4–5 ms por cuadro completo (cálculo + dibujo sincronizado) |
+| RNF-IA-01 | ✅ | `ml/linreg.ts` (`mse`, `linregStep`) y `ml/gd.ts` (`bowlLoss`, `bowlStep`): 24 datos, ≤ 80 pasos, un paso cada `framesPerStep` cuadros. Sin librerías de ML. Coste: el cálculo de ML de un paso queda muy por debajo de ~2 ms (menos de 1 µs medido en Node: 24 datos o dos pesos); los ~4–5 ms medidos son el cuadro completo, dibujo incluido |
 | RNF-IA-02 | ✅ | `public/content/scenes.json`: cada `figure.caption` incluye «Simplificación: …» (A-02: 24 datos y una sola variable; A-03: solo dos pesos). Se revisa a mano; el validador aún no lo comprueba |
 
 ## Escenas del piloto
