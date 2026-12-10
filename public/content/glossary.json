@@ -1,17 +1,25 @@
 [
+ {"term":"Aprendizaje automático","def":"Parte de la inteligencia artificial en la que la máquina aprende una tarea a partir de ejemplos en lugar de seguir reglas escritas a mano."},
+ {"term":"Aprendizaje profundo","def":"Parte del aprendizaje automático que usa redes neuronales de muchas capas."},
+ {"term":"Clase","def":"Cada uno de los grupos en los que se ordenan los ejemplos, como «madura» y «no madura»."},
  {"term":"Dato","def":"Un ejemplo concreto: una entrada x junto con el valor real y que le corresponde."},
+ {"term":"Datos de prueba","def":"Ejemplos que el modelo no vio al aprender; sirven para medir qué tan bien acierta con casos nuevos."},
  {"term":"Descenso del gradiente","def":"Método para ajustar los pesos: se mide la pendiente del error y se da un pequeño paso cuesta abajo, una y otra vez."},
+ {"term":"Ejemplo de entrenamiento","def":"Caso con su respuesta correcta que el modelo usa para aprender."},
  {"term":"Época","def":"Una pasada completa del entrenamiento por todos los datos de ejemplo."},
  {"term":"Error cuadrático medio","def":"Promedio de los residuos elevados al cuadrado; resume en un número qué tan lejos queda el modelo de los datos."},
  {"term":"Función de pérdida","def":"Regla que convierte los errores del modelo en un solo número. Entrenar es buscar los pesos que la hacen pequeña."},
  {"term":"Gradiente","def":"Flecha que indica hacia dónde sube más rápido el error. Para aprender, el modelo camina en sentido contrario."},
  {"term":"Hiperparámetro","def":"Ajuste que se elige antes de entrenar y que el modelo no aprende solo, como la tasa de aprendizaje."},
+ {"term":"Inteligencia artificial","def":"Campo que construye sistemas capaces de resolver tareas que parecen pedir inteligencia."},
  {"term":"Intercepto","def":"Altura de la recta cuando x vale cero; la sube o la baja sin girarla."},
  {"term":"Mínimo","def":"Punto más bajo de la superficie del error: los pesos con los que el modelo se equivoca menos."},
  {"term":"Modelo","def":"Regla con parámetros ajustables que convierte una entrada en una predicción."},
  {"term":"Pendiente","def":"Cuánto sube la recta por cada unidad que avanza x; controla su inclinación."},
  {"term":"Peso","def":"Número ajustable dentro de un modelo. Aprender consiste en cambiar los pesos hasta que las predicciones salgan bien."},
+ {"term":"Predicción","def":"Respuesta que da el modelo para una entrada, sobre todo para una que nunca vio."},
  {"term":"Regresión lineal","def":"Método que busca la recta que mejor sigue a un grupo de puntos."},
  {"term":"Residuo","def":"Diferencia vertical entre un dato y la predicción del modelo para ese dato."},
- {"term":"Tasa de aprendizaje","def":"Tamaño de cada paso del descenso del gradiente. Si es muy pequeña, el modelo tarda; si es muy grande, se pasa del valle."}
+ {"term":"Tasa de aprendizaje","def":"Tamaño de cada paso del descenso del gradiente. Si es muy pequeña, el modelo tarda; si es muy grande, se pasa del valle."},
+ {"term":"Umbral","def":"Valor de corte: de un lado, el modelo responde una clase; del otro, la otra."}
 ]

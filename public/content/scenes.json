@@ -1,6 +1,127 @@
 {
  "scenes": [
   {
+   "id": "A-01",
+   "section": "aprender-de-datos",
+   "title": "Aprender de ejemplos",
+   "priority": "MVP",
+   "figure": {
+    "number": 1,
+    "svg": "figures/a-01.svg",
+    "caption": "Cada esfera es una fruta: más a la derecha, más color. Simplificación: un solo dato por fruta y dos clases"
+   },
+   "instruction": "Cambia entre la regla escrita y aprender de ejemplos, y mueve cuántos ejemplos ve el modelo",
+   "timeScale": "Cada esfera nueva es un ejemplo visto",
+   "description": "Diorama con una regla graduada sobre una base blanca. Sobre la regla se apilan esferas: las azules son frutas maduras y las grises, no; más a la derecha significa más color. Una placa vertical marca la línea de corte. Delante hay doscientas frutas de prueba pequeñas; las que el corte clasifica mal llevan un anillo naranja. Al fondo, una placa azul sobre un riel es el modelo aprendido, y puntos azules viajan de los ejemplos hacia ella.",
+   "param": {
+    "id": "ejemplos",
+    "label": "Ejemplos vistos",
+    "min": 1,
+    "max": 40,
+    "step": 1,
+    "default": 8
+   },
+   "modes": [
+    {
+     "id": "regla",
+     "label": "Programar una regla"
+    },
+    {
+     "id": "ejemplos",
+     "label": "Aprender de ejemplos",
+     "default": true
+    }
+   ],
+   "parts": [
+    {
+     "n": 1,
+     "id": "datos",
+     "name": "Datos",
+     "explode": [
+      0,
+      0.06,
+      0
+     ],
+     "card": "Cada esfera es una fruta que el modelo ya vio, con su respuesta correcta: azul si estaba madura, gris si no. Su posición en la regla es cuánto color tiene.",
+     "tech": "Hasta 40 ejemplos sintéticos con semilla fija; madura si el color pasa de 0.55, con 10 % de etiquetas cambiadas",
+     "today": "Un sistema real aprende con miles o millones de ejemplos y con muchos datos por cada uno."
+    },
+    {
+     "n": 2,
+     "id": "regla",
+     "name": "Regla escrita a mano",
+     "explode": [
+      0,
+      0.08,
+      -0.04
+     ],
+     "card": "Es la regla que escribió una persona: «si el color pasa de 0.4, la fruta está madura». No cambia aunque lleguen más frutas.",
+     "tech": "Umbral fijo en 0.4; acierta 74 % de las frutas de prueba"
+    },
+    {
+     "n": 3,
+     "id": "modelo",
+     "name": "Modelo aprendido",
+     "explode": [
+      0,
+      0.04,
+      -0.08
+     ],
+     "card": "La placa azul guarda lo que el modelo aprendió: dónde poner el corte. Se mueve sola cada vez que ve más ejemplos.",
+     "tech": "Elige el umbral que comete menos errores con los ejemplos vistos",
+     "today": "Un modelo real guarda miles o millones de números en lugar de uno solo."
+    },
+    {
+     "n": 4,
+     "id": "prediccion",
+     "name": "Predicción",
+     "explode": [
+      0,
+      0,
+      0.08
+     ],
+     "card": "Son frutas nuevas que el modelo nunca vio. A cada una le dice «madura» o «no madura» según el lado del corte. Un anillo naranja marca cada error.",
+     "tech": "200 frutas de prueba con otra semilla; se cuenta qué fracción acierta cada corte"
+    },
+    {
+     "n": 5,
+     "id": "regla-umbral",
+     "name": "Línea de corte",
+     "explode": [
+      0,
+      0.1,
+      0
+     ],
+     "card": "La placa vertical separa las dos clases: a su derecha, madura. En «Programar una regla» va donde dice la regla; en «Aprender de ejemplos», donde la pone el modelo. Si la retiras, las predicciones siguen ahí.",
+     "tech": "Predicción = madura si color > umbral",
+     "removable": true
+    }
+   ],
+   "flows": [
+    {
+     "id": "aprender",
+     "curve": [
+      [
+       -0.2,
+       0.2,
+       -0.04
+      ],
+      [
+       0.1,
+       0.2,
+       -0.165
+      ]
+     ],
+     "modes": [
+      "ejemplos"
+     ],
+     "color": "ink-blue",
+     "count": 16,
+     "speed": 0.35
+    }
+   ]
+  },
+  {
    "id": "A-02",
    "section": "regresion-lineal",
    "title": "Regresión lineal",

@@ -20,6 +20,26 @@ Este libro explica cómo aprende una máquina. Parte de datos sencillos y llega,
 
 Las páginas que explican un concepto traen una figura 3D. Tócala y se levanta del papel: puedes girarla, mover sus piezas y ver cómo cambia el resultado.
 
+## Capítulo 1. Aprender de ejemplos
+
+### Qué es aprender de datos {#aprender-de-datos}
+
+Imagina que nunca has comprado mangos. Alguien te da una regla escrita: «si está más rojo que verde, ya está maduro». A veces funciona y a veces no. Ahora imagina que pasas una semana en un mercado. Ves cientos de mangos, los tocas y alguien te dice cuáles estaban maduros. Al final ya no necesitas la regla: aprendiste a reconocerlos viendo muchos.
+
+Un programa común funciona como la regla escrita. Una persona piensa el problema y escribe las instrucciones paso a paso: si el color pasa de cierto punto, la fruta está madura. El programa solo sigue esas instrucciones. Si la regla está mal, el programa se equivoca siempre de la misma forma.
+
+Aprender de ejemplos cambia el orden. Primero se reúnen datos: muchas frutas, cada una con su color y con la respuesta correcta, madura o no. Con esos datos se ajusta un modelo, una regla con números que la máquina acomoda sola. Después, el modelo hace una predicción con una fruta que nunca vio.
+
+Tres nombres aparecen siempre juntos y caben uno dentro del otro, como círculos anidados. La inteligencia artificial es el círculo más grande: cualquier sistema que resuelve tareas que parecen pedir inteligencia. El aprendizaje automático está dentro: sistemas que aprenden esa tarea a partir de ejemplos. El aprendizaje profundo está dentro de este: aprendizaje automático con redes de muchas capas.
+
+En la figura, cada esfera es una fruta. Más a la derecha significa más color. Las azules estaban maduras y las grises no. La placa vertical es la línea de corte: a su derecha, el modelo dice «madura».
+
+**Intuición:** la regla escrita es la opinión de una persona. El modelo aprendido es lo que dicen los ejemplos. Si los ejemplos son buenos y muchos, el modelo pone la línea de corte donde de verdad cambian las frutas.
+
+**Ojo:** con pocos ejemplos el modelo aprende mal. Si solo viste tres mangos, cualquier línea de corte parece buena y la que elijas puede fallar con las frutas nuevas. Mueve el control a pocos ejemplos y mira cómo salta la placa.
+
+**Hoy:** muchos sistemas que usas aprenden de ejemplos: el filtro de correo no deseado, las sugerencias del teclado del celular o el reconocimiento de caras en las fotos.
+
 ## Capítulo 2. Ajustar una recta
 
 ### Regresión lineal {#regresion-lineal}
