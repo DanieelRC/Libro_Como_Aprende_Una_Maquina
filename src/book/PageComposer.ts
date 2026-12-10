@@ -596,8 +596,27 @@ export class PageComposer {
     const space = ctx.measureText(' ').width;
     let x = x0;
     let yy = y + size;
-    for (const { w, bold, term } of words) {
+    for (let i = 0; i < words.length; i++) {
+      const { w, bold, term } = words[i];
       ctx.font = fontOf(bold);
+      // Una palabra más ancha que la columna (p. ej. un enlace) se parte tras «/», «.», «_» o «-».
+      if (ctx.measureText(w).width > width) {
+        const parts = w.split(/(?<=[/._-])/);
+        const chunks: string[] = [];
+        let cur = '';
+        for (const p of parts) {
+          if (cur && ctx.measureText(cur + p).width > width) {
+            chunks.push(cur);
+            cur = p;
+          } else cur += p;
+        }
+        chunks.push(cur);
+        if (chunks.length > 1) {
+          words.splice(i, 1, ...chunks.map((c) => ({ w: c, bold, term })));
+          i--;
+          continue;
+        }
+      }
       const ww = ctx.measureText(w).width;
       if (x + ww > x0 + width && x > x0) {
         x = x0;
