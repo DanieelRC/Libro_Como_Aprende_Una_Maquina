@@ -368,6 +368,118 @@
     }
    ],
    "flows": []
+  },
+  {
+   "id": "A-09",
+   "section": "red-neuronal",
+   "priority": "MVP",
+   "title": "La neurona y la red",
+   "figure": {
+    "number": 5,
+    "svg": "figures/a-09.svg",
+    "caption": "Los tubos son pesos: más gruesos, más influencia; azul suma, gris resta. Simplificación: 2 entradas, 3 neuronas ocultas y 1 salida; una red real tiene miles o millones de pesos"
+   },
+   "instruction": "Mueve la entrada x₁ y mira cómo se encienden las neuronas (3, 4) y cambia la salida (5)",
+   "timeScale": "Una pasada del dato de izquierda a derecha",
+   "description": "Red neuronal sobre una base blanca, delante de un tablero. A la izquierda, dos esferas son las entradas x₁ y x₂, azules si su valor es positivo y grises si es negativo; en medio, tres esferas forman la capa oculta; a la derecha, una esfera es la salida. Tubos unen cada capa con la siguiente: su grosor es el peso, azules si suman y grises si restan. Cada neurona se tiñe de azul según cuánto se activa y lleva un aro, su sesgo. Puntos azules recorren los tubos de izquierda a derecha.",
+   "param": {
+    "id": "entrada",
+    "label": "Valor de la entrada x₁",
+    "min": -1,
+    "max": 1,
+    "step": 0.05,
+    "default": 0.5
+   },
+   "modes": [
+    {
+     "id": "neurona",
+     "label": "Una neurona"
+    },
+    {
+     "id": "red",
+     "label": "Red completa",
+     "default": true
+    }
+   ],
+   "parts": [
+    {
+     "n": 1,
+     "id": "entradas",
+     "name": "Entradas",
+     "explode": [
+      -0.06,
+      0,
+      0.04
+     ],
+     "card": "Son los datos que recibe la red, uno por esfera. Aquí hay dos: x₁, que tú mueves, y x₂, que se queda fijo. Cuanto más azul la esfera, mayor el valor; si es negativo, se pinta de gris.",
+     "tech": "x₁ entre −1 y 1; x₂ = 0.3",
+     "today": "Una red real puede recibir miles de entradas a la vez, como los píxeles de una foto."
+    },
+    {
+     "n": 2,
+     "id": "pesos",
+     "name": "Pesos",
+     "explode": [
+      0,
+      0,
+      0.02
+     ],
+     "card": "Cada tubo es un peso: dice cuánto escucha una neurona a la que tiene a su izquierda. Un tubo grueso pesa mucho; uno azul suma y uno gris resta.",
+     "tech": "9 pesos fijos: 6 de las entradas a la capa oculta y 3 de la capa oculta a la salida; grosor ∝ |w| hasta |w| = 2",
+     "today": "Entrenar una red es justamente ajustar estos números; el capítulo siguiente cuenta cómo."
+    },
+    {
+     "n": 3,
+     "id": "neurona",
+     "name": "Neurona (suma + activación)",
+     "explode": [
+      0,
+      0.06,
+      0.05
+     ],
+     "card": "Multiplica cada entrada por su peso, suma todo con su sesgo y pasa el resultado por la curva en S dibujada en su frente: la activación. Se pinta de azul si responde que sí y de gris si se opone.",
+     "tech": "a = tanh(w₁x₁ + w₂x₂ + b); a entre −1 y 1"
+    },
+    {
+     "n": 4,
+     "id": "capa-oculta",
+     "name": "Capa oculta",
+     "explode": [
+      0,
+      -0.05,
+      0.05
+     ],
+     "card": "Las neuronas de en medio. Reciben las mismas entradas, pero cada una con sus propios pesos, así que cada una se fija en algo distinto. Desde fuera solo se ve la salida.",
+     "tech": "3 neuronas con tanh: estas dos y la de la pieza 3",
+     "today": "Las redes actuales apilan muchas capas ocultas, una tras otra."
+    },
+    {
+     "n": 5,
+     "id": "salida",
+     "name": "Salida",
+     "explode": [
+      0.06,
+      0,
+      0.04
+     ],
+     "card": "Junta las respuestas de la capa oculta con sus propios pesos y da el resultado final: un número entre 0 y 1. Encima se lee su valor.",
+     "tech": "salida = σ(Σ vⱼ aⱼ + c), con sigmoide σ"
+    },
+    {
+     "n": 6,
+     "id": "sesgo",
+     "name": "Sesgo",
+     "explode": [
+      0.03,
+      0.05,
+      0.06
+     ],
+     "card": "Cada aro es el sesgo de una neurona: un número propio que la deja más o menos dispuesta a activarse, venga lo que venga de las entradas. Si lo retiras, todos los sesgos valen 0 y la salida cambia.",
+     "tech": "b = (0.3, −0.4, 0.5) en la capa oculta; c = −0.3 en la salida",
+     "removable": true
+    }
+   ],
+   "flows": []
   }
  ]
 }

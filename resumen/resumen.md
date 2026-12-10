@@ -87,6 +87,31 @@ En símbolos, w es un peso, η (la letra griega eta) es la tasa de aprendizaje y
 w ← w − η · ∂E/∂w
 ```
 
+## Capítulo 5. La neurona y la red
+
+### La neurona y la red {#red-neuronal}
+
+Piensa en un comité que vota. Cada miembro escucha varias opiniones, pero no les da el mismo peso: a unas les cree mucho y a otras casi nada. Suma lo que oyó y decide si levanta la mano. Ese miembro del comité es una neurona.
+
+Una neurona recibe números, las entradas. Multiplica cada entrada por su peso: un peso grande hace que esa entrada cuente mucho, y uno negativo hace que reste. Suma todo y le añade el sesgo, un número propio que la deja más o menos dispuesta a activarse. Al final pasa la suma por la función de activación, que la convierte en su respuesta. En las neuronas ocultas de la figura esa función es tanh: da cerca de 1 si la neurona se activa y cerca de −1 si se opone. La neurona de salida usa otra, la sigmoide, que da un número entre 0 y 1.
+
+Una sola neurona decide poco. Por eso se agrupan en capas. Las neuronas de una capa reciben las mismas entradas, pero cada una con sus propios pesos, así que cada una se fija en algo distinto. Sus respuestas pasan a la capa siguiente como si fueran entradas nuevas. La capa de en medio se llama capa oculta, porque nadie ve sus respuestas desde fuera: solo la salida.
+
+El dato viaja de izquierda a derecha: entra, cruza la capa oculta y llega a la salida. Ese recorrido se llama propagación hacia adelante. En la figura, la red tiene dos entradas, tres neuronas ocultas y una salida. Mueve la entrada x₁ y mira cómo se encienden las neuronas y cómo cambia el número de la salida.
+
+**Intuición:** Una red es un comité de comités. La primera capa opina sobre los datos; la siguiente opina sobre esas opiniones. Los pesos dicen a quién escuchar y cuánto.
+
+**Ojo:** Una neurona sola solo traza fronteras rectas: puede separar dos grupos con una línea, pero no con una curva. Al apilar capas, la red combina varias rectas y logra fronteras curvas.
+
+**Hoy:** Las redes que se usan hoy tienen muchísimas capas y una cantidad enorme de pesos. La idea de cada neurona sigue siendo la misma que en la figura: sumar con pesos, añadir un sesgo y activarse.
+
+En símbolos, x₁ y x₂ son las entradas, w₁ y w₂ sus pesos, b el sesgo y tanh la función de activación de cada neurona oculta; su respuesta es a. En la salida, vⱼ es el peso de la respuesta aⱼ de la neurona oculta j, c es el sesgo de la salida. Σ (sigma mayúscula) indica que se suman los términos vⱼ aⱼ de todas las neuronas ocultas, y σ (sigma minúscula) es la función sigmoide, que deja el resultado entre 0 y 1:
+
+```ecuacion
+a = tanh(w₁x₁ + w₂x₂ + b)
+salida = σ(Σ vⱼ aⱼ + c)
+```
+
 ## Fuentes
 
 ### Fuentes {#fuentes}
@@ -95,4 +120,5 @@ w ← w − η · ∂E/∂w
 - Google for Developers. Machine Learning Crash Course: Linear regression: Loss (residuo, ECM; capítulo 2). https://developers.google.com/machine-learning/crash-course/linear-regression/loss
 - Google for Developers. Machine Learning Crash Course: Linear regression: Gradient descent (capítulo 3). https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent
 - Google for Developers. Machine Learning Crash Course: Linear regression: Hyperparameters (tasa de aprendizaje; capítulo 3). https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters
+- Google for Developers. Machine Learning Crash Course: Neural networks (neurona, capas, activación; capítulo 5). https://developers.google.com/machine-learning/crash-course/neural-networks
 - scikit-learn. Documentación de LinearRegression (mínimos cuadrados ordinarios; capítulo 2). https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html
