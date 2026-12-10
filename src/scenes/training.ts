@@ -14,6 +14,8 @@ export interface Trainer {
   readonly maxSteps: number;
   /** Frase que sustituye al anuncio final cuando el entrenamiento acaba de forma especial («la bola se salió del valle»). */
   readonly outcome?: string | null;
+  /** El parámetro solo cambia la vista (el umbral de A-04): moverlo no reinicia el entrenamiento. */
+  readonly viewParam?: boolean;
 }
 
 export type TrainState = 'idle' | 'running' | 'paused' | 'done';
@@ -102,6 +104,7 @@ export class TrainingState {
   setParam(v: number): void {
     this.paramValue = v;
     this.onParam?.(v);
+    if (this.trainer?.viewParam) return; // lo aprendido sigue valiendo
     const was = this.state;
     if (was === 'idle') return;
     this.resetTraining();

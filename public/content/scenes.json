@@ -247,6 +247,112 @@
     }
    ],
    "flows": []
+  },
+  {
+   "id": "A-04",
+   "section": "regresion-logistica",
+   "priority": "MVP",
+   "title": "Regresión logística",
+   "figure": {
+    "number": 4,
+    "svg": "figures/a-04.svg",
+    "caption": "Las esferas azules y grises son dos clases; la superficie en S es la probabilidad. Simplificación: dos datos por ejemplo y 30 ejemplos"
+   },
+   "instruction": "Presiona Entrenar y luego mueve el umbral: mira cómo se mueve la frontera (3) y cambian los errores (4)",
+   "timeScale": "1 paso = 1 actualización de los pesos",
+   "description": "Diorama de un plano sobre una base blanca con treinta esferas: quince azules y quince grises. Encima flota una malla rayada que es la probabilidad de ser azul. Al entrenar, la malla se dobla en forma de S: baja sobre las grises y sube sobre las azules. Una pared translúcida marca la frontera donde la probabilidad vale el umbral, una flecha de tinta señala hacia dónde crece la probabilidad y unos anillos naranja rodean los datos mal clasificados. Puntos azules suben de cada esfera hasta la malla.",
+   "modes": [
+    {
+     "id": "bajo",
+     "label": "Umbral bajo",
+     "value": 0.3
+    },
+    {
+     "id": "medio",
+     "label": "Umbral medio",
+     "default": true,
+     "value": 0.5
+    },
+    {
+     "id": "alto",
+     "label": "Umbral alto",
+     "value": 0.7
+    }
+   ],
+   "param": {
+    "id": "umbral",
+    "label": "Umbral de decisión",
+    "min": 0.1,
+    "max": 0.9,
+    "step": 0.01,
+    "default": 0.5
+   },
+   "parts": [
+    {
+     "n": 1,
+     "id": "datos",
+     "name": "Datos (dos clases)",
+     "explode": [
+      0,
+      0,
+      0.06
+     ],
+     "card": "Cada esfera es un ejemplo con dos datos: su posición a lo ancho y a lo hondo. Las azules son una clase y las grises, la otra. El modelo debe aprender a separarlas.",
+     "tech": "30 puntos sintéticos con semilla fija: dos nubes de 15, centradas en (−0.4, −0.3) y (0.4, 0.3)",
+     "today": "Un clasificador real suele usar decenas o miles de datos por ejemplo, no solo dos."
+    },
+    {
+     "n": 2,
+     "id": "superficie",
+     "name": "Probabilidad (superficie sigmoide)",
+     "explode": [
+      0,
+      0.12,
+      0
+     ],
+     "card": "La altura de la malla sobre cada punto del plano es la probabilidad de que un dato ahí sea azul. Abajo es 0 y arriba es 1. Al entrenar se dobla en forma de S.",
+     "tech": "p = σ(w₁x₁ + w₂x₂ + b), con malla de 24 × 24 recalculada en cada paso",
+     "today": "Las redes neuronales que clasifican suelen terminar con esta misma sigmoide, o con su pariente para varias clases."
+    },
+    {
+     "n": 3,
+     "id": "frontera",
+     "name": "Frontera de decisión",
+     "explode": [
+      0,
+      0.06,
+      0
+     ],
+     "card": "Pared vertical donde la probabilidad vale justo el umbral. De un lado el modelo dice «azul»; del otro, «gris». Mover el umbral la desliza sin girarla.",
+     "tech": "Recta w₁x₁ + w₂x₂ + b = ln(u / (1 − u)), con u el umbral"
+    },
+    {
+     "n": 4,
+     "id": "errores",
+     "name": "Errores",
+     "explode": [
+      0,
+      0,
+      0.1
+     ],
+     "card": "Cada anillo naranja rodea un dato que el modelo clasifica mal con el umbral actual: una falsa alarma o un caso perdido. Si los retiras, el modelo sigue igual; solo dejas de ver los errores.",
+     "tech": "Falso positivo: gris con p ≥ umbral. Falso negativo: azul con p < umbral",
+     "removable": true
+    },
+    {
+     "n": 5,
+     "id": "pesos",
+     "name": "Pesos",
+     "explode": [
+      0.06,
+      0.04,
+      0
+     ],
+     "card": "La flecha apunta hacia donde la probabilidad sube más rápido y es perpendicular a la frontera. Los pesos w₁ y w₂ dan su dirección; cuanto más largos, más brusco es el escalón de la S.",
+     "tech": "Dirección (w₁, w₂); empieza en cero, sin flecha"
+    }
+   ],
+   "flows": []
   }
  ]
 }
