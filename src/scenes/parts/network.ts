@@ -7,19 +7,20 @@ import type { Forward, Mlp } from '../../ml/mlp';
 import { MLP_HIDDEN } from '../../ml/mlp';
 import type { Disposer, InkKit } from '../../render/InkMaterial';
 
-export const NET_LAYOUT: {
+/** Medidas compartidas (congeladas: ninguna escena puede cambiarlas). */
+export const NET_LAYOUT: Readonly<{
   layerX: readonly [number, number, number];
   spacingY: number;
   neuronR: number;
   tubeMin: number;
   tubeMax: number;
-} = {
-  layerX: [-0.3, 0, 0.3],
+}> = Object.freeze({
+  layerX: Object.freeze([-0.3, 0, 0.3] as const),
   spacingY: 0.15,
   neuronR: 0.036,
   tubeMin: 0.0028,
   tubeMax: 0.012,
-};
+});
 
 /** Neuronas por capa: 2 entradas, 3 ocultas, 1 salida. */
 const COUNTS = [2, MLP_HIDDEN, 1] as const;
@@ -47,7 +48,7 @@ export interface NetView {
   /** Brillo y tamaño de cada neurona según su activación (entradas: x₁, x₂). */
   setActivations(f: Forward, x1: number, x2: number): void;
   /** Curva de cada tubo (mismo orden que `tubes`), de la entrada a la salida, de borde a borde y por delante del tubo. */
-  curves(): THREE.CatmullRomCurve3[];
+  curves(): readonly THREE.CatmullRomCurve3[];
 }
 
 const WHITE = new THREE.Color('#ffffff');
@@ -90,6 +91,7 @@ export function buildNetView(kit: InkKit, disposer: Disposer): NetView {
   const tubes: THREE.Mesh[] = [];
   const lengths: number[] = [];
   const curves: THREE.CatmullRomCurve3[] = [];
+  const curvesView: readonly THREE.CatmullRomCurve3[] = curves;
   const a = new THREE.Vector3();
   const b = new THREE.Vector3();
   const dir = new THREE.Vector3();
@@ -143,6 +145,6 @@ export function buildNetView(kit: InkKit, disposer: Disposer): NetView {
       // La salida es una probabilidad (0–1): de blanco a azul, sin lado negativo.
       paint(neurons[2][0], f.out);
     },
-    curves: () => curves,
+    curves: () => curvesView,
   };
 }

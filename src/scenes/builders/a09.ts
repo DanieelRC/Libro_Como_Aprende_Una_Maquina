@@ -12,15 +12,20 @@ import { NET_LAYOUT, buildNetView, neuronPos, type NetView } from '../parts/netw
 /** x₂ queda fijo: solo se mueve x₁. */
 export const A09_X2 = 0.3;
 
-/** La red de la escena; sin sesgo, b1 y b2 valen 0 (los pesos no cambian). */
+/** A09_NET sin sesgo: b1 y b2 valen 0 y los pesos son los mismos. Se crea una sola vez. */
+const A09_NET_NO_BIAS: Mlp = { W1: A09_NET.W1, b1: new Float64Array(MLP_HIDDEN), W2: A09_NET.W2, b2: 0 };
+
+/** La red de la escena, con o sin sesgo. */
 export function a09Net(noBias: boolean): Mlp {
-  if (!noBias) return A09_NET;
-  return { W1: A09_NET.W1, b1: new Float64Array(MLP_HIDDEN), W2: A09_NET.W2, b2: 0 };
+  return noBias ? A09_NET_NO_BIAS : A09_NET;
 }
 
-/** Texto para aria-live: «Entrada 0.50: la salida es 0.88». */
-export function a09Announce(x1: number, out: number): string {
-  return `Entrada ${x1.toFixed(2)}: la salida es ${out.toFixed(2)}`;
+/**
+ * Efecto para aria-live: «la salida es 0.88». La barra ya antepone el control y su valor
+ * («Valor de la entrada x₁ 0.50»), como en A-02 y A-03.
+ */
+export function a09Announce(out: number): string {
+  return `la salida es ${out.toFixed(2)}`;
 }
 
 // ---------- diorama ----------
@@ -85,7 +90,7 @@ export class A09 extends SceneBase {
     this.x1 = this.paramValue;
     this.paramHooks = {
       format: (v) => v.toFixed(2),
-      announce: (v) => a09Announce(v, mlpForward(this.netNow(), v, A09_X2, this.fwd).out),
+      announce: (v) => a09Announce(mlpForward(this.netNow(), v, A09_X2, this.fwd).out),
       onChange: (v) => {
         this.x1 = v;
         this.refresh();

@@ -260,7 +260,7 @@
    },
    "instruction": "Mueve la entrada x₁ y mira cómo se encienden las neuronas (3, 4) y cambia la salida (5)",
    "timeScale": "Una pasada del dato de izquierda a derecha",
-   "description": "Red neuronal sobre una base blanca, delante de un tablero. A la izquierda, dos esferas son las entradas x₁ y x₂; en medio, tres esferas forman la capa oculta; a la derecha, una esfera es la salida. Tubos unen cada capa con la siguiente: su grosor es el peso, azules si suman y grises si restan. Cada neurona se tiñe de azul según cuánto se activa y lleva un aro, su sesgo. Puntos azules recorren los tubos de izquierda a derecha.",
+   "description": "Red neuronal sobre una base blanca, delante de un tablero. A la izquierda, dos esferas son las entradas x₁ y x₂, azules si su valor es positivo y grises si es negativo; en medio, tres esferas forman la capa oculta; a la derecha, una esfera es la salida. Tubos unen cada capa con la siguiente: su grosor es el peso, azules si suman y grises si restan. Cada neurona se tiñe de azul según cuánto se activa y lleva un aro, su sesgo. Puntos azules recorren los tubos de izquierda a derecha.",
    "param": {
     "id": "entrada",
     "label": "Valor de la entrada x₁",
@@ -290,7 +290,7 @@
       0,
       0.04
      ],
-     "card": "Son los datos que recibe la red, uno por esfera. Aquí hay dos: x₁, que tú mueves, y x₂, que se queda fijo. Cuanto más azul la esfera, mayor el valor.",
+     "card": "Son los datos que recibe la red, uno por esfera. Aquí hay dos: x₁, que tú mueves, y x₂, que se queda fijo. Cuanto más azul la esfera, mayor el valor; si es negativo, se pinta de gris.",
      "tech": "x₁ entre −1 y 1; x₂ = 0.3",
      "today": "Una red real puede recibir miles de entradas a la vez, como los píxeles de una foto."
     },
@@ -329,7 +329,7 @@
       0.05
      ],
      "card": "Las neuronas de en medio. Reciben las mismas entradas, pero cada una con sus propios pesos, así que cada una se fija en algo distinto. Desde fuera solo se ve la salida.",
-     "tech": "3 neuronas con tanh; junto con la neurona 3 forman la capa",
+     "tech": "3 neuronas con tanh: estas dos y la de la pieza 3",
      "today": "Las redes actuales apilan muchas capas ocultas, una tras otra."
     },
     {

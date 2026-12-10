@@ -1,6 +1,6 @@
 {
  "title": "Cómo aprende una máquina",
- "generated": "2026-12-10T17:12:47.893Z",
+ "generated": "2026-12-10T17:17:44.968Z",
  "chapters": [
   {
    "id": "introduccion",
@@ -441,7 +441,7 @@
      "t": "p",
      "runs": [
       {
-       "text": "Una neurona recibe números, las entradas. Multiplica cada entrada por su peso: un peso grande hace que esa entrada cuente mucho, y uno negativo hace que reste. Suma todo y le añade el sesgo, un número propio que la deja más o menos dispuesta a activarse. Al final pasa la suma por la función de activación, que la convierte en su respuesta: cerca de 1 si se activa, cerca de −1 si se opone."
+       "text": "Una neurona recibe números, las entradas. Multiplica cada entrada por su peso: un peso grande hace que esa entrada cuente mucho, y uno negativo hace que reste. Suma todo y le añade el sesgo, un número propio que la deja más o menos dispuesta a activarse. Al final pasa la suma por la función de activación, que la convierte en su respuesta. En las neuronas ocultas de la figura esa función es tanh: da cerca de 1 si la neurona se activa y cerca de −1 si se opone. La neurona de salida usa otra, la sigmoide, que da un número entre 0 y 1."
       }
      ]
     },
@@ -449,7 +449,7 @@
      "t": "p",
      "runs": [
       {
-       "text": "Una sola neurona decide poco. Por eso se agrupan en capas. Las neuronas de una capa reciben las mismas entradas, pero cada una con sus propios pesos, así que cada una se fija en algo distinto. Sus respuestas pasan a la capa siguiente como si fueran entradas nuevas. La"
+       "text": "Una sola neurona decide poco. Por eso se agrupan en capas. Las neuronas de una capa reciben las mismas entradas, pero cada una con sus propios pesos, así que"
       }
      ]
     }
@@ -465,7 +465,7 @@
      "t": "p",
      "runs": [
       {
-       "text": "capa de en medio se llama capa oculta, porque nadie ve sus respuestas desde fuera: solo la salida."
+       "text": "cada una se fija en algo distinto. Sus respuestas pasan a la capa siguiente como si fueran entradas nuevas. La capa de en medio se llama capa oculta, porque nadie ve sus respuestas desde fuera: solo la salida."
       }
      ]
     },
@@ -516,7 +516,7 @@
      "t": "p",
      "runs": [
       {
-       "text": "En símbolos, x₁ y x₂ son las entradas, w₁ y w₂ sus pesos, b el sesgo y tanh la función de activación de cada neurona oculta; su respuesta es a. En la salida, vⱼ es el peso de la respuesta aⱼ de la neurona oculta j, c es el sesgo de la salida y σ (la letra griega sigma) es la función sigmoide, que deja el resultado entre 0 y 1:"
+       "text": "En símbolos, x₁ y x₂ son las entradas, w₁ y w₂ sus pesos, b el sesgo y tanh la función de activación de cada neurona oculta; su respuesta es a. En la salida, vⱼ es el peso de la respuesta aⱼ de la neurona oculta j, c es el sesgo de la salida. Σ (sigma mayúscula) indica que se suman los términos vⱼ aⱼ de todas las neuronas ocultas, y σ (sigma minúscula) es la función sigmoide, que deja el resultado entre 0 y 1:"
       }
      ]
     },

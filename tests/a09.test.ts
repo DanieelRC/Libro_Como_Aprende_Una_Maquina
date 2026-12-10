@@ -61,8 +61,18 @@ describe('A-09', () => {
     expect(Math.abs(a - b)).toBeGreaterThan(0.01);
   });
 
-  it('el anuncio dice la entrada y la salida con dos decimales', () => {
+  it('el anuncio da solo el efecto (la barra ya antepone «Valor de la entrada x₁ 0.50»)', () => {
     const out = mlpForward(A09_NET, 0.5, A09_X2).out;
-    expect(a09Announce(0.5, out)).toBe(`Entrada 0.50: la salida es ${out.toFixed(2)}`);
+    expect(a09Announce(out)).toBe(`la salida es ${out.toFixed(2)}`);
+    expect(a09Announce(out)).toBe('la salida es 0.88');
+  });
+
+  it('a09Net(true) es una constante: no asigna una red nueva en cada llamada', () => {
+    expect(a09Net(true)).toBe(a09Net(true));
+  });
+
+  it('NET_LAYOUT está congelado', () => {
+    expect(Object.isFrozen(NET_LAYOUT)).toBe(true);
+    expect(Object.isFrozen(NET_LAYOUT.layerX)).toBe(true);
   });
 });
