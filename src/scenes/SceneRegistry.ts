@@ -4,12 +4,14 @@ import type { SceneDef } from '../types';
 import type { SceneBase, SceneContext } from './SceneBase';
 import { A02 } from './builders/a02';
 import { A03 } from './builders/a03';
+import { A09 } from './builders/a09';
 
 type Builder = new (ctx: SceneContext) => SceneBase;
 
 const BUILDERS: Record<string, Builder> = {
   'A-02': A02,
   'A-03': A03,
+  'A-09': A09,
 };
 
 export class SceneRegistry {
