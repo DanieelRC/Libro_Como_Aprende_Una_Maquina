@@ -74,7 +74,7 @@ button, input, select { font: inherit; color: inherit; }
    así el pie de figura y la instrucción impresos quedan libres. */
 @media (min-width: 761px) {
   .scene-panel {
-    left: 8px; transform: none; width: min(300px, 24vw); padding: 10px 12px; gap: 8px; overflow-x: hidden;
+    left: 8px; transform: none; width: clamp(240px, 24vw, 300px); padding: 10px 12px; gap: 8px; overflow-x: hidden;
     max-height: calc(100vh - 84px - var(--bar-h) - 16px); overflow-y: auto;
   }
 }

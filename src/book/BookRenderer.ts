@@ -14,6 +14,7 @@ const PANEL_EDGE = 12;
 /** Margen izquierdo del texto impreso (M.left / CANVAS_W) y filas de la página (pie de figura e instrucción) donde se mide. */
 const TEXT_LEFT = 150 / CANVAS_W;
 const TEXT_ROWS = [0.5, 0.75];
+const TEXT_COLS = [TEXT_LEFT, 1 - TEXT_LEFT];
 const COVER_T = 0.014;
 const PAGES_T = 0.07;
 const PAGES_MIN = 0.008;
@@ -48,7 +49,8 @@ export class BookRenderer {
   private viewH = 0;
   private viewShift = 0;
   private panelInset = 0;
-  private panelPage = 0;
+  private panelKey = new Float64Array(11);
+  private textPts = Array.from({ length: 4 }, () => new THREE.Vector3());
   private tmp = new THREE.Vector3();
 
   spread = 0;
@@ -404,31 +406,52 @@ export class BookRenderer {
    */
   setPanelInset(inset: number, page = 0): void {
     this.panelInset = inset;
-    this.panelPage = page;
-    if (inset <= 0) this.applyViewShift(0);
+    this.panelKey[0] = NaN; // fuerza recalcular
+    if (inset <= 0) {
+      this.applyViewShift(0);
+      return;
+    }
+    // Esquinas del texto impreso (mundo): fila × [margen izquierdo, margen derecho]. Se calculan una vez.
+    const c = this.pageCenter(page);
+    let i = 0;
+    for (const ny of TEXT_ROWS) {
+      for (const nx of TEXT_COLS) this.textPts[i++].set(c.x - PAGE_W / 2 + nx * PAGE_W, c.y, -PAGE_H / 2 + ny * PAGE_H);
+    }
   }
 
+  /** Recalcula zoom y corrimiento solo si cambió la cámara, la ventana o el panel (sin asignar memoria). */
   private updatePanelShift(): void {
     const cam = this.camera;
+    const k = this.panelKey;
+    const q = cam.quaternion;
+    const pos = cam.position;
+    if (
+      k[0] === pos.x && k[1] === pos.y && k[2] === pos.z && k[3] === q.x && k[4] === q.y && k[5] === q.z &&
+      k[6] === q.w && k[7] === this.viewW && k[8] === this.viewH && k[9] === this.panelInset && k[10] === cam.fov
+    ) {
+      return;
+    }
+    k[0] = pos.x; k[1] = pos.y; k[2] = pos.z; k[3] = q.x; k[4] = q.y; k[5] = q.z;
+    k[6] = q.w; k[7] = this.viewW; k[8] = this.viewH; k[9] = this.panelInset; k[10] = cam.fov;
     // Proyección neutra (sin zoom ni desplazamiento) para medir dónde cae el texto impreso.
     cam.zoom = 1;
     cam.clearViewOffset();
     cam.updateProjectionMatrix();
+    cam.updateMatrixWorld();
     let left = Infinity;
     let right = -Infinity;
-    for (const ny of TEXT_ROWS) {
-      for (const nx of [TEXT_LEFT, 1 - TEXT_LEFT]) {
-        this.tmp.copy(this.pagePoint(this.panelPage, nx, ny)).project(cam);
-        const x = ((this.tmp.x + 1) / 2) * this.viewW;
-        if (nx === TEXT_LEFT) left = Math.min(left, x);
-        else right = Math.max(right, x);
-      }
+    for (let i = 0; i < this.textPts.length; i++) {
+      const x = ((this.tmp.copy(this.textPts[i]).project(cam).x + 1) / 2) * this.viewW;
+      if (i % 2 === 0) left = Math.min(left, x);
+      else right = Math.max(right, x);
     }
-    // Alejamiento para que el texto quepa entre el panel y el borde derecho; luego, el corrimiento.
+    // Alejamiento para que el texto quepa entre el panel y el borde derecho; luego, el corrimiento
+    // (sin sacar el borde derecho del texto de la ventana aunque el zoom llegue a su mínimo).
     const cx = this.viewW / 2;
     const avail = this.viewW - PANEL_EDGE - this.panelInset;
     const zoom = THREE.MathUtils.clamp(avail / Math.max(right - left, 1), PANEL_ZOOM_MIN, 1);
-    const shift = Math.max(0, Math.round(this.panelInset - (cx + zoom * (left - cx))));
+    const maxShift = this.viewW - PANEL_EDGE - (cx + zoom * (right - cx));
+    const shift = Math.max(0, Math.round(Math.min(this.panelInset - (cx + zoom * (left - cx)), maxShift)));
     this.applyViewShift(shift, zoom);
   }
 
