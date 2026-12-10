@@ -166,24 +166,23 @@ export class PageComposer {
       ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
     }
     if (endpaper) {
-      // guarda: motivo de engranes en tinta tenue
-      ctx.strokeStyle = 'rgba(30,38,48,0.22)';
-      ctx.lineWidth = 3;
-      for (let y = 80; y < CANVAS_H; y += 180) {
-        for (let x = (y / 180) % 2 ? 90 : 180; x < CANVAS_W; x += 180) {
+      // guarda: retícula de nodos unidos por aristas finas, en tinta tenue
+      ctx.strokeStyle = 'rgba(30,38,48,0.16)';
+      ctx.fillStyle = 'rgba(30,38,48,0.22)';
+      ctx.lineWidth = 2;
+      const step = 150;
+      for (let y = 75, row = 0; y < CANVAS_H + step; y += step, row++) {
+        for (let x = row % 2 ? 75 : 150; x < CANVAS_W + step; x += step) {
+          // aristas hacia los dos vecinos de la fila siguiente
           ctx.beginPath();
-          ctx.arc(x, y, 34, 0, Math.PI * 2);
+          ctx.moveTo(x, y);
+          ctx.lineTo(x - step / 2, y + step);
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + step / 2, y + step);
           ctx.stroke();
-          for (let k = 0; k < 8; k++) {
-            const a = (k * Math.PI) / 4;
-            ctx.beginPath();
-            ctx.moveTo(x + Math.cos(a) * 34, y + Math.sin(a) * 34);
-            ctx.lineTo(x + Math.cos(a) * 46, y + Math.sin(a) * 46);
-            ctx.stroke();
-          }
           ctx.beginPath();
-          ctx.arc(x, y, 10, 0, Math.PI * 2);
-          ctx.stroke();
+          ctx.arc(x, y, (x + y) % 4 === 0 ? 12 : 8, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
     }

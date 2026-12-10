@@ -484,18 +484,32 @@ export class BookRenderer {
     g.fillText('una máquina', 512, 520);
     g.font = `italic 50px ${FONT_SERIF}`;
     g.fillText('del dato al modelo, en 3D', 512, 610);
-    // emblema: pistón y biela
+    // emblema: red neuronal de tres capas (3-4-2) en tinta
+    const layers = [3, 4, 2].map((n, li) =>
+      Array.from({ length: n }, (_, k) => [392 + li * 120, 885 + (k - (n - 1) / 2) * 78] as const),
+    );
+    g.lineWidth = 2;
+    g.beginPath();
+    for (let li = 0; li < layers.length - 1; li++) {
+      for (const [x0, y0] of layers[li]) {
+        for (const [x1, y1] of layers[li + 1]) {
+          g.moveTo(x0, y0);
+          g.lineTo(x1, y1);
+        }
+      }
+    }
+    g.stroke();
     g.lineWidth = 5;
-    g.strokeRect(452, 760, 120, 110);
-    g.beginPath();
-    g.moveTo(452, 790);
-    g.lineTo(572, 790);
-    g.moveTo(512, 840);
-    g.lineTo(560, 990);
-    g.stroke();
-    g.beginPath();
-    g.arc(512, 1010, 70, 0, Math.PI * 2);
-    g.stroke();
+    for (const layer of layers) {
+      for (const [x, y] of layer) {
+        g.beginPath();
+        g.arc(x, y, 20, 0, Math.PI * 2);
+        g.fillStyle = PALETTE.cloth;
+        g.fill();
+        g.stroke();
+      }
+    }
+    g.fillStyle = PALETTE.paper;
     g.font = `34px ${FONT_SERIF}`;
     g.fillText('Toca la portada para abrir', 512, 1260);
     const tex = new THREE.CanvasTexture(art);
