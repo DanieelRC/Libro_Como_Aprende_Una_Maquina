@@ -27,6 +27,9 @@ export interface AppData {
   car: CarData | null;
 }
 
+/** Fracción del ancho del panel que se corre la imagen (el libro es más ancho que el panel). */
+const PANEL_SHIFT = 0.35;
+
 export class App {
   readonly br: BookRenderer;
   readonly cache: TextureCache;
@@ -106,9 +109,11 @@ export class App {
       this.ui.showScenePanel(s.def.instruction, s.def.modes, s.mode, 'Modo', s.extraSwitch, s.def.id, s);
       this.ui.announce(`Escena ${s.def.id}: ${s.def.title}. ${s.def.description}`);
       this.ui.setLegibilityHint(false);
+      this.shiftForPanel();
     };
     this.popup.onClosed = () => {
       this.touring = false;
+      this.br.setViewShift(0);
       this.interaction.detach();
       this.ui.hideScenePanel();
       this.refreshSceneMarker();
@@ -557,10 +562,18 @@ export class App {
     return Math.min(devicePixelRatio || 1, QUALITY[this.settings.quality].maxDpr);
   }
 
+  /** En escritorio el panel va a la izquierda: se corre la imagen para que no tape el texto impreso. */
+  private shiftForPanel(): void {
+    const panel = document.querySelector<HTMLElement>('.scene-panel');
+    const open = !!panel && !panel.hidden && !isNarrow();
+    this.br.setViewShift(open ? Math.round(panel.getBoundingClientRect().right * PANEL_SHIFT) : 0);
+  }
+
   private resize(): void {
     const w = innerWidth;
     const h = innerHeight;
     this.br.resize(w, h, this.dpr());
+    if (this.popup?.isOpen) this.shiftForPanel();
     const mode = isNarrow() ? 'single' : 'spread';
     if (mode !== this.br.viewMode) {
       this.br.setViewMode(mode, (this.cursor % 2) as 0 | 1);

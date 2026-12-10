@@ -7,6 +7,8 @@ import { flatPageMaterial, TurningSheet } from './PageCurl';
 import { PageComposer } from './PageComposer';
 import type { TextureCache } from './TextureCache';
 
+/** Alejamiento de la cámara mientras el panel de escena está abierto en escritorio. */
+const PANEL_ZOOM = 0.88;
 const COVER_T = 0.014;
 const PAGES_T = 0.07;
 const PAGES_MIN = 0.008;
@@ -37,6 +39,9 @@ export class BookRenderer {
   private blankTex: THREE.CanvasTexture;
   private figurePlane: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>;
   private raycaster = new THREE.Raycaster();
+  private viewW = 0;
+  private viewH = 0;
+  private viewShift = 0;
 
   spread = 0;
   opened = false;
@@ -379,6 +384,24 @@ export class BookRenderer {
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
+    this.viewW = w;
+    this.viewH = h;
+    this.applyViewShift();
+  }
+
+  /** Desplaza la imagen `px` píxeles a la derecha y la aleja un poco (deja libre el costado izquierdo
+   *  para el panel sin que la página se salga por la derecha). */
+  setViewShift(px: number): void {
+    this.viewShift = px;
+    this.applyViewShift();
+  }
+
+  private applyViewShift(): void {
+    if (this.viewShift > 0 && this.viewW > 0) {
+      // Vista parcial con la misma proyección: el trazado de rayos y los textos usan la misma cámara.
+      this.camera.setViewOffset(this.viewW, this.viewH, -this.viewShift, 0, this.viewW, this.viewH);
+    } else this.camera.clearViewOffset();
+    this.camera.zoom = this.viewShift > 0 ? PANEL_ZOOM : 1;
     this.camera.updateProjectionMatrix();
   }
 
