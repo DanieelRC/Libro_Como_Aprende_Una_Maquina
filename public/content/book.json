@@ -1,6 +1,6 @@
 {
  "title": "Cómo aprende una máquina",
- "generated": "2026-12-10T03:47:35.931Z",
+ "generated": "2026-12-10T04:11:45.346Z",
  "chapters": [
   {
    "id": "introduccion",
@@ -234,6 +234,14 @@
        "text": "una recta solo sirve si la relación entre x y y es más o menos recta. Si los datos forman una curva, la mejor recta posible seguirá fallando de forma sistemática, por mucho que se entrene."
       }
      ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "En símbolos, n es el número de datos e i numera cada uno: yᵢ es su valor real y ŷᵢ, la predicción de la recta. Σ suma los residuos al cuadrado de todos los datos"
+      }
+     ]
     }
    ]
   },
@@ -243,6 +251,14 @@
    "chapter": "capitulo-2",
    "section": "regresion-lineal",
    "blocks": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "y (1/n) saca el promedio:"
+      }
+     ]
+    },
     {
      "t": "eq",
      "lines": [
@@ -337,7 +353,7 @@
      "kind": "ojo",
      "runs": [
       {
-       "text": "Un paso demasiado grande se pasa del valle. Caes en la ladera de enfrente, más arriba que antes, y cada salto te aleja más. Al final la bola puede salirse del valle. Si el error sube en vez de bajar, prueba una tasa más pequeña."
+       "text": "Un paso demasiado grande se pasa del valle. Caes en la ladera de enfrente. Si es mucho más grande, pronto cada salto te deja más arriba que el anterior. Al final la bola puede salirse del valle. Si el error sube en vez de bajar, prueba una tasa más pequeña."
       }
      ]
     },

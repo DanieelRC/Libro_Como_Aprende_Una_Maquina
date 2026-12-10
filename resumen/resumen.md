@@ -36,6 +36,8 @@ Para juzgar la recta completa, se elevan al cuadrado todos los residuos y se pro
 
 **Ojo:** una recta solo sirve si la relación entre x y y es más o menos recta. Si los datos forman una curva, la mejor recta posible seguirá fallando de forma sistemática, por mucho que se entrene.
 
+En símbolos, n es el número de datos e i numera cada uno: yᵢ es su valor real y ŷᵢ, la predicción de la recta. Σ suma los residuos al cuadrado de todos los datos y (1/n) saca el promedio:
+
 ```ecuacion
 ŷ = w · x + b
 ECM = (1/n) Σ (yᵢ − ŷᵢ)²
@@ -57,7 +59,7 @@ En la figura solo hay dos pesos, así que el terreno cabe sobre una mesa. Al pre
 
 **Intuición:** El tamaño de cada paso es la tasa de aprendizaje. Con pasos muy cortos avanzas seguro, pero tardas muchísimo. Con pasos medianos llegas pronto al fondo.
 
-**Ojo:** Un paso demasiado grande se pasa del valle. Caes en la ladera de enfrente, más arriba que antes, y cada salto te aleja más. Al final la bola puede salirse del valle. Si el error sube en vez de bajar, prueba una tasa más pequeña.
+**Ojo:** Un paso demasiado grande se pasa del valle. Caes en la ladera de enfrente. Si es mucho más grande, pronto cada salto te deja más arriba que el anterior. Al final la bola puede salirse del valle. Si el error sube en vez de bajar, prueba una tasa más pequeña.
 
 En símbolos, w es un peso, η (la letra griega eta) es la tasa de aprendizaje y ∂E/∂w es la pendiente del error en la dirección de ese peso. La misma regla se aplica a todos los pesos en cada paso:
 

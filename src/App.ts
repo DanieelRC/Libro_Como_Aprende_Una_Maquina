@@ -340,7 +340,7 @@ export class App {
       const end = performance.now() + ms / this.settings.speed;
       while (this.touring && performance.now() < end) await new Promise((ok) => setTimeout(ok, 100));
     };
-    this.ui.announce('Recorrido guiado: toca la pantalla o pulsa una tecla para detenerlo.');
+    this.ui.announce('Recorrido guiado: toca la pantalla o presiona una tecla para detenerlo.');
     for (let i = 0; i < parts.length && this.touring; i++) {
       const az = THREE.MathUtils.degToRad(-35 + (70 * i) / Math.max(1, parts.length - 1));
       const pol = THREE.MathUtils.degToRad(55);

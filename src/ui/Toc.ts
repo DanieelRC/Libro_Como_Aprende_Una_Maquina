@@ -69,7 +69,7 @@ export class Toc {
     const input = document.createElement('input');
     input.type = 'search';
     input.className = 'search-box';
-    input.placeholder = 'Buscar en el libro (p. ej., bujía)';
+    input.placeholder = 'Buscar en el libro (p. ej., gradiente)';
     input.setAttribute('aria-label', 'Buscar en el libro');
     const status = document.createElement('p');
     status.setAttribute('aria-live', 'polite');

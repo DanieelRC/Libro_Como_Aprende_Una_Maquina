@@ -125,7 +125,7 @@ export class Toolbar implements CardView {
     const box = el('div', 'box');
     box.append(
       el('h1', '', 'Cómo aprende una máquina'),
-      el('p', '', 'Del dato al modelo, con figuras 3D. Toca la portada o pulsa «Abrir».'),
+      el('p', '', 'Del dato al modelo, con figuras 3D. Toca la portada o presiona «Abrir».'),
     );
     const row = el('div', 'row');
     this.continueBtn = button('Continuar donde lo dejaste', 'chip', h.continueAt);

@@ -150,9 +150,9 @@
    "figure": {
     "number": 3,
     "svg": "figures/a-03.svg",
-    "caption": "Una bola rueda cuesta abajo por la superficie del error. Simplificación: solo dos pesos; un modelo real tiene miles o millones"
+    "caption": "Una bola baja a saltos por la superficie del error. Simplificación: solo dos pesos; un modelo real tiene miles o millones"
    },
-   "instruction": "Mueve la tasa de aprendizaje (3) y mira si la bola se pasa del valle",
+   "instruction": "Mueve la tasa de aprendizaje y mira si la bola (2) se pasa del valle (4)",
    "timeScale": "1 paso = 1 actualización de los pesos",
    "description": "Diorama de una superficie con forma de tazón sobre una base blanca. Los dos lados de la base son dos pesos y la altura es el error. Una bola azul baja paso a paso hacia el fondo del valle; una flecha naranja muestra el siguiente paso y una fila de puntos marca los pasos anteriores.",
    "modes": [
