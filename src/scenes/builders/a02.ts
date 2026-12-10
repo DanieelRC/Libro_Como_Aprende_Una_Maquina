@@ -20,6 +20,7 @@ const LINE_X1 = 1.06; // la recta se dibuja de x = 0 a x = 1.06
 const SLOPE_A = 0.62; // el triángulo de la pendiente empieza aquí…
 const SLOPE_RUN = 0.3; // …y avanza este tramo
 const BOARD_Z = -0.05;
+const FIT_SCALE = 0.6;
 
 const X = (x: number): number => X0 + x * SX;
 const Y = (y: number): number => Y0 + y * SY;
@@ -48,6 +49,8 @@ export class A02 extends SceneBase {
 
   build(): void {
     const k = this.kit;
+    // Más chica que el resto: el tablero trasero es alto y, a 0.85, se salía por arriba y a la derecha.
+    this.fitScale = FIT_SCALE;
     this.pts = noisyLine(SEED, N, 0.6, 0.2, this.paramValue);
     this.pickIndices();
     for (let i = 0; i < N; i++) this.shownY[i] = this.pts[i].y;
