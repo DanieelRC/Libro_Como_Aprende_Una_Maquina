@@ -70,6 +70,14 @@ button, input, select { font: inherit; color: inherit; }
   width: min(720px, calc(100% - 24px)); background: var(--paper); border: 1.5px solid var(--ink);
   border-radius: 14px; box-shadow: var(--shadow); padding: 12px 16px 14px; display: grid; gap: 10px;
 }
+/* Escritorio: el panel va en el costado izquierdo, angosto, para no tapar el pie de figura
+   impreso bajo el modelo (la escena queda al centro-derecha). */
+@media (min-width: 761px) {
+  .scene-panel {
+    left: 8px; transform: none; width: min(300px, 24vw); padding: 10px 12px; gap: 8px; overflow-x: hidden;
+    max-height: calc(100vh - 84px - 72px); overflow-y: auto;
+  }
+}
 .scene-panel .instr { font-weight: 700; font-size: 17px; margin: 0; }
 .scene-panel .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .scene-panel label { font-style: italic; font-size: 16px; color: var(--ink-soft); }
