@@ -1,14 +1,19 @@
 // BookRenderer — mesa, libro, luz, cámara y paso de página (RF-05, RF-06, RF-07, RF-08).
 import * as THREE from 'three';
 import gsap from 'gsap';
-import { FONT_SERIF, PAGE_H, PAGE_W, PALETTE, prefersReducedMotion } from '../config';
+import { CANVAS_W, FONT_SERIF, PAGE_H, PAGE_W, PALETTE, prefersReducedMotion } from '../config';
 import type { Book } from '../types';
 import { flatPageMaterial, TurningSheet } from './PageCurl';
 import { PageComposer } from './PageComposer';
 import type { TextureCache } from './TextureCache';
 
-/** Alejamiento de la cámara mientras el panel de escena está abierto en escritorio. */
-const PANEL_ZOOM = 0.88;
+/** Zoom mínimo de la cámara mientras el panel de escena está abierto en escritorio. */
+const PANEL_ZOOM_MIN = 0.5;
+/** Holgura entre el texto impreso y el borde derecho de la ventana, en px. */
+const PANEL_EDGE = 12;
+/** Margen izquierdo del texto impreso (M.left / CANVAS_W) y filas de la página (pie de figura e instrucción) donde se mide. */
+const TEXT_LEFT = 150 / CANVAS_W;
+const TEXT_ROWS = [0.5, 0.75];
 const COVER_T = 0.014;
 const PAGES_T = 0.07;
 const PAGES_MIN = 0.008;
@@ -42,6 +47,9 @@ export class BookRenderer {
   private viewW = 0;
   private viewH = 0;
   private viewShift = 0;
+  private panelInset = 0;
+  private panelPage = 0;
+  private tmp = new THREE.Vector3();
 
   spread = 0;
   opened = false;
@@ -386,22 +394,50 @@ export class BookRenderer {
     this.camera.aspect = w / h;
     this.viewW = w;
     this.viewH = h;
-    this.applyViewShift();
+    this.applyViewShift(this.viewShift, this.camera.zoom);
   }
 
-  /** Desplaza la imagen `px` píxeles a la derecha y la aleja un poco (deja libre el costado izquierdo
-   *  para el panel sin que la página se salga por la derecha). */
-  setViewShift(px: number): void {
+  /**
+   * Deja libre el costado izquierdo `inset` px (panel de escena) y aleja un poco la cámara: cada cuadro
+   * corre la imagen lo justo para que el margen izquierdo del texto impreso de `page` quede a la derecha
+   * del panel. `inset` 0 lo desactiva. Picking y callouts usan la misma cámara, así que siguen alineados.
+   */
+  setPanelInset(inset: number, page = 0): void {
+    this.panelInset = inset;
+    this.panelPage = page;
+    if (inset <= 0) this.applyViewShift(0);
+  }
+
+  private updatePanelShift(): void {
+    const cam = this.camera;
+    // Proyección neutra (sin zoom ni desplazamiento) para medir dónde cae el texto impreso.
+    cam.zoom = 1;
+    cam.clearViewOffset();
+    cam.updateProjectionMatrix();
+    let left = Infinity;
+    let right = -Infinity;
+    for (const ny of TEXT_ROWS) {
+      for (const nx of [TEXT_LEFT, 1 - TEXT_LEFT]) {
+        this.tmp.copy(this.pagePoint(this.panelPage, nx, ny)).project(cam);
+        const x = ((this.tmp.x + 1) / 2) * this.viewW;
+        if (nx === TEXT_LEFT) left = Math.min(left, x);
+        else right = Math.max(right, x);
+      }
+    }
+    // Alejamiento para que el texto quepa entre el panel y el borde derecho; luego, el corrimiento.
+    const cx = this.viewW / 2;
+    const avail = this.viewW - PANEL_EDGE - this.panelInset;
+    const zoom = THREE.MathUtils.clamp(avail / Math.max(right - left, 1), PANEL_ZOOM_MIN, 1);
+    const shift = Math.max(0, Math.round(this.panelInset - (cx + zoom * (left - cx))));
+    this.applyViewShift(shift, zoom);
+  }
+
+  private applyViewShift(px: number, zoom = 1): void {
     this.viewShift = px;
-    this.applyViewShift();
-  }
-
-  private applyViewShift(): void {
-    if (this.viewShift > 0 && this.viewW > 0) {
-      // Vista parcial con la misma proyección: el trazado de rayos y los textos usan la misma cámara.
-      this.camera.setViewOffset(this.viewW, this.viewH, -this.viewShift, 0, this.viewW, this.viewH);
+    if (px > 0 && this.viewW > 0) {
+      this.camera.setViewOffset(this.viewW, this.viewH, -px, 0, this.viewW, this.viewH);
     } else this.camera.clearViewOffset();
-    this.camera.zoom = this.viewShift > 0 ? PANEL_ZOOM : 1;
+    this.camera.zoom = zoom;
     this.camera.updateProjectionMatrix();
   }
 
@@ -432,6 +468,7 @@ export class BookRenderer {
   }
 
   render(): void {
+    if (this.panelInset > 0) this.updatePanelShift();
     this.renderer.render(this.scene, this.camera);
   }
 

@@ -27,8 +27,8 @@ export interface AppData {
   car: CarData | null;
 }
 
-/** Fracción del ancho del panel que se corre la imagen (el libro es más ancho que el panel). */
-const PANEL_SHIFT = 0.35;
+/** Separación entre el panel de escena y el texto impreso, en px. */
+const PANEL_GAP = 16;
 
 export class App {
   readonly br: BookRenderer;
@@ -113,7 +113,7 @@ export class App {
     };
     this.popup.onClosed = () => {
       this.touring = false;
-      this.br.setViewShift(0);
+      this.br.setPanelInset(0);
       this.interaction.detach();
       this.ui.hideScenePanel();
       this.refreshSceneMarker();
@@ -562,11 +562,16 @@ export class App {
     return Math.min(devicePixelRatio || 1, QUALITY[this.settings.quality].maxDpr);
   }
 
-  /** En escritorio el panel va a la izquierda: se corre la imagen para que no tape el texto impreso. */
+  /** Misma condición que el CSS que acomoda el panel a la izquierda. */
+  private panelDocked(): boolean {
+    return matchMedia('(min-width: 761px)').matches;
+  }
+
+  /** En escritorio el panel va a la izquierda: la vista se corre para no tapar el texto impreso. */
   private shiftForPanel(): void {
     const panel = document.querySelector<HTMLElement>('.scene-panel');
-    const open = !!panel && !panel.hidden && !isNarrow();
-    this.br.setViewShift(open ? Math.round(panel.getBoundingClientRect().right * PANEL_SHIFT) : 0);
+    const open = !!panel && !panel.hidden && this.panelDocked();
+    this.br.setPanelInset(open ? panel.getBoundingClientRect().right + PANEL_GAP : 0, this.popup.page);
   }
 
   private resize(): void {
