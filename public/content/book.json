@@ -1,6 +1,6 @@
 {
  "title": "Cómo aprende una máquina",
- "generated": "2026-12-11T16:38:55.546Z",
+ "generated": "2026-12-11T16:40:26.819Z",
  "chapters": [
   {
    "id": "introduccion",
@@ -297,7 +297,7 @@
      "t": "p",
      "runs": [
       {
-       "text": "Tres nombres aparecen siempre juntos y caben uno dentro del otro, como círculos anidados. La inteligencia artificial es el círculo más grande: cualquier sistema que resuelve tareas que parecen pedir inteligencia. El aprendizaje automático está dentro: sistemas que aprenden esa tarea a partir de ejemplos. El aprendizaje profundo está dentro de este: aprendizaje automático con redes de muchas capas."
+       "text": "Tres nombres aparecen siempre juntos y caben uno dentro del otro, como círculos anidados. La inteligencia artificial es el círculo más grande: cualquier sistema que resuelve tareas que parecen pedir inteligencia. El aprendizaje automático está dentro: sistemas que aprenden esa tarea a partir de ejemplos. El aprendizaje profundo está dentro de este: aprendizaje automático con redes neuronales de muchas capas."
       }
      ]
     },

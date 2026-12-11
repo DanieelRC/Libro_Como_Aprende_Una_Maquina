@@ -407,8 +407,9 @@ export class A04 extends SceneBase {
     cone(-e, topY + 0.042, e, 0, 0);
     this.label('x', '1', hs + 0.01, y + 0.03, e + 0.03);
     this.label('x', '2', -e - 0.03, y + 0.03, -hs + 0.01);
-    // A la derecha del poste (hacia dentro): a la izquierda se cortaban en móvil.
-    this.label('p = 1', '', -e + 0.065, topY, e + 0.02);
+    // A la derecha del poste (a la izquierda se cortaban en móvil); «p = 1» va por encima de la punta
+    // de flecha del poste, fuera de la superficie, para que no quede sobre la malla.
+    this.label('p = 1', '', -e + 0.065, topY + 0.085, e + 0.02);
     this.label('p = 0', '', -e + 0.065, Y0 + 0.01, e + 0.03);
   }
 

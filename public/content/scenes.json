@@ -42,8 +42,8 @@
       0.06,
       0
      ],
-     "card": "Cada esfera es una fruta que el modelo ya vio, con su respuesta correcta: azul si estaba madura, gris si no. Su posición en la regla es cuánto color tiene.",
-     "tech": "Hasta 40 ejemplos sintéticos con semilla fija; madura si el color pasa de 0.55, con 10 % de etiquetas cambiadas",
+     "card": "Cada esfera es una fruta que el modelo ya vio, con su respuesta correcta: azul si estaba madura, gris si no. Su posición en la regla graduada es cuánto color tiene.",
+     "tech": "Hasta 40 ejemplos sintéticos con semilla fija; madura si el color pasa de 0.55, y cada etiqueta se cambia al azar con probabilidad de 10 %",
      "today": "Un sistema real aprende con miles o millones de ejemplos y con muchos datos por cada uno."
     },
     {

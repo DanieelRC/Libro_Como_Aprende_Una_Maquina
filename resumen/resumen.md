@@ -30,7 +30,7 @@ Un programa común funciona como la regla escrita. Una persona piensa el problem
 
 Aprender de ejemplos cambia el orden. Primero se reúnen datos: muchas frutas, cada una con su color y con la respuesta correcta, madura o no. Con esos datos se ajusta un modelo, una regla con números que la máquina acomoda sola. Después, el modelo hace una predicción con una fruta que nunca vio.
 
-Tres nombres aparecen siempre juntos y caben uno dentro del otro, como círculos anidados. La inteligencia artificial es el círculo más grande: cualquier sistema que resuelve tareas que parecen pedir inteligencia. El aprendizaje automático está dentro: sistemas que aprenden esa tarea a partir de ejemplos. El aprendizaje profundo está dentro de este: aprendizaje automático con redes de muchas capas.
+Tres nombres aparecen siempre juntos y caben uno dentro del otro, como círculos anidados. La inteligencia artificial es el círculo más grande: cualquier sistema que resuelve tareas que parecen pedir inteligencia. El aprendizaje automático está dentro: sistemas que aprenden esa tarea a partir de ejemplos. El aprendizaje profundo está dentro de este: aprendizaje automático con redes neuronales de muchas capas.
 
 En la figura, cada esfera es una fruta. Más a la derecha significa más color. Las azules estaban maduras y las grises no. La placa vertical es la línea de corte: a su derecha, el modelo dice «madura».
 
