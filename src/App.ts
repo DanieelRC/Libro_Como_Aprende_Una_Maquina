@@ -27,6 +27,9 @@ export interface AppData {
   car: CarData | null;
 }
 
+/** Separación entre el panel de escena y el texto impreso, en px. */
+const PANEL_GAP = 16;
+
 export class App {
   readonly br: BookRenderer;
   readonly cache: TextureCache;
@@ -106,9 +109,11 @@ export class App {
       this.ui.showScenePanel(s.def.instruction, s.def.modes, s.mode, 'Modo', s.extraSwitch, s.def.id, s);
       this.ui.announce(`Escena ${s.def.id}: ${s.def.title}. ${s.def.description}`);
       this.ui.setLegibilityHint(false);
+      this.shiftForPanel();
     };
     this.popup.onClosed = () => {
       this.touring = false;
+      this.br.setPanelInset(0);
       this.interaction.detach();
       this.ui.hideScenePanel();
       this.refreshSceneMarker();
@@ -557,10 +562,23 @@ export class App {
     return Math.min(devicePixelRatio || 1, QUALITY[this.settings.quality].maxDpr);
   }
 
+  /** Misma condición que el CSS que acomoda el panel a la izquierda. */
+  private panelDocked(): boolean {
+    return matchMedia('(min-width: 761px)').matches;
+  }
+
+  /** En escritorio el panel va a la izquierda: la vista se corre para no tapar el texto impreso. */
+  private shiftForPanel(): void {
+    const panel = document.querySelector<HTMLElement>('.scene-panel');
+    const open = !!panel && !panel.hidden && this.panelDocked();
+    this.br.setPanelInset(open ? panel.getBoundingClientRect().right + PANEL_GAP : 0, this.popup.page);
+  }
+
   private resize(): void {
     const w = innerWidth;
     const h = innerHeight;
     this.br.resize(w, h, this.dpr());
+    if (this.popup?.isOpen) this.shiftForPanel();
     const mode = isNarrow() ? 'single' : 'spread';
     if (mode !== this.br.viewMode) {
       this.br.setViewMode(mode, (this.cursor % 2) as 0 | 1);

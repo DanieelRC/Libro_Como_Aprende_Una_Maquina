@@ -251,8 +251,9 @@ export class Toolbar implements CardView {
         (v) => {
           scene.setParam(v);
           this.trainer?.refresh();
+          // Solo los modos que son preajustes siguen al control; los modos-vista (A-01) no cambian.
           const id = modeForValue(modes, v);
-          if (sw && id !== sw.value) sw.set(id);
+          if (sw && modes.some((m) => m.value !== undefined) && id !== sw.value) sw.set(id);
         },
         announceParam,
       );

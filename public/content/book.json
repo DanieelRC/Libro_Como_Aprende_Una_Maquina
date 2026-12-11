@@ -1,6 +1,6 @@
 {
  "title": "Cómo aprende una máquina",
- "generated": "2026-12-10T04:11:45.346Z",
+ "generated": "2026-12-11T16:45:09.214Z",
  "chapters": [
   {
    "id": "introduccion",
@@ -9,22 +9,46 @@
    "firstPage": 3
   },
   {
+   "id": "capitulo-1",
+   "label": "Capítulo 1",
+   "title": "Aprender de ejemplos",
+   "firstPage": 4
+  },
+  {
    "id": "capitulo-2",
    "label": "Capítulo 2",
    "title": "Ajustar una recta",
-   "firstPage": 4
+   "firstPage": 8
   },
   {
    "id": "capitulo-3",
    "label": "Capítulo 3",
    "title": "Bajar la cuesta del error",
-   "firstPage": 8
+   "firstPage": 12
+  },
+  {
+   "id": "capitulo-4",
+   "label": "Capítulo 4",
+   "title": "Separar en dos grupos",
+   "firstPage": 16
+  },
+  {
+   "id": "capitulo-5",
+   "label": "Capítulo 5",
+   "title": "La neurona y la red",
+   "firstPage": 20
+  },
+  {
+   "id": "capitulo-6",
+   "label": "Capítulo 6",
+   "title": "Corregir el error hacia atrás",
+   "firstPage": 25
   },
   {
    "id": "creditos",
    "label": "",
    "title": "Créditos y fuentes",
-   "firstPage": 12
+   "firstPage": 30
   }
  ],
  "sections": [
@@ -35,16 +59,40 @@
    "firstPage": 3
   },
   {
+   "id": "aprender-de-datos",
+   "title": "Qué es aprender de datos",
+   "chapter": "capitulo-1",
+   "firstPage": 4
+  },
+  {
    "id": "regresion-lineal",
    "title": "Regresión lineal",
    "chapter": "capitulo-2",
-   "firstPage": 4
+   "firstPage": 8
   },
   {
    "id": "descenso-del-gradiente",
    "title": "Descenso del gradiente",
    "chapter": "capitulo-3",
-   "firstPage": 8
+   "firstPage": 12
+  },
+  {
+   "id": "regresion-logistica",
+   "title": "Regresión logística",
+   "chapter": "capitulo-4",
+   "firstPage": 16
+  },
+  {
+   "id": "red-neuronal",
+   "title": "La neurona y la red",
+   "chapter": "capitulo-5",
+   "firstPage": 20
+  },
+  {
+   "id": "retropropagacion",
+   "title": "Retropropagación",
+   "chapter": "capitulo-6",
+   "firstPage": 25
   }
  ],
  "pages": [
@@ -87,16 +135,32 @@
        "page": 3
       },
       {
-       "label": "Capítulo 2. Ajustar una recta",
+       "label": "Capítulo 1. Aprender de ejemplos",
        "page": 4
       },
       {
-       "label": "Capítulo 3. Bajar la cuesta del error",
+       "label": "Capítulo 2. Ajustar una recta",
        "page": 8
       },
       {
-       "label": "Créditos y fuentes",
+       "label": "Capítulo 3. Bajar la cuesta del error",
        "page": 12
+      },
+      {
+       "label": "Capítulo 4. Separar en dos grupos",
+       "page": 16
+      },
+      {
+       "label": "Capítulo 5. La neurona y la red",
+       "page": 20
+      },
+      {
+       "label": "Capítulo 6. Corregir el error hacia atrás",
+       "page": 25
+      },
+      {
+       "label": "Créditos y fuentes",
+       "page": 30
       }
      ]
     },
@@ -108,13 +172,33 @@
      "t": "toc",
      "entries": [
       {
-       "label": "A-02 · Regresión lineal",
+       "label": "A-01 · Qué es aprender de datos",
        "page": 7,
        "scene": true
       },
       {
-       "label": "A-03 · Descenso del gradiente",
+       "label": "A-02 · Regresión lineal",
        "page": 11,
+       "scene": true
+      },
+      {
+       "label": "A-03 · Descenso del gradiente",
+       "page": 15,
+       "scene": true
+      },
+      {
+       "label": "A-04 · Regresión logística",
+       "page": 19,
+       "scene": true
+      },
+      {
+       "label": "A-09 · La neurona y la red",
+       "page": 23,
+       "scene": true
+      },
+      {
+       "label": "A-10 · Retropropagación",
+       "page": 29,
        "scene": true
       }
      ]
@@ -157,6 +241,122 @@
   {
    "n": 4,
    "kind": "text",
+   "chapter": "capitulo-1",
+   "section": "aprender-de-datos",
+   "blocks": [
+    {
+     "t": "chapter",
+     "label": "Capítulo 1",
+     "text": "Aprender de ejemplos"
+    },
+    {
+     "t": "h",
+     "text": "Qué es aprender de datos"
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Imagina que nunca has comprado mangos. Alguien te da una regla escrita: «si está más rojo que verde, ya está maduro». A veces funciona y a veces no. Ahora imagina que pasas una semana en un mercado. Ves cientos de mangos, los tocas y alguien te dice cuáles estaban maduros. Al final ya no necesitas la regla: aprendiste a reconocerlos viendo muchos."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Un programa común funciona como la regla escrita. Una persona piensa el problema y escribe las instrucciones paso a paso: si el color pasa de cierto punto, la fruta está madura. El programa solo sigue esas instrucciones. Si la regla está mal, el programa se equivoca siempre de la misma forma."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Aprender de ejemplos cambia el orden. Primero se reúnen datos: muchas frutas, cada una con su color y con"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "kind": "text",
+   "chapter": "capitulo-1",
+   "section": "aprender-de-datos",
+   "blocks": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "la respuesta correcta, madura o no. Con esos datos se ajusta un modelo, una regla con números que la máquina acomoda sola. Después, el modelo hace una predicción con una fruta que nunca vio."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Tres nombres aparecen siempre juntos y caben uno dentro del otro, como círculos anidados. La inteligencia artificial es el círculo más grande: cualquier sistema que resuelve tareas que parecen pedir inteligencia. El aprendizaje automático está dentro: sistemas que aprenden esa tarea a partir de ejemplos. El aprendizaje profundo está dentro de este: aprendizaje automático con redes neuronales de muchas capas."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "En la figura, cada esfera es una fruta. Más a la derecha significa más color. Las azules estaban maduras y las grises no. La placa vertical es la línea de corte: a su derecha, el modelo dice «madura»."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "kind": "intuicion",
+     "runs": [
+      {
+       "text": "La regla escrita es la opinión de una persona. El modelo aprendido es lo que dicen los ejemplos. Si los ejemplos son buenos y muchos, el modelo pone la línea de corte donde de verdad cambian las frutas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "kind": "text",
+   "chapter": "capitulo-1",
+   "section": "aprender-de-datos",
+   "blocks": [
+    {
+     "t": "note",
+     "kind": "ojo",
+     "runs": [
+      {
+       "text": "Con pocos ejemplos el modelo aprende mal. Si solo viste tres mangos, cualquier línea de corte parece buena y la que elijas puede fallar con las frutas nuevas. Mueve el control a pocos ejemplos y mira cómo salta la placa."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "kind": "hoy",
+     "runs": [
+      {
+       "text": "Muchos sistemas que usas aprenden de ejemplos: el filtro de correo no deseado, las sugerencias del teclado del celular o el reconocimiento de caras en las fotos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "kind": "scene",
+   "chapter": "capitulo-1",
+   "section": "aprender-de-datos",
+   "scene": "A-01",
+   "blocks": []
+  },
+  {
+   "n": 8,
+   "kind": "text",
    "chapter": "capitulo-2",
    "section": "regresion-lineal",
    "blocks": [
@@ -196,7 +396,7 @@
    ]
   },
   {
-   "n": 5,
+   "n": 9,
    "kind": "text",
    "chapter": "capitulo-2",
    "section": "regresion-lineal",
@@ -222,7 +422,7 @@
      "kind": "intuicion",
      "runs": [
       {
-       "text": "cada residuo tira del hilo hacia su clavo. Los clavos lejanos tiran más fuerte. La recta se detiene donde todos esos tirones se equilibran."
+       "text": "Cada residuo tira del hilo hacia su clavo. Los clavos lejanos tiran más fuerte. La recta se detiene donde todos esos tirones se equilibran."
       }
      ]
     },
@@ -231,7 +431,7 @@
      "kind": "ojo",
      "runs": [
       {
-       "text": "una recta solo sirve si la relación entre x y y es más o menos recta. Si los datos forman una curva, la mejor recta posible seguirá fallando de forma sistemática, por mucho que se entrene."
+       "text": "Una recta solo sirve si la relación entre x y y es más o menos recta. Si los datos forman una curva, la mejor recta posible seguirá fallando de forma sistemática, por mucho que se entrene."
       }
      ]
     },
@@ -246,7 +446,7 @@
    ]
   },
   {
-   "n": 6,
+   "n": 10,
    "kind": "text",
    "chapter": "capitulo-2",
    "section": "regresion-lineal",
@@ -269,7 +469,7 @@
    ]
   },
   {
-   "n": 7,
+   "n": 11,
    "kind": "scene",
    "chapter": "capitulo-2",
    "section": "regresion-lineal",
@@ -277,7 +477,7 @@
    "blocks": []
   },
   {
-   "n": 8,
+   "n": 12,
    "kind": "text",
    "chapter": "capitulo-3",
    "section": "descenso-del-gradiente",
@@ -318,7 +518,7 @@
    ]
   },
   {
-   "n": 9,
+   "n": 13,
    "kind": "text",
    "chapter": "capitulo-3",
    "section": "descenso-del-gradiente",
@@ -368,7 +568,7 @@
    ]
   },
   {
-   "n": 10,
+   "n": 14,
    "kind": "text",
    "chapter": "capitulo-3",
    "section": "descenso-del-gradiente",
@@ -390,7 +590,7 @@
    ]
   },
   {
-   "n": 11,
+   "n": 15,
    "kind": "scene",
    "chapter": "capitulo-3",
    "section": "descenso-del-gradiente",
@@ -398,7 +598,379 @@
    "blocks": []
   },
   {
-   "n": 12,
+   "n": 16,
+   "kind": "text",
+   "chapter": "capitulo-4",
+   "section": "regresion-logistica",
+   "blocks": [
+    {
+     "t": "chapter",
+     "label": "Capítulo 4",
+     "text": "Separar en dos grupos"
+    },
+    {
+     "t": "h",
+     "text": "Regresión logística"
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Piensa en el filtro de tu correo. No dice «sí» o «no» de golpe. Primero calcula qué tan probable es que un mensaje sea basura: 10 %, 60 %, 95 %. Después una raya decide a partir de qué probabilidad el mensaje se aparta. Separar así en dos grupos se llama clasificación, y la regresión logística es una de las formas más sencillas de hacerlo."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "El modelo empieza como la recta del capítulo 2. Multiplica cada dato de entrada por un peso, suma todo y añade un sesgo, el mismo papel que el intercepto del capítulo 2. El resultado puede ser cualquier número, grande o negativo. Para volverlo probabilidad pasa por la función sigmoide, una curva en forma de S. Los números muy negativos quedan cerca de 0; los muy positivos, cerca de 1; el cero queda justo en 0.5."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "kind": "text",
+   "chapter": "capitulo-4",
+   "section": "regresion-logistica",
+   "blocks": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "En la figura cada ejemplo tiene dos datos, así que vive en un plano. Sobre ese plano la probabilidad es una superficie: baja sobre las esferas grises y sube sobre las azules. Al entrenar, la superficie se empina: su escalón entre las dos nubes se vuelve cada vez más brusco."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "La frontera de decisión es la línea del plano donde la probabilidad vale justo el umbral. De un lado el modelo dice «azul»; del otro, «gris». En la figura es una pared que corta la superficie a la altura del umbral."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "El umbral es la raya del filtro. Con él aparecen dos tipos de error. Un falso positivo es una falsa alarma: el modelo dice «azul» y el dato era gris, como un correo bueno que termina en la basura. Un falso negativo es un caso perdido: el dato era azul y el modelo no lo vio, como la basura que llega a tu bandeja."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "kind": "intuicion",
+     "runs": [
+      {
+       "text": "El entrenamiento solo mueve la superficie. El umbral no cambia lo que el modelo aprendió; decide qué tan seguro debe estar para decir «azul». Por eso puedes moverlo después de entrenar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "kind": "text",
+   "chapter": "capitulo-4",
+   "section": "regresion-logistica",
+   "blocks": [
+    {
+     "t": "note",
+     "kind": "ojo",
+     "runs": [
+      {
+       "text": "Bajar el umbral atrapa más casos, pero también trae más falsas alarmas. Subirlo hace lo contrario. Ningún umbral elimina los dos errores cuando las nubes se tocan; hay que elegir cuál cuesta más."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "En símbolos, x₁ y x₂ son los dos datos de un ejemplo, w₁ y w₂ sus pesos y b el sesgo. σ es la sigmoide, e es el número de Euler (≈ 2.718) y p es la probabilidad de la clase azul. Para entrenar se usa la entropía cruzada: y vale 1 si el ejemplo es azul y 0 si es gris, log es el logaritmo natural y la suma recorre los n ejemplos:"
+      }
+     ]
+    },
+    {
+     "t": "eq",
+     "lines": [
+      "p = σ(w₁x₁ + w₂x₂ + b)",
+      "σ(z) = 1 / (1 + e⁻ᶻ)",
+      "L = −(1/n) Σ [y · log p + (1 − y) · log(1 − p)]"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "kind": "scene",
+   "chapter": "capitulo-4",
+   "section": "regresion-logistica",
+   "scene": "A-04",
+   "blocks": []
+  },
+  {
+   "n": 20,
+   "kind": "text",
+   "chapter": "capitulo-5",
+   "section": "red-neuronal",
+   "blocks": [
+    {
+     "t": "chapter",
+     "label": "Capítulo 5",
+     "text": "La neurona y la red"
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Piensa en un comité que vota. Cada miembro escucha varias opiniones, pero no les da el mismo peso: a unas les cree mucho y a otras casi nada. Suma lo que oyó y decide si levanta la mano. Ese miembro del comité es una neurona."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Una neurona recibe números, las entradas. Multiplica cada entrada por su peso: un peso grande hace que esa entrada cuente mucho, y uno negativo hace que reste. Suma todo y le añade el sesgo, un número propio que la deja más o menos dispuesta a activarse. Al final pasa la suma por la función de activación, que la convierte en su respuesta. En las neuronas ocultas de la figura esa función es tanh: da cerca de 1 si la neurona se activa y cerca de −1 si se opone. La neurona de salida usa otra, la sigmoide, que da un número entre 0 y 1."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Una sola neurona decide poco. Por eso se agrupan en capas. Las neuronas de una capa reciben las mismas entradas, pero cada una con sus propios pesos, así que"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "kind": "text",
+   "chapter": "capitulo-5",
+   "section": "red-neuronal",
+   "blocks": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "cada una se fija en algo distinto. Sus respuestas pasan a la capa siguiente como si fueran entradas nuevas. La capa de en medio se llama capa oculta, porque nadie ve sus respuestas desde fuera: solo la salida."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "El dato viaja de izquierda a derecha: entra, cruza la capa oculta y llega a la salida. Ese recorrido se llama propagación hacia adelante. En la figura, la red tiene dos entradas, tres neuronas ocultas y una salida. Mueve la entrada x₁ y mira cómo se encienden las neuronas y cómo cambia el número de la salida."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "kind": "intuicion",
+     "runs": [
+      {
+       "text": "Una red es un comité de comités. La primera capa opina sobre los datos; la siguiente opina sobre esas opiniones. Los pesos dicen a quién escuchar y cuánto."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "kind": "ojo",
+     "runs": [
+      {
+       "text": "Una neurona sola solo traza fronteras rectas: puede separar dos grupos con una línea, pero no con una curva. Al apilar capas, la red combina varias rectas y logra fronteras curvas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "kind": "text",
+   "chapter": "capitulo-5",
+   "section": "red-neuronal",
+   "blocks": [
+    {
+     "t": "note",
+     "kind": "hoy",
+     "runs": [
+      {
+       "text": "Las redes que se usan hoy tienen muchísimas capas y una cantidad enorme de pesos. La idea de cada neurona sigue siendo la misma que en la figura: sumar con pesos, añadir un sesgo y activarse."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "En símbolos, x₁ y x₂ son las entradas, w₁ y w₂ sus pesos, b el sesgo y tanh la función de activación de cada neurona oculta; su respuesta es a. En la salida, vⱼ es el peso de la respuesta aⱼ de la neurona oculta j, c es el sesgo de la salida. Σ (sigma mayúscula) indica que se suman los términos vⱼ aⱼ de todas las neuronas ocultas, y σ (sigma minúscula) es la función sigmoide, que deja el resultado entre 0 y 1:"
+      }
+     ]
+    },
+    {
+     "t": "eq",
+     "lines": [
+      "a = tanh(w₁x₁ + w₂x₂ + b)",
+      "salida = σ(Σ vⱼ aⱼ + c)"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "kind": "scene",
+   "chapter": "capitulo-5",
+   "section": "red-neuronal",
+   "scene": "A-09",
+   "blocks": []
+  },
+  {
+   "n": 24,
+   "kind": "blank",
+   "chapter": "capitulo-6",
+   "section": "retropropagacion",
+   "blocks": []
+  },
+  {
+   "n": 25,
+   "kind": "text",
+   "chapter": "capitulo-6",
+   "section": "retropropagacion",
+   "blocks": [
+    {
+     "t": "chapter",
+     "label": "Capítulo 6",
+     "text": "Corregir el error hacia atrás"
+    },
+    {
+     "t": "h",
+     "text": "Retropropagación"
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Imagina una cadena de cocineros. Uno pica, otro sazona, otro guisa y el último sirve. Si el platillo sale salado, la queja llega primero al último de la fila. Él la pasa hacia atrás, y cada cocinero corrige en proporción a cuánta sal puso. Quien no tocó el salero casi no cambia nada."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Una red neuronal aprende igual. Primero hace una pasada hacia adelante: el dato entra, cruza la capa oculta y sale una predicción. Esa predicción se compara con la respuesta correcta. La diferencia es el error en la salida. Al juntar el error de todos los datos en un solo número se obtiene la pérdida; la regla que hace esa cuenta se llama función de pérdida."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Luego viene la pasada hacia atrás. El error de la salida se reparte entre los pesos que llegan a ella: cada"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "kind": "text",
+   "chapter": "capitulo-6",
+   "section": "retropropagacion",
+   "blocks": [
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "uno recibe una parte de la culpa según cuánto empujó la respuesta. Después la culpa sigue hacia atrás hasta la capa oculta y de ahí hasta los pesos de las entradas. Para repartirla se usa la regla de la cadena: la culpa de un peso de atrás es la culpa del que tiene delante multiplicada por cuánto influye uno en el otro. Este reparto se llama retropropagación."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Con la culpa de cada peso ya calculada, todos los pesos se ajustan a la vez. Cada uno da un pequeño paso en contra de su culpa, como en el descenso del gradiente del capítulo 3. La tasa de aprendizaje decide qué tan largo es ese paso."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "Adelante, atrás y ajuste: eso es un paso. La red lo repite cientos de veces. Cada pasada completa por todos los datos se llama época; aquí cada paso usa los 24 datos, así que cada paso es una época. En la figura, los datos forman cuatro grupos en las esquinas, con el patrón llamado XOR («o exclusivo»): un dato es azul si x₁ y x₂ tienen signos distintos. Ninguna recta los separa, pero la red, con su capa oculta, sí puede doblar la frontera. Presiona Entrenar y mira cómo la placa cambia de color hasta separar los cuatro grupos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "kind": "text",
+   "chapter": "capitulo-6",
+   "section": "retropropagacion",
+   "blocks": [
+    {
+     "t": "note",
+     "kind": "intuicion",
+     "runs": [
+      {
+       "text": "Retropropagar es repartir la culpa. El error se mide al final, viaja de regreso por los mismos tubos que usó el dato y cada peso se corrige según la parte que le toca."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "kind": "ojo",
+     "runs": [
+      {
+       "text": "Si la tasa de aprendizaje es demasiado grande, cada ajuste se pasa de largo y la red no se calma: el error sube y baja sin asentarse. Este ejemplo es tan pequeño que la red se calma incluso con la tasa en 2; en otros problemas el límite puede estar mucho más abajo."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "runs": [
+      {
+       "text": "En símbolos, la salida es la probabilidad que da la red y y es la respuesta correcta (1 o 0). δ (delta) es la culpa: δ_salida es la de la neurona de salida y δⱼ la de la neurona oculta j. vⱼ es el peso que une la neurona oculta j con la salida, aⱼ es su respuesta y (1 − aⱼ²) mide qué tan sensible es tanh en ese punto. Por último, w es cualquier peso, η (eta) es la tasa de aprendizaje y «entrada» es el número que llega a ese peso. En la figura, cada ajuste se promedia sobre los 24 datos:"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "kind": "text",
+   "chapter": "capitulo-6",
+   "section": "retropropagacion",
+   "blocks": [
+    {
+     "t": "eq",
+     "lines": [
+      "δ_salida = salida − y",
+      "δⱼ = δ_salida · vⱼ · (1 − aⱼ²)",
+      "w ← w − η · δ · entrada"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "kind": "scene",
+   "chapter": "capitulo-6",
+   "section": "retropropagacion",
+   "scene": "A-10",
+   "blocks": []
+  },
+  {
+   "n": 30,
    "kind": "credits",
    "chapter": "creditos",
    "section": "fuentes",
@@ -423,15 +995,24 @@
     {
      "t": "list",
      "items": [
+      "Google for Developers. Introduction to Machine Learning: What is Machine Learning? (aprender de datos; capítulo 1). https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
       "Google for Developers. Machine Learning Crash Course: Linear regression (capítulo 2). https://developers.google.com/machine-learning/crash-course/linear-regression",
       "Google for Developers. Machine Learning Crash Course: Linear regression: Loss (residuo, ECM; capítulo 2). https://developers.google.com/machine-learning/crash-course/linear-regression/loss",
       "Google for Developers. Machine Learning Crash Course: Linear regression: Gradient descent (capítulo 3). https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
       "Google for Developers. Machine Learning Crash Course: Linear regression: Hyperparameters (tasa de aprendizaje; capítulo 3). https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters",
+      "Google for Developers. Machine Learning Crash Course: Logistic regression (sigmoide; capítulo 4). https://developers.google.com/machine-learning/crash-course/logistic-regression",
+      "Google for Developers. Machine Learning Crash Course: Classification: Thresholds and the confusion matrix (umbral, falsos positivos y negativos; capítulo 4). https://developers.google.com/machine-learning/crash-course/classification/thresholding",
+      "Google for Developers. Machine Learning Crash Course: Neural networks (neurona, capas, activación; capítulo 5). https://developers.google.com/machine-learning/crash-course/neural-networks",
+      "Google for Developers. Machine Learning Crash Course: Neural networks: Training using backpropagation (retropropagación; capítulo 6). https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation",
       "scikit-learn. Documentación de LinearRegression (mínimos cuadrados ordinarios; capítulo 2). https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html"
      ]
     }
    ],
    "links": [
+    {
+     "label": "Google for Developers. Introduction to Machine Learning: What is Machine Learning? (aprender de datos; capítulo 1)",
+     "href": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"
+    },
     {
      "label": "Google for Developers. Machine Learning Crash Course: Linear regression (capítulo 2)",
      "href": "https://developers.google.com/machine-learning/crash-course/linear-regression"
@@ -447,6 +1028,22 @@
     {
      "label": "Google for Developers. Machine Learning Crash Course: Linear regression: Hyperparameters (tasa de aprendizaje; capítulo 3)",
      "href": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters"
+    },
+    {
+     "label": "Google for Developers. Machine Learning Crash Course: Logistic regression (sigmoide; capítulo 4)",
+     "href": "https://developers.google.com/machine-learning/crash-course/logistic-regression"
+    },
+    {
+     "label": "Google for Developers. Machine Learning Crash Course: Classification: Thresholds and the confusion matrix (umbral, falsos positivos y negativos; capítulo 4)",
+     "href": "https://developers.google.com/machine-learning/crash-course/classification/thresholding"
+    },
+    {
+     "label": "Google for Developers. Machine Learning Crash Course: Neural networks (neurona, capas, activación; capítulo 5)",
+     "href": "https://developers.google.com/machine-learning/crash-course/neural-networks"
+    },
+    {
+     "label": "Google for Developers. Machine Learning Crash Course: Neural networks: Training using backpropagation (retropropagación; capítulo 6)",
+     "href": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation"
     },
     {
      "label": "scikit-learn. Documentación de LinearRegression (mínimos cuadrados ordinarios; capítulo 2)",

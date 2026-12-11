@@ -192,7 +192,7 @@ export abstract class SceneBase {
   set onTrain(f: TrainListener | undefined) {
     this.training.onTrain = f;
   }
-  /** Aplica el valor (paramHooks.onChange) y reinicia el entrenamiento si estaba en marcha. */
+  /** Aplica el valor (paramHooks.onChange) y reinicia el entrenamiento si estaba en marcha, salvo si `trainer.viewParam`. */
   setParam(v: number): void {
     this.training.setParam(v);
   }

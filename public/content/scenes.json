@@ -1,6 +1,127 @@
 {
  "scenes": [
   {
+   "id": "A-01",
+   "section": "aprender-de-datos",
+   "title": "Aprender de ejemplos",
+   "priority": "MVP",
+   "figure": {
+    "number": 1,
+    "svg": "figures/a-01.svg",
+    "caption": "Cada esfera es una fruta: más a la derecha, más color. Simplificación: un solo dato por fruta y dos clases"
+   },
+   "instruction": "Cambia entre la regla escrita y aprender de ejemplos, y mueve cuántos ejemplos ve el modelo",
+   "timeScale": "Cada esfera nueva es un ejemplo visto",
+   "description": "Diorama con una regla graduada sobre una base blanca. Sobre la regla se apilan esferas: las azules son frutas maduras y las grises, no; más a la derecha significa más color. Una placa vertical marca la línea de corte. Delante hay doscientas frutas de prueba pequeñas; las que el corte clasifica mal llevan un anillo naranja. Al fondo, una placa azul sobre un riel es el modelo aprendido, y puntos azules viajan de los ejemplos hacia ella.",
+   "param": {
+    "id": "ejemplos",
+    "label": "Ejemplos vistos",
+    "min": 1,
+    "max": 40,
+    "step": 1,
+    "default": 8
+   },
+   "modes": [
+    {
+     "id": "regla",
+     "label": "Programar una regla"
+    },
+    {
+     "id": "ejemplos",
+     "label": "Aprender de ejemplos",
+     "default": true
+    }
+   ],
+   "parts": [
+    {
+     "n": 1,
+     "id": "datos",
+     "name": "Datos",
+     "explode": [
+      0,
+      0.06,
+      0
+     ],
+     "card": "Cada esfera es una fruta que el modelo ya vio, con su respuesta correcta: azul si estaba madura, gris si no. Su posición en la regla graduada es cuánto color tiene.",
+     "tech": "Hasta 40 ejemplos sintéticos con semilla fija; madura si el color pasa de 0.55, y cada etiqueta se cambia al azar con probabilidad de 10 %",
+     "today": "Un sistema real aprende con miles o millones de ejemplos y con muchos datos por cada uno."
+    },
+    {
+     "n": 2,
+     "id": "regla",
+     "name": "Regla escrita a mano",
+     "explode": [
+      0,
+      0.08,
+      -0.04
+     ],
+     "card": "Es la regla que escribió una persona: «si el color pasa de 0.4, la fruta está madura». No cambia aunque lleguen más frutas.",
+     "tech": "Umbral fijo en 0.4; acierta 74 % de las frutas de prueba"
+    },
+    {
+     "n": 3,
+     "id": "modelo",
+     "name": "Modelo aprendido",
+     "explode": [
+      0,
+      0.04,
+      -0.08
+     ],
+     "card": "La placa azul guarda lo que el modelo aprendió: dónde poner el corte. Se mueve sola cada vez que ve más ejemplos.",
+     "tech": "Elige el umbral que comete menos errores con los ejemplos vistos",
+     "today": "Un modelo real guarda miles o millones de números en lugar de uno solo."
+    },
+    {
+     "n": 4,
+     "id": "prediccion",
+     "name": "Predicción",
+     "explode": [
+      0,
+      0,
+      0.08
+     ],
+     "card": "Son frutas nuevas que el modelo nunca vio. A cada una le dice «madura» o «no madura» según el lado del corte. Un anillo naranja marca cada error.",
+     "tech": "200 frutas de prueba con otra semilla; se cuenta qué fracción acierta cada corte"
+    },
+    {
+     "n": 5,
+     "id": "regla-umbral",
+     "name": "Línea de corte",
+     "explode": [
+      0,
+      0.1,
+      0
+     ],
+     "card": "La placa vertical separa las dos clases: a su derecha, madura. En «Programar una regla» va donde dice la regla; en «Aprender de ejemplos», donde la pone el modelo. Si la retiras, las predicciones siguen ahí.",
+     "tech": "Predicción = madura si color > umbral",
+     "removable": true
+    }
+   ],
+   "flows": [
+    {
+     "id": "aprender",
+     "curve": [
+      [
+       -0.2,
+       0.2,
+       -0.04
+      ],
+      [
+       0.1,
+       0.2,
+       -0.165
+      ]
+     ],
+     "modes": [
+      "ejemplos"
+     ],
+     "color": "ink-blue",
+     "count": 16,
+     "speed": 0.35
+    }
+   ]
+  },
+  {
    "id": "A-02",
    "section": "regresion-lineal",
    "title": "Regresión lineal",
@@ -244,6 +365,331 @@
      "card": "Cada punto es un lugar donde estuvo la bola. Juntos cuentan el entrenamiento: pasos largos donde la cuesta es fuerte y cortos cerca del fondo.",
      "tech": "Hasta 80 pasos por entrenamiento",
      "removable": true
+    }
+   ],
+   "flows": []
+  },
+  {
+   "id": "A-04",
+   "section": "regresion-logistica",
+   "priority": "MVP",
+   "title": "Regresión logística",
+   "figure": {
+    "number": 4,
+    "svg": "figures/a-04.svg",
+    "caption": "Las esferas azules y grises son dos clases; la superficie en S es la probabilidad. Simplificación: dos datos por ejemplo y 30 ejemplos"
+   },
+   "instruction": "Presiona Entrenar y luego mueve el umbral: mira cómo se mueve la frontera (3) y cambian los errores (4)",
+   "timeScale": "1 paso = 1 actualización de los pesos",
+   "description": "Diorama de un plano sobre una base blanca con treinta esferas: quince azules y quince grises. Encima flota una malla rayada que es la probabilidad de ser azul. Al entrenar, la malla se dobla en forma de S: baja sobre las grises y sube sobre las azules. Una pared translúcida marca la frontera donde la probabilidad vale el umbral, una flecha de tinta señala hacia dónde crece la probabilidad y unos anillos naranja rodean los datos mal clasificados. Puntos azules suben de cada esfera hasta la malla.",
+   "modes": [
+    {
+     "id": "bajo",
+     "label": "Umbral bajo",
+     "value": 0.3
+    },
+    {
+     "id": "medio",
+     "label": "Umbral medio",
+     "default": true,
+     "value": 0.5
+    },
+    {
+     "id": "alto",
+     "label": "Umbral alto",
+     "value": 0.7
+    }
+   ],
+   "param": {
+    "id": "umbral",
+    "label": "Umbral de decisión",
+    "min": 0.1,
+    "max": 0.9,
+    "step": 0.01,
+    "default": 0.5
+   },
+   "parts": [
+    {
+     "n": 1,
+     "id": "datos",
+     "name": "Datos (dos clases)",
+     "explode": [
+      0,
+      0,
+      0.06
+     ],
+     "card": "Cada esfera es un ejemplo con dos datos: su posición a lo ancho y a lo hondo. Las azules son una clase y las grises, la otra. El modelo debe aprender a separarlas.",
+     "tech": "30 puntos sintéticos con semilla fija: dos nubes de 15, centradas en (−0.4, −0.3) y (0.4, 0.3)",
+     "today": "Un clasificador real suele usar decenas o miles de datos por ejemplo, no solo dos."
+    },
+    {
+     "n": 2,
+     "id": "superficie",
+     "name": "Probabilidad (superficie sigmoide)",
+     "explode": [
+      0,
+      0.12,
+      0
+     ],
+     "card": "La altura de la malla sobre cada punto del plano es la probabilidad de que un dato ahí sea azul. Abajo es 0 y arriba es 1. Al entrenar se dobla en forma de S.",
+     "tech": "p = σ(w₁x₁ + w₂x₂ + b), con malla de 24 × 24 recalculada en cada paso",
+     "today": "Las redes neuronales que clasifican suelen terminar con esta misma sigmoide, o con su pariente para varias clases."
+    },
+    {
+     "n": 3,
+     "id": "frontera",
+     "name": "Frontera de decisión",
+     "explode": [
+      0,
+      0.06,
+      0
+     ],
+     "card": "Pared vertical donde la probabilidad vale justo el umbral. De un lado el modelo dice «azul»; del otro, «gris». Mover el umbral la desliza sin girarla.",
+     "tech": "Recta w₁x₁ + w₂x₂ + b = ln(u / (1 − u)), con u el umbral"
+    },
+    {
+     "n": 4,
+     "id": "errores",
+     "name": "Errores",
+     "explode": [
+      0,
+      0,
+      0.1
+     ],
+     "card": "Cada anillo naranja rodea un dato que el modelo clasifica mal con el umbral actual: una falsa alarma o un caso perdido. Si los retiras, el modelo sigue igual; solo dejas de ver los errores.",
+     "tech": "Falso positivo: gris con p ≥ umbral. Falso negativo: azul con p < umbral",
+     "removable": true
+    },
+    {
+     "n": 5,
+     "id": "pesos",
+     "name": "Pesos",
+     "explode": [
+      0.06,
+      0.04,
+      0
+     ],
+     "card": "La flecha apunta hacia donde la probabilidad sube más rápido y es perpendicular a la frontera. Los pesos w₁ y w₂ dan su dirección; cuanto más largos, más brusco es el escalón de la S.",
+     "tech": "Dirección (w₁, w₂); empieza en cero, sin flecha"
+    }
+   ],
+   "flows": []
+  },
+  {
+   "id": "A-09",
+   "section": "red-neuronal",
+   "priority": "MVP",
+   "title": "La neurona y la red",
+   "figure": {
+    "number": 5,
+    "svg": "figures/a-09.svg",
+    "caption": "Los tubos son pesos: más gruesos, más influencia; azul suma, gris resta. Simplificación: 2 entradas, 3 neuronas ocultas y 1 salida; una red real tiene miles o millones de pesos"
+   },
+   "instruction": "Mueve la entrada x₁ y mira cómo se encienden las neuronas (3, 4) y cambia la salida (5)",
+   "timeScale": "Una pasada del dato de izquierda a derecha",
+   "description": "Red neuronal sobre una base blanca, delante de un tablero. A la izquierda, dos esferas son las entradas x₁ y x₂, azules si su valor es positivo y grises si es negativo; en medio, tres esferas forman la capa oculta; a la derecha, una esfera es la salida. Tubos unen cada capa con la siguiente: su grosor es el peso, azules si suman y grises si restan. Cada neurona se tiñe de azul según cuánto se activa y lleva un aro, su sesgo. Puntos azules recorren los tubos de izquierda a derecha.",
+   "param": {
+    "id": "entrada",
+    "label": "Valor de la entrada x₁",
+    "min": -1,
+    "max": 1,
+    "step": 0.05,
+    "default": 0.5
+   },
+   "modes": [
+    {
+     "id": "neurona",
+     "label": "Una neurona"
+    },
+    {
+     "id": "red",
+     "label": "Red completa",
+     "default": true
+    }
+   ],
+   "parts": [
+    {
+     "n": 1,
+     "id": "entradas",
+     "name": "Entradas",
+     "explode": [
+      -0.06,
+      0,
+      0.04
+     ],
+     "card": "Son los datos que recibe la red, uno por esfera. Aquí hay dos: x₁, que tú mueves, y x₂, que se queda fijo. Cuanto más azul la esfera, mayor el valor; si es negativo, se pinta de gris.",
+     "tech": "x₁ entre −1 y 1; x₂ = 0.3",
+     "today": "Una red real puede recibir miles de entradas a la vez, como los píxeles de una foto."
+    },
+    {
+     "n": 2,
+     "id": "pesos",
+     "name": "Pesos",
+     "explode": [
+      0,
+      0,
+      0.02
+     ],
+     "card": "Cada tubo es un peso: dice cuánto escucha una neurona a la que tiene a su izquierda. Un tubo grueso pesa mucho; uno azul suma y uno gris resta.",
+     "tech": "9 pesos fijos: 6 de las entradas a la capa oculta y 3 de la capa oculta a la salida; grosor ∝ |w| hasta |w| = 2",
+     "today": "Entrenar una red es justamente ajustar estos números; el capítulo siguiente cuenta cómo."
+    },
+    {
+     "n": 3,
+     "id": "neurona",
+     "name": "Neurona (suma + activación)",
+     "explode": [
+      0,
+      0.06,
+      0.05
+     ],
+     "card": "Multiplica cada entrada por su peso, suma todo con su sesgo y pasa el resultado por la curva en S dibujada en su frente: la activación. Se pinta de azul si responde que sí y de gris si se opone.",
+     "tech": "a = tanh(w₁x₁ + w₂x₂ + b); a entre −1 y 1"
+    },
+    {
+     "n": 4,
+     "id": "capa-oculta",
+     "name": "Capa oculta",
+     "explode": [
+      0,
+      -0.05,
+      0.05
+     ],
+     "card": "Las neuronas de en medio. Reciben las mismas entradas, pero cada una con sus propios pesos, así que cada una se fija en algo distinto. Desde fuera solo se ve la salida.",
+     "tech": "3 neuronas con tanh: estas dos y la de la pieza 3",
+     "today": "Las redes actuales apilan muchas capas ocultas, una tras otra."
+    },
+    {
+     "n": 5,
+     "id": "salida",
+     "name": "Salida",
+     "explode": [
+      0.06,
+      0,
+      0.04
+     ],
+     "card": "Junta las respuestas de la capa oculta con sus propios pesos y da el resultado final: un número entre 0 y 1. Encima se lee su valor.",
+     "tech": "salida = σ(Σ vⱼ aⱼ + c), con sigmoide σ"
+    },
+    {
+     "n": 6,
+     "id": "sesgo",
+     "name": "Sesgo",
+     "explode": [
+      0.03,
+      0.05,
+      0.06
+     ],
+     "card": "Cada aro es el sesgo de una neurona: un número propio que la deja más o menos dispuesta a activarse, venga lo que venga de las entradas. Si lo retiras, todos los sesgos valen 0 y la salida cambia.",
+     "tech": "b = (0.3, −0.4, 0.5) en la capa oculta; c = −0.3 en la salida",
+     "removable": true
+    }
+   ],
+   "flows": []
+  },
+  {
+   "id": "A-10",
+   "section": "retropropagacion",
+   "priority": "MVP",
+   "title": "Retropropagación",
+   "figure": {
+    "number": 6,
+    "svg": "figures/a-10.svg",
+    "caption": "El error (naranja) viaja de la salida hacia la entrada y ajusta cada tubo. Simplificación: 24 datos en cuatro grupos (XOR) y 13 pesos"
+   },
+   "instruction": "Presiona Entrenar y mira cómo la frontera se dobla para separar los cuatro grupos",
+   "timeScale": "1 paso = una pasada adelante, una atrás y un ajuste",
+   "description": "A la izquierda, la red de la figura anterior: dos entradas, tres neuronas ocultas y una salida, unidas por tubos cuyo grosor es el peso, azules si suman y grises si restan. Puntos azules recorren los tubos de la entrada a la salida; puntos naranja regresan de la salida a la entrada, y en cada tubo una flecha naranja muestra cuánta culpa le toca. Un aro naranja rodea la salida y crece con el error, cuyo valor se lee encima. A la derecha, una placa cuadrada con 24 esferas en cuatro grupos de las esquinas: azules arriba a la izquierda y abajo a la derecha, grises en las otras dos. La placa se tiñe de azul donde la red responde azul y de gris donde responde gris, con la frontera dibujada en tinta. Al entrenar, los tubos cambian de grosor y la frontera se dobla hasta dejar cada grupo de su lado.",
+   "param": {
+    "id": "tasa",
+    "label": "Tasa de aprendizaje",
+    "min": 0.05,
+    "max": 2,
+    "step": 0.05,
+    "default": 0.5
+   },
+   "modes": [
+    {
+     "id": "adelante",
+     "label": "Adelante"
+    },
+    {
+     "id": "atras",
+     "label": "Atrás"
+    },
+    {
+     "id": "actualizar",
+     "label": "Actualizar"
+    },
+    {
+     "id": "todo",
+     "label": "Todo",
+     "default": true
+    }
+   ],
+   "parts": [
+    {
+     "n": 1,
+     "id": "datos",
+     "name": "Datos (XOR)",
+     "explode": [
+      0.05,
+      0,
+      0.05
+     ],
+     "card": "24 ejemplos en cuatro grupos, uno por esquina. Son azules si x₁ y x₂ tienen signos distintos y grises si tienen el mismo signo. Ninguna recta los separa: hace falta la capa oculta.",
+     "tech": "xorBlobs: 6 datos por esquina en (±0.55, ±0.55), dispersión 0.12, semilla 7",
+     "today": "Los problemas reales mezclan miles de datos con muchas más entradas, pero la idea es la misma: la red aprende de ejemplos con respuesta."
+    },
+    {
+     "n": 2,
+     "id": "red",
+     "name": "Red",
+     "explode": [
+      -0.05,
+      0,
+      0.04
+     ],
+     "card": "La misma red 2-3-1 del capítulo anterior, pero ahora sus pesos empiezan al azar y se ajustan solos. Cada tubo engorda o adelgaza según cambia su peso.",
+     "tech": "2 entradas, 3 neuronas ocultas con tanh y 1 salida con sigmoide; 13 pesos contando los sesgos"
+    },
+    {
+     "n": 3,
+     "id": "error",
+     "name": "Error en la salida",
+     "explode": [
+      0.04,
+      0.04,
+      0.05
+     ],
+     "card": "Compara la salida con la respuesta correcta de cada dato y lo resume en un número: la pérdida. Cuanto mayor es, más grande el aro naranja. Al entrenar, baja.",
+     "tech": "Entropía cruzada media sobre los 24 datos; el entrenamiento para cuando baja de 0.05"
+    },
+    {
+     "n": 4,
+     "id": "gradientes",
+     "name": "Gradientes (flujo naranja hacia atrás)",
+     "explode": [
+      0,
+      0.05,
+      0.06
+     ],
+     "card": "La culpa de cada peso. Nace en la salida y viaja hacia la entrada por los mismos tubos. Una flecha grande pide un ajuste grande; al final casi no queda culpa que repartir.",
+     "tech": "δ_salida = salida − y; δⱼ = δ_salida · vⱼ · (1 − aⱼ²); gradiente de un peso = δ · entrada, promediado sobre los datos",
+     "today": "Las bibliotecas actuales calculan estos gradientes de forma automática para redes con millones de pesos."
+    },
+    {
+     "n": 5,
+     "id": "frontera",
+     "name": "Frontera de decisión",
+     "explode": [
+      0.06,
+      0,
+      0.03
+     ],
+     "removable": true,
+     "card": "Pinta lo que la red respondería en cada punto del plano: azul o gris, más intenso cuanto más segura está. La línea de tinta es donde duda, con probabilidad 0.5. Si la retiras, la red sigue aprendiendo; solo dejas de verla.",
+     "tech": "Rejilla de 48 × 48 probabilidades; se vuelve a pintar cada 5 pasos y al final"
     }
    ],
    "flows": []
