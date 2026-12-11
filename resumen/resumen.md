@@ -138,6 +138,32 @@ a = tanh(w₁x₁ + w₂x₂ + b)
 salida = σ(Σ vⱼ aⱼ + c)
 ```
 
+## Capítulo 6. Corregir el error hacia atrás
+
+### Retropropagación {#retropropagacion}
+
+Imagina una cadena de cocineros. Uno pica, otro sazona, otro guisa y el último sirve. Si el platillo sale salado, la queja llega primero al último de la fila. Él la pasa hacia atrás, y cada cocinero corrige en proporción a cuánta sal puso. Quien no tocó el salero casi no cambia nada.
+
+Una red aprende igual. Primero hace una pasada hacia adelante: el dato entra, cruza la capa oculta y sale una predicción. Esa predicción se compara con la respuesta correcta. La diferencia es el error en la salida, y la función de pérdida lo junta en un solo número para todos los datos.
+
+Luego viene la pasada hacia atrás. El error de la salida se reparte entre los pesos que llegan a ella: cada uno recibe una parte de la culpa según cuánto empujó la respuesta. Después la culpa sigue hacia atrás hasta la capa oculta y de ahí hasta los pesos de las entradas. Para repartirla se usa la regla de la cadena: la culpa de un peso de atrás es la culpa del que tiene delante multiplicada por cuánto influye uno en el otro. Este reparto se llama retropropagación.
+
+Con la culpa de cada peso ya calculada, todos los pesos se ajustan a la vez. Cada uno da un pequeño paso en contra de su culpa, como en el descenso del gradiente del capítulo 3. La tasa de aprendizaje decide qué tan largo es ese paso.
+
+Adelante, atrás y ajuste: eso es un paso. La red lo repite cientos de veces. Cada pasada completa por todos los datos se llama época; aquí cada paso usa los 24 datos, así que cada paso es una época. En la figura, los datos forman cuatro grupos en las esquinas, con el patrón llamado XOR («o exclusivo»): un dato es azul si x₁ y x₂ tienen signos distintos. Ninguna recta los separa, pero la red, con su capa oculta, sí puede doblar la frontera. Presiona Entrenar y mira cómo la placa cambia de color hasta separar los cuatro grupos.
+
+**Intuición:** Retropropagar es repartir la culpa. El error se mide al final, viaja de regreso por los mismos tubos que usó el dato y cada peso se corrige según la parte que le toca.
+
+**Ojo:** Si la tasa de aprendizaje es demasiado grande, cada ajuste se pasa de largo y la red no se calma: el error sube y baja sin asentarse. Este ejemplo es tan pequeño que la red se calma incluso con la tasa en 2; en otros problemas el límite puede estar mucho más abajo.
+
+En símbolos, la salida es la probabilidad que da la red y y es la respuesta correcta (1 o 0). δ (delta) es la culpa: δ_salida es la de la neurona de salida y δⱼ la de la neurona oculta j. vⱼ es el peso que une la neurona oculta j con la salida, aⱼ es su respuesta y (1 − aⱼ²) mide qué tan sensible es tanh en ese punto. Por último, w es cualquier peso, η (eta) es la tasa de aprendizaje y «entrada» es el número que llega a ese peso:
+
+```ecuacion
+δ_salida = salida − y
+δⱼ = δ_salida · vⱼ · (1 − aⱼ²)
+w ← w − η · δ · entrada
+```
+
 ## Fuentes
 
 ### Fuentes {#fuentes}

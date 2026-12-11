@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none" stroke="#1e2630" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#7a8796" stroke-width="1.2"/></pattern>
+</defs>
+<!-- base del diorama -->
+<path d="M50 380 L90 340 H550 L510 380 Z" fill="#ffffff"/>
+<path d="M50 380 H510 V398 H50 Z" fill="url(#h)"/>
+<path d="M510 380 L550 340 V358 L510 398 Z" fill="url(#h)"/>
+<!-- tablero de fondo -->
+<path d="M90 52 H530 V352 H90 Z" fill="#ffffff"/>
+<path d="M530 52 L544 44 V344 L530 352 Z" fill="url(#h)"/>
+<path d="M90 52 L104 44 H544 L530 52 Z" fill="#ffffff"/>
+<!-- 2 red: tubos (grosor ∝ |w|; azul suma, gris resta) -->
+<g>
+<path d="M140 170 L230 130" stroke="#4f5ff2" stroke-width="5.4"/>
+<path d="M140 250 L230 130" stroke="#56616f" stroke-width="4.6"/>
+<path d="M140 170 L230 210" stroke="#56616f" stroke-width="2.4"/>
+<path d="M140 250 L230 210" stroke="#4f5ff2" stroke-width="2.8"/>
+<path d="M140 170 L230 290" stroke="#4f5ff2" stroke-width="4.8"/>
+<path d="M140 250 L230 290" stroke="#4f5ff2" stroke-width="5"/>
+<path d="M230 130 L320 210" stroke="#4f5ff2" stroke-width="6"/>
+<path d="M230 210 L320 210" stroke="#56616f" stroke-width="2.2"/>
+<path d="M230 290 L320 210" stroke="#56616f" stroke-width="5.6"/>
+</g>
+<!-- 4 gradientes: flechas naranja hacia la entrada y partículas que regresan -->
+<g stroke="#f26a1b" stroke-width="2.4">
+<path d="M190 143 L181 152 M181 145 L181 152 L189 152"/>
+<path d="M190 187 L181 182 M185 178 L181 182 L184 188"/>
+<path d="M190 250 L181 239 M181 247 L181 239 L189 240"/>
+<path d="M280 175 L270 166 M270 174 L270 166 L278 166"/>
+<path d="M280 210 L268 210 M273 205 L268 210 L273 215"/>
+<path d="M280 245 L270 254 M270 246 L270 254 L278 254"/>
+</g>
+<g fill="#f26a1b" stroke="none"><circle cx="300" cy="192" r="3"/><circle cx="250" cy="210" r="3"/><circle cx="296" cy="231" r="3"/><circle cx="208" cy="140" r="3"/><circle cx="160" cy="223" r="3"/><circle cx="165" cy="204" r="3"/></g>
+<!-- 1 entradas y neuronas -->
+<circle cx="140" cy="170" r="17" fill="#ffffff"/>
+<circle cx="140" cy="250" r="17" fill="#ffffff"/>
+<circle cx="230" cy="130" r="17" fill="#a9b1fa"/>
+<circle cx="230" cy="210" r="17" fill="#ffffff"/>
+<circle cx="230" cy="290" r="17" fill="#a9b1fa"/>
+<circle cx="320" cy="210" r="17" fill="#4f5ff2"/>
+<!-- 3 error en la salida: aro naranja -->
+<circle cx="320" cy="210" r="27" stroke="#f26a1b" stroke-width="3"/>
+<!-- 5 frontera de decisión: placa azul/gris con la línea p = 0.5 en tinta -->
+<path d="M365 140 H505 V280 H365 Z" fill="#56616f" fill-opacity="0.28"/>
+<path d="M365 140 H452 C440 185 410 205 365 222 Z" fill="#a9b1fa" stroke="none"/>
+<path d="M505 198 V280 H418 C440 235 460 215 505 198 Z" fill="#a9b1fa" stroke="none"/>
+<path d="M452 140 C440 185 410 205 365 222"/>
+<path d="M505 198 C460 215 440 235 418 280"/>
+<path d="M365 140 H505 V280 H365 Z"/>
+<!-- 1 datos: cuatro grupos (XOR) -->
+<g fill="#4f5ff2" stroke-width="1.4"><circle cx="384" cy="160" r="5"/><circle cx="398" cy="170" r="5"/><circle cx="388" cy="178" r="5"/><circle cx="484" cy="252" r="5"/><circle cx="472" cy="262" r="5"/><circle cx="488" cy="266" r="5"/></g>
+<g fill="#56616f" stroke-width="1.4"><circle cx="476" cy="160" r="5"/><circle cx="488" cy="170" r="5"/><circle cx="474" cy="176" r="5"/><circle cx="386" cy="254" r="5"/><circle cx="398" cy="262" r="5"/><circle cx="384" cy="268" r="5"/></g>
+<!-- llamadas numeradas -->
+<g stroke-width="1"><path d="M396 156 L410 100"/><path d="M230 307 L250 350"/><path d="M335 188 L364 110"/><path d="M185 146 L150 96"/><path d="M462 233 L560 300"/></g>
+<g transform="translate(406 74)"><path d="M3 5 L8 1 V22"/></g>
+<g transform="translate(246 356)"><path d="M1 6 C1 0 13 0 13 6 C13 11 2 15 1 22 H14"/></g>
+<g transform="translate(360 84)"><path d="M1 3 C5 -1 13 1 12 6 C11 10 5 10 5 10 C12 10 14 15 12 18 C10 23 3 23 0 19"/></g>
+<g transform="translate(136 68)"><path d="M10 22 V1 L0 15 H14"/></g>
+<g transform="translate(562 302)"><path d="M13 1 H3 L2 10 C6 8 13 9 13 15 C13 21 5 23 1 19"/></g>
+</svg>

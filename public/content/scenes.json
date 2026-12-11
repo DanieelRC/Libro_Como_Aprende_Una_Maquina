@@ -586,6 +586,113 @@
     }
    ],
    "flows": []
+  },
+  {
+   "id": "A-10",
+   "section": "retropropagacion",
+   "priority": "MVP",
+   "title": "Retropropagación",
+   "figure": {
+    "number": 6,
+    "svg": "figures/a-10.svg",
+    "caption": "El error (naranja) viaja de la salida hacia la entrada y ajusta cada tubo. Simplificación: 24 datos en cuatro grupos (XOR) y 13 pesos"
+   },
+   "instruction": "Presiona Entrenar y mira cómo la frontera se dobla para separar los cuatro grupos",
+   "timeScale": "1 paso = una pasada adelante, una atrás y un ajuste",
+   "description": "A la izquierda, la red de la figura anterior: dos entradas, tres neuronas ocultas y una salida, unidas por tubos cuyo grosor es el peso, azules si suman y grises si restan. Puntos azules recorren los tubos de la entrada a la salida; puntos naranja regresan de la salida a la entrada, y en cada tubo una flecha naranja muestra cuánta culpa le toca. Un aro naranja rodea la salida y crece con el error, cuyo valor se lee encima. A la derecha, una placa cuadrada con 24 esferas en cuatro grupos de las esquinas: azules arriba a la izquierda y abajo a la derecha, grises en las otras dos. La placa se tiñe de azul donde la red responde azul y de gris donde responde gris, con la frontera dibujada en tinta. Al entrenar, los tubos cambian de grosor y la frontera se dobla hasta dejar cada grupo de su lado.",
+   "param": {
+    "id": "tasa",
+    "label": "Tasa de aprendizaje",
+    "min": 0.05,
+    "max": 2,
+    "step": 0.05,
+    "default": 0.5
+   },
+   "modes": [
+    {
+     "id": "adelante",
+     "label": "Adelante"
+    },
+    {
+     "id": "atras",
+     "label": "Atrás"
+    },
+    {
+     "id": "actualizar",
+     "label": "Actualizar"
+    },
+    {
+     "id": "todo",
+     "label": "Todo",
+     "default": true
+    }
+   ],
+   "parts": [
+    {
+     "n": 1,
+     "id": "datos",
+     "name": "Datos (XOR)",
+     "explode": [
+      0.05,
+      0,
+      0.05
+     ],
+     "card": "24 ejemplos en cuatro grupos, uno por esquina. Son azules si x₁ y x₂ tienen signos distintos y grises si tienen el mismo signo. Ninguna recta los separa: hace falta la capa oculta.",
+     "tech": "xorBlobs: 6 datos por esquina en (±0.55, ±0.55), dispersión 0.12, semilla 7",
+     "today": "Los problemas reales mezclan miles de datos con muchas más entradas, pero la idea es la misma: la red aprende de ejemplos con respuesta."
+    },
+    {
+     "n": 2,
+     "id": "red",
+     "name": "Red",
+     "explode": [
+      -0.05,
+      0,
+      0.04
+     ],
+     "card": "La misma red 2-3-1 del capítulo anterior, pero ahora sus pesos empiezan al azar y se ajustan solos. Cada tubo engorda o adelgaza según cambia su peso.",
+     "tech": "2 entradas, 3 neuronas ocultas con tanh y 1 salida con sigmoide; 13 pesos contando los sesgos"
+    },
+    {
+     "n": 3,
+     "id": "error",
+     "name": "Error en la salida",
+     "explode": [
+      0.04,
+      0.04,
+      0.05
+     ],
+     "card": "Compara la salida con la respuesta correcta de cada dato y lo resume en un número: la pérdida. Cuanto mayor es, más grande el aro naranja. Al entrenar, baja.",
+     "tech": "Entropía cruzada media sobre los 24 datos; el entrenamiento para cuando baja de 0.05"
+    },
+    {
+     "n": 4,
+     "id": "gradientes",
+     "name": "Gradientes (flujo naranja hacia atrás)",
+     "explode": [
+      0,
+      0.05,
+      0.06
+     ],
+     "card": "La culpa de cada peso. Nace en la salida y viaja hacia la entrada por los mismos tubos. Una flecha grande pide un ajuste grande; al final casi no queda culpa que repartir.",
+     "tech": "δ_salida = salida − y; δⱼ = δ_salida · vⱼ · (1 − aⱼ²); gradiente de un peso = δ · entrada, promediado sobre los datos",
+     "today": "Las bibliotecas actuales calculan estos gradientes de forma automática para redes con millones de pesos."
+    },
+    {
+     "n": 5,
+     "id": "frontera",
+     "name": "Frontera de decisión",
+     "explode": [
+      0.06,
+      0,
+      0.03
+     ],
+     "removable": true,
+     "card": "Pinta lo que la red respondería en cada punto del plano: azul o gris, más intenso cuanto más segura está. La línea de tinta es donde duda, con probabilidad 0.5. Si la retiras, la red sigue aprendiendo; solo dejas de verla.",
+     "tech": "Rejilla de 48 × 48 probabilidades; se vuelve a pintar cada 5 pasos y al final"
+    }
+   ],
+   "flows": []
   }
  ]
 }

@@ -7,6 +7,7 @@ import { A02 } from './builders/a02';
 import { A03 } from './builders/a03';
 import { A04 } from './builders/a04';
 import { A09 } from './builders/a09';
+import { A10 } from './builders/a10';
 
 type Builder = new (ctx: SceneContext) => SceneBase;
 
@@ -16,6 +17,7 @@ const BUILDERS: Record<string, Builder> = {
   'A-03': A03,
   'A-04': A04,
   'A-09': A09,
+  'A-10': A10,
 };
 
 export class SceneRegistry {
