@@ -7,14 +7,14 @@ Estado: ✅ cubierto · ◐ parcial (ver nota) · ✋ falta comprobarlo la perso
 
 | ID | Estado | Dónde |
 |---|---|---|
-| RF-IA-01 | ✅ | `ui/ParamSlider.ts` (control con valor y marcas) + `ui/ModeSwitch.ts` (modos = preajustes del parámetro, spec §11.1); `training.ts` `modeForValue`, `sceneAnnouncement`, `AnnounceThrottle` → región `aria-live` de `ui/Toolbar.ts`. A-02: ruido de los datos; A-03: tasa de aprendizaje |
+| RF-IA-01 | ✅ | `ui/ParamSlider.ts` (control con valor y marcas) + `ui/ModeSwitch.ts` (modos = preajustes del parámetro, spec §11.1); `training.ts` `modeForValue`, `sceneAnnouncement`, `AnnounceThrottle` → región `aria-live` de `ui/Toolbar.ts`. A-01: ejemplos vistos; A-02: ruido de los datos; A-03 y A-10: tasa de aprendizaje; A-04: umbral de decisión; A-09: valor de la entrada x₁ |
 | RF-IA-02 | ✅ | `ui/TrainerControls.ts` (Entrenar / Pausar / Reiniciar y mini gráfica de pérdida); estado en `scenes/training.ts` `TrainingState`, avanzado por `SceneBase.update` cuadro a cuadro |
-| RF-IA-03 | ✅ | `ml/rng.ts` (`rng`, `gauss` con semilla), `ml/datasets.ts` `noisyLine`; A-02 usa una semilla fija (`builders/a02.ts`); A-03 parte siempre de `A03_START` |
+| RF-IA-03 | ✅ | `ml/rng.ts` (`rng`, `gauss` con semilla), `ml/datasets.ts` `noisyLine`; `labeled1D`, `twoBlobs`, `xorBlobs`; semillas fijas en cada escena: A-01 (`labeled1D(5…)` y `labeled1D(99…)`), A-02 (`builders/a02.ts`), A-04 (`twoBlobs(11…)`), A-10 (`xorBlobs(7…)` y `mlpInit(A10_INIT_SEED)`); A-03 parte siempre de `A03_START` y A-09 usa los pesos fijos `A09_NET` |
 | RF-IA-04 | ✅ | `scripts/build-book.mjs`: bloque de código `ecuacion` → bloque «Si quieres ver la ecuación», siempre después de la intuición en `resumen/resumen.md`; `PageComposer.flow` lo dibuja |
-| RF-IA-07 | ✅ | `public/content/glossary.json`: 42 términos únicos, cada uno con una definición original; `PageComposer.termRanges` subraya la primera aparición por página (39 de los 42 aparecen en el texto; Datos de prueba, Ejemplo de entrenamiento e Hiperparámetro solo están en el glosario del índice)
+| RF-IA-07 | ✅ | `public/content/glossary.json`: 42 términos únicos, cada uno con una definición original; `PageComposer.termRanges` subraya la primera aparición por página (39 de los 42 aparecen en el texto; Datos de prueba, Ejemplo de entrenamiento e Hiperparámetro solo están en el glosario del índice) |
 | RF-IA-08 | ✅ | `scripts/build-book.mjs` `NOTE_KINDS` (**Intuición**, **Ojo**, **Hoy**, **Nota**) → recuadros y notas al margen en `PageComposer.flow` |
-| RNF-IA-01 | ✅ | `ml/linreg.ts` (`mse`, `linregStep`) y `ml/gd.ts` (`bowlLoss`, `bowlStep`): 24 datos, ≤ 80 pasos, un paso cada `framesPerStep` cuadros. Sin librerías de ML. Coste: el cálculo de ML de un paso queda muy por debajo de ~2 ms (menos de 1 µs medido en Node: 24 datos o dos pesos); los ~4–5 ms medidos son el cuadro completo, dibujo incluido |
-| RNF-IA-02 | ✅ | `public/content/scenes.json`: cada `figure.caption` incluye «Simplificación: …» (A-02: 24 datos y una sola variable; A-03: solo dos pesos). Se revisa a mano; el validador aún no lo comprueba |
+| RNF-IA-01 | ✅ | `ml/linreg.ts`, `ml/gd.ts`, `ml/threshold.ts`, `ml/logreg.ts` y `ml/mlp.ts`: de 24 a 40 datos de entrenamiento y como máximo 400 pasos (A-10; A-04 hasta 200, A-03 hasta 80), un paso cada `framesPerStep` cuadros. Sin librerías de ML. Coste: el cálculo de ML de un paso queda muy por debajo de ~2 ms (menos de 1 µs medido en Node: 24 datos o dos pesos); los ~4–5 ms medidos son el cuadro completo, dibujo incluido |
+| RNF-IA-02 | ✅ | `public/content/scenes.json`: cada `figure.caption` incluye «Simplificación: …» (A-01: un dato por fruta y dos clases; A-02: 24 datos y una variable; A-03: solo dos pesos; A-04: dos datos por ejemplo y 30 ejemplos; A-09: red 2-3-1; A-10: 24 datos XOR y 13 pesos). Se revisa a mano; el validador aún no lo comprueba |
 
 ## Escenas
 
@@ -57,5 +57,5 @@ Estado: ✅ cubierto · ◐ parcial (ver nota) · ✋ falta comprobarlo la perso
 ## Pendiente
 
 - ✋ Rendimiento en un teléfono real (en la emulación móvil el coste por cuadro fue ~4.3–4.5 ms; los fps reales del panel de pruebas no son medibles porque estaba en segundo plano).
-- Fuera del piloto: RF-IA-05 (explorador de la red neuronal), RF-IA-06, RF-IA-09 y las escenas de F2 (k-NN, árboles, etc.).
+- Fuera del MVP de escenas: RF-IA-05 (explorador de la red neuronal), RF-IA-06, RF-IA-09 y las escenas de F2 (k-NN, árboles, etc.).
 - Activar GitHub Pages con el origen «GitHub Actions» antes del primer push (lección 7).

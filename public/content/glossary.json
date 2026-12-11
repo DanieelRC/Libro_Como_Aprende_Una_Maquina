@@ -36,7 +36,7 @@
  {"term":"Regresión lineal","def":"Método que busca la recta que mejor sigue a un grupo de puntos."},
  {"term":"Regresión logística","def":"Modelo que suma los datos con pesos y pasa el resultado por una sigmoide para dar la probabilidad de una clase."},
  {"term":"Residuo","def":"Diferencia vertical entre un dato y la predicción del modelo para ese dato."},
- {"term":"Retropropagación","def":"Forma de repartir el error de la salida entre todos los pesos de una red, de atrás hacia adelante, para saber cuánto corregir cada uno."},
+ {"term":"Retropropagación","def":"Forma de repartir el error de la salida entre todos los pesos de una red, de la salida hacia la entrada, para saber cuánto corregir cada uno."},
  {"term":"Sesgo","def":"Número propio de cada neurona que se suma a sus entradas ponderadas; la deja más o menos dispuesta a activarse."},
  {"term":"Tasa de aprendizaje","def":"Tamaño de cada paso del descenso del gradiente. Si es muy pequeña, el modelo tarda; si es muy grande, se pasa del valle."},
  {"term":"Umbral","def":"Valor de corte: de un lado, el modelo responde una clase; del otro, la otra."},

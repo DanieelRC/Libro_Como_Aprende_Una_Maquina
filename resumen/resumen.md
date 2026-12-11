@@ -34,11 +34,11 @@ Tres nombres aparecen siempre juntos y caben uno dentro del otro, como círculos
 
 En la figura, cada esfera es una fruta. Más a la derecha significa más color. Las azules estaban maduras y las grises no. La placa vertical es la línea de corte: a su derecha, el modelo dice «madura».
 
-**Intuición:** la regla escrita es la opinión de una persona. El modelo aprendido es lo que dicen los ejemplos. Si los ejemplos son buenos y muchos, el modelo pone la línea de corte donde de verdad cambian las frutas.
+**Intuición:** La regla escrita es la opinión de una persona. El modelo aprendido es lo que dicen los ejemplos. Si los ejemplos son buenos y muchos, el modelo pone la línea de corte donde de verdad cambian las frutas.
 
-**Ojo:** con pocos ejemplos el modelo aprende mal. Si solo viste tres mangos, cualquier línea de corte parece buena y la que elijas puede fallar con las frutas nuevas. Mueve el control a pocos ejemplos y mira cómo salta la placa.
+**Ojo:** Con pocos ejemplos el modelo aprende mal. Si solo viste tres mangos, cualquier línea de corte parece buena y la que elijas puede fallar con las frutas nuevas. Mueve el control a pocos ejemplos y mira cómo salta la placa.
 
-**Hoy:** muchos sistemas que usas aprenden de ejemplos: el filtro de correo no deseado, las sugerencias del teclado del celular o el reconocimiento de caras en las fotos.
+**Hoy:** Muchos sistemas que usas aprenden de ejemplos: el filtro de correo no deseado, las sugerencias del teclado del celular o el reconocimiento de caras en las fotos.
 
 ## Capítulo 2. Ajustar una recta
 
@@ -52,9 +52,9 @@ El residuo es la diferencia vertical entre un dato y la recta. Si el punto queda
 
 Para juzgar la recta completa, se elevan al cuadrado todos los residuos y se promedian. Ese número es el error cuadrático medio. Al elevar al cuadrado, los signos ya no se cancelan y los errores grandes pesan mucho más que los pequeños. Entrenar es mover la pendiente y el intercepto, poco a poco, en la dirección que baja ese error.
 
-**Intuición:** cada residuo tira del hilo hacia su clavo. Los clavos lejanos tiran más fuerte. La recta se detiene donde todos esos tirones se equilibran.
+**Intuición:** Cada residuo tira del hilo hacia su clavo. Los clavos lejanos tiran más fuerte. La recta se detiene donde todos esos tirones se equilibran.
 
-**Ojo:** una recta solo sirve si la relación entre x y y es más o menos recta. Si los datos forman una curva, la mejor recta posible seguirá fallando de forma sistemática, por mucho que se entrene.
+**Ojo:** Una recta solo sirve si la relación entre x y y es más o menos recta. Si los datos forman una curva, la mejor recta posible seguirá fallando de forma sistemática, por mucho que se entrene.
 
 En símbolos, n es el número de datos e i numera cada uno: yᵢ es su valor real y ŷᵢ, la predicción de la recta. Σ suma los residuos al cuadrado de todos los datos y (1/n) saca el promedio:
 
@@ -156,7 +156,7 @@ Adelante, atrás y ajuste: eso es un paso. La red lo repite cientos de veces. Ca
 
 **Ojo:** Si la tasa de aprendizaje es demasiado grande, cada ajuste se pasa de largo y la red no se calma: el error sube y baja sin asentarse. Este ejemplo es tan pequeño que la red se calma incluso con la tasa en 2; en otros problemas el límite puede estar mucho más abajo.
 
-En símbolos, la salida es la probabilidad que da la red y y es la respuesta correcta (1 o 0). δ (delta) es la culpa: δ_salida es la de la neurona de salida y δⱼ la de la neurona oculta j. vⱼ es el peso que une la neurona oculta j con la salida, aⱼ es su respuesta y (1 − aⱼ²) mide qué tan sensible es tanh en ese punto. Por último, w es cualquier peso, η (eta) es la tasa de aprendizaje y «entrada» es el número que llega a ese peso:
+En símbolos, la salida es la probabilidad que da la red y y es la respuesta correcta (1 o 0). δ (delta) es la culpa: δ_salida es la de la neurona de salida y δⱼ la de la neurona oculta j. vⱼ es el peso que une la neurona oculta j con la salida, aⱼ es su respuesta y (1 − aⱼ²) mide qué tan sensible es tanh en ese punto. Por último, w es cualquier peso, η (eta) es la tasa de aprendizaje y «entrada» es el número que llega a ese peso. En la figura, cada ajuste se promedia sobre los 24 datos:
 
 ```ecuacion
 δ_salida = salida − y
