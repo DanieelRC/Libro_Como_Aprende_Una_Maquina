@@ -144,7 +144,7 @@ salida = σ(Σ vⱼ aⱼ + c)
 
 Imagina una cadena de cocineros. Uno pica, otro sazona, otro guisa y el último sirve. Si el platillo sale salado, la queja llega primero al último de la fila. Él la pasa hacia atrás, y cada cocinero corrige en proporción a cuánta sal puso. Quien no tocó el salero casi no cambia nada.
 
-Una red aprende igual. Primero hace una pasada hacia adelante: el dato entra, cruza la capa oculta y sale una predicción. Esa predicción se compara con la respuesta correcta. La diferencia es el error en la salida, y la función de pérdida lo junta en un solo número para todos los datos.
+Una red neuronal aprende igual. Primero hace una pasada hacia adelante: el dato entra, cruza la capa oculta y sale una predicción. Esa predicción se compara con la respuesta correcta. La diferencia es el error en la salida. Al juntar el error de todos los datos en un solo número se obtiene la pérdida; la regla que hace esa cuenta se llama función de pérdida.
 
 Luego viene la pasada hacia atrás. El error de la salida se reparte entre los pesos que llegan a ella: cada uno recibe una parte de la culpa según cuánto empujó la respuesta. Después la culpa sigue hacia atrás hasta la capa oculta y de ahí hasta los pesos de las entradas. Para repartirla se usa la regla de la cadena: la culpa de un peso de atrás es la culpa del que tiene delante multiplicada por cuánto influye uno en el otro. Este reparto se llama retropropagación.
 
@@ -168,9 +168,13 @@ w ← w − η · δ · entrada
 
 ### Fuentes {#fuentes}
 
+- Google for Developers. Introduction to Machine Learning: What is Machine Learning? (aprender de datos; capítulo 1). https://developers.google.com/machine-learning/intro-to-ml/what-is-ml
 - Google for Developers. Machine Learning Crash Course: Linear regression (capítulo 2). https://developers.google.com/machine-learning/crash-course/linear-regression
 - Google for Developers. Machine Learning Crash Course: Linear regression: Loss (residuo, ECM; capítulo 2). https://developers.google.com/machine-learning/crash-course/linear-regression/loss
 - Google for Developers. Machine Learning Crash Course: Linear regression: Gradient descent (capítulo 3). https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent
 - Google for Developers. Machine Learning Crash Course: Linear regression: Hyperparameters (tasa de aprendizaje; capítulo 3). https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters
+- Google for Developers. Machine Learning Crash Course: Logistic regression (sigmoide; capítulo 4). https://developers.google.com/machine-learning/crash-course/logistic-regression
+- Google for Developers. Machine Learning Crash Course: Classification: Thresholds and the confusion matrix (umbral, falsos positivos y negativos; capítulo 4). https://developers.google.com/machine-learning/crash-course/classification/thresholding
 - Google for Developers. Machine Learning Crash Course: Neural networks (neurona, capas, activación; capítulo 5). https://developers.google.com/machine-learning/crash-course/neural-networks
+- Google for Developers. Machine Learning Crash Course: Neural networks: Training using backpropagation (retropropagación; capítulo 6). https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation
 - scikit-learn. Documentación de LinearRegression (mínimos cuadrados ordinarios; capítulo 2). https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html
