@@ -87,6 +87,32 @@ En símbolos, w es un peso, η (la letra griega eta) es la tasa de aprendizaje y
 w ← w − η · ∂E/∂w
 ```
 
+## Capítulo 4. Separar en dos grupos
+
+### Regresión logística {#regresion-logistica}
+
+Piensa en el filtro de tu correo. No dice «sí» o «no» de golpe. Primero calcula qué tan probable es que un mensaje sea basura: 10 %, 60 %, 95 %. Después una raya decide a partir de qué probabilidad el mensaje se aparta. Separar así en dos grupos se llama clasificación, y la regresión logística es una de las formas más sencillas de hacerlo.
+
+El modelo empieza como la recta del capítulo 2. Multiplica cada dato de entrada por un peso, suma todo y añade un sesgo, el mismo papel que el intercepto del capítulo 2. El resultado puede ser cualquier número, grande o negativo. Para volverlo probabilidad pasa por la función sigmoide, una curva en forma de S. Los números muy negativos quedan cerca de 0; los muy positivos, cerca de 1; el cero queda justo en 0.5.
+
+En la figura cada ejemplo tiene dos datos, así que vive en un plano. Sobre ese plano la probabilidad es una superficie: baja sobre las esferas grises y sube sobre las azules. Al entrenar, la superficie se empina: su escalón entre las dos nubes se vuelve cada vez más brusco.
+
+La frontera de decisión es la línea del plano donde la probabilidad vale justo el umbral. De un lado el modelo dice «azul»; del otro, «gris». En la figura es una pared que corta la superficie a la altura del umbral.
+
+El umbral es la raya del filtro. Con él aparecen dos tipos de error. Un falso positivo es una falsa alarma: el modelo dice «azul» y el dato era gris, como un correo bueno que termina en la basura. Un falso negativo es un caso perdido: el dato era azul y el modelo no lo vio, como la basura que llega a tu bandeja.
+
+**Intuición:** El entrenamiento solo mueve la superficie. El umbral no cambia lo que el modelo aprendió; decide qué tan seguro debe estar para decir «azul». Por eso puedes moverlo después de entrenar.
+
+**Ojo:** Bajar el umbral atrapa más casos, pero también trae más falsas alarmas. Subirlo hace lo contrario. Ningún umbral elimina los dos errores cuando las nubes se tocan; hay que elegir cuál cuesta más.
+
+En símbolos, x₁ y x₂ son los dos datos de un ejemplo, w₁ y w₂ sus pesos y b el sesgo. σ es la sigmoide, e es el número de Euler (≈ 2.718) y p es la probabilidad de la clase azul. Para entrenar se usa la entropía cruzada: y vale 1 si el ejemplo es azul y 0 si es gris, log es el logaritmo natural y la suma recorre los n ejemplos:
+
+```ecuacion
+p = σ(w₁x₁ + w₂x₂ + b)
+σ(z) = 1 / (1 + e⁻ᶻ)
+L = −(1/n) Σ [y · log p + (1 − y) · log(1 − p)]
+```
+
 ## Capítulo 5. La neurona y la red
 
 ### La neurona y la red {#red-neuronal}
